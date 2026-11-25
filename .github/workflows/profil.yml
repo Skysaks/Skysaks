@@ -1,0 +1,39 @@
+name: Profil
+
+# Régénère README.md et les bannières dès que profil.json, le générateur ou une carte change.
+# Pour faire évoluer le profil : modifier profil.json (directement sur GitHub si besoin) et valider.
+on:
+  push:
+    branches: [main]
+    paths: ['profil.json', 'scripts/**', 'assets/cartes/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profil
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    name: Générer le profil
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Valider profil.json et générer
+        run: node scripts/generer.mjs
+      - name: Valider le résultat s'il a changé
+        run: |
+          if git diff --quiet; then echo "Profil déjà à jour."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/banniere-*.svg
+          git commit -q -m "Profil régénéré depuis profil.json"
+          git push -q
