@@ -8,6 +8,27 @@
 
 <p>Français · English · Español</p>
 
+<p><kbd>nouveau</kbd> <b>BECOME</b> — Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès. <a href="https://skysaks.github.io/Become/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Become">Code</a></p>
+
+## En mouvement
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><img src="assets/mouvement/vantage.gif" alt="Vantage — Le stade en 3D, vu depuis les tribunes" width="100%"></a>
+<br><sub><b>Vantage</b> · Le stade en 3D, vu depuis les tribunes</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://skysaks.github.io/WORLDLINE/"><img src="assets/mouvement/worldline.gif" alt="WORLDLINE — Une crise mondiale qui se propage, jour après jour" width="100%"></a>
+<br><sub><b>WORLDLINE</b> · Une crise mondiale qui se propage, jour après jour</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://skysaks.github.io/ROBOTICS-LAB/"><img src="assets/mouvement/robotics-lab.gif" alt="Robotics Lab — Une carte démontée pièce par pièce" width="100%"></a>
+<br><sub><b>Robotics Lab</b> · Une carte démontée pièce par pièce</sub>
+</td>
+</tr>
+</table>
+
 ## À la une
 
 <a href="https://skysaks.github.io/ERA-XI/"><img src="assets/cartes/era-xi.jpg" alt="ERA XI" width="100%"></a>
@@ -15,6 +36,13 @@
 **ERA XI** — Jeu de draft de football en une minute : onze tirages club + époque, une saison de 38 matchs, un lien de défi qui se vérifie tout seul.
 <br><sub>TypeScript · Next.js · PWA · hors ligne</sub>
 <br><a href="https://skysaks.github.io/ERA-XI/"><b>Jouer maintenant</b></a> · <a href="https://github.com/Skysaks/ERA-XI">Code</a>
+
+## Le onze de départ
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/composition-sombre.svg">
+  <img alt="Composition en 4-3-3. Gardien : Lambda 90. Titulaires : ÉGIDE, Vigie, Parole, BECOME, Boucle, SIGMA 52, Agent Copilot, Vantage, ERA XI, WORLDLINE. Banc : ERA XV, Passerelle Football, Ma Saison, Robotics Lab." src="assets/composition-claire.svg" width="100%">
+</picture>
 
 ## Sport
 
@@ -61,28 +89,35 @@
 
 ## Produits et décision
 
-<sub>Des produits complets, de la première réservation à la console d'opérations.</sub>
+<sub>Des produits complets, de la première quête du jour à la console d’opérations.</sub>
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/Become/"><img src="assets/cartes/become.jpg" alt="BECOME" width="100%"></a>
+<p><b>BECOME</b> <kbd>nouveau</kbd> — Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès.</p>
+<p><sub>Expo · React Native · TypeScript · SQLite</sub><br><a href="https://skysaks.github.io/Become/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Become">Code</a></p>
+</td>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/EGIDE/"><img src="assets/cartes/egide.jpg" alt="ÉGIDE" width="100%"></a>
 <p><b>ÉGIDE</b> — La protection rapprochée à la demande : application client, application agent, portail entreprise, console d'opérations.</p>
 <p><sub>JavaScript · deux éditions · Playwright</sub><br><a href="https://skysaks.github.io/EGIDE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/EGIDE">Code</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/PAROLE/"><img src="assets/cartes/parole.jpg" alt="Parole" width="100%"></a>
 <p><b>Parole</b> — Le réseau social où la réputation se gagne en tenant parole : échéance, témoins, juré tiré au sort, verdict à l'aveugle.</p>
 <p><sub>JavaScript · temps réel · Playwright</sub><br><a href="https://skysaks.github.io/PAROLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/PAROLE">Code</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/VIGIE/"><img src="assets/cartes/vigie.jpg" alt="Vigie" width="100%"></a>
 <p><b>Vigie</b> — Prospection B2B sur signaux d'achat : score détaillé, messages préparés et contrôlés, rien ne part sans validation humaine.</p>
 <p><sub>JavaScript · moteur embarqué · Playwright</sub><br><a href="https://skysaks.github.io/VIGIE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VIGIE">Code</a></p>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 <a href="https://skysaks.github.io/SAISON-JOURNAL/"><img src="assets/cartes/ma-saison.jpg" alt="Ma Saison" width="100%"></a>
 <p><b>Ma Saison</b> — Un tableau de bord de vie où chaque journée est un match noté sur 100. Une page, sans serveur ni compte.</p>
 <p><sub>JavaScript · hors ligne · Playwright</sub><br><a href="https://skysaks.github.io/SAISON-JOURNAL/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/SAISON-JOURNAL">Code</a></p>
@@ -115,6 +150,15 @@
 </td>
 </tr>
 </table>
+
+## En ce moment
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
+  <img alt="54 commits sur les 30 derniers jours, 14 dépôts actifs. Dernières mises à jour : BECOME (hier), SIGMA 52 (hier), Agent Copilot (il y a 2 semaines), Boucle (il y a 2 semaines)." src="assets/activite-claire.svg" width="100%">
+</picture>
+
+<sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
 
 ## Ma façon de construire
 

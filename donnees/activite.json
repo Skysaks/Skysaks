@@ -1,0 +1,87 @@
+{
+  "genere_le": "2026-12-10",
+  "commits_30j": 54,
+  "depots_actifs_30j": 14,
+  "semaines": [
+    0,
+    0,
+    0,
+    4,
+    49,
+    23,
+    27,
+    1,
+    0,
+    35,
+    4,
+    15
+  ],
+  "derniers": [
+    {
+      "id": "become",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "sigma52",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "agent-copilot",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "boucle",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "egide",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "era-xi",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "era-xv",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "lambda90",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "ma-saison",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "parole",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "passerelle",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "robotics-lab",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "vigie",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "worldline",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "vantage",
+      "date": "2026-11-01"
+    }
+  ],
+  "vivants": [
+    {
+      "id": "lambda90",
+      "date": "2026-12-10"
+    }
+  ]
+}

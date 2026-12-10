@@ -1,0 +1,86 @@
+// Mesure l'activité récente des dépôts listés dans profil.json et l'écrit dans donnees/activite.json.
+//   node scripts/activite.mjs
+// Clone chaque dépôt public sans le contenu des fichiers (historique seul), compte les commits
+// humains (fusions et robots exclus) et retient la date du dernier commit de chaque projet.
+// Aucune adresse e-mail ni aucun nom d'auteur n'est enregistré : seulement des dates et des totaux.
+// Aucune dépendance : Node 20 ou plus et git.
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
+const JOUR = 86_400_000;
+const SEMAINES = 12;
+const ROBOT = /bot\b|\[bot\]|^github-actions|^dependabot/i;
+// Robots propres à un projet (mises à jour de données planifiées) : signalés comme « données vivantes ».
+const OUTILLAGE = /dependabot|github-actions|renovate/i;
+
+const maintenant = new Date();
+const aujourdhui = maintenant.toISOString().slice(0, 10);
+const fin = Date.parse(`${aujourdhui}T23:59:59Z`);
+const debut = fin - SEMAINES * 7 * JOUR;
+
+const tmp = mkdtempSync(join(tmpdir(), 'activite-'));
+const semaines = Array(SEMAINES).fill(0);
+const derniers = [];
+const vivants = [];
+let commits30 = 0;
+const actifs30 = new Set();
+let lus = 0;
+
+try {
+  for (const [id, p] of Object.entries(P.projets)) {
+    if (!/^[A-Za-z0-9._-]+$/.test(p.depot)) { console.warn(`! ${id} : nom de dépôt refusé`); continue; }
+    const dest = join(tmp, id);
+    try {
+      execFileSync('git', ['clone', '--quiet', '--bare', '--filter=blob:none', '--single-branch',
+        `https://github.com/${P.identite.compte}/${p.depot}.git`, dest], { stdio: ['ignore', 'ignore', 'pipe'], timeout: 120_000 });
+    } catch (e) {
+      console.warn(`! ${id} : clonage impossible (${String(e.stderr ?? e.message).trim().split('\n')[0]})`);
+      continue;
+    }
+    const log = execFileSync('git', ['-C', dest, 'log', '--no-merges', '--format=%an%x09%aI', '-n', '2000'], { encoding: 'utf8' });
+    let dernier = null, auto = null;
+    for (const ligne of log.split('\n')) {
+      const [auteur, date] = ligne.split('\t');
+      if (!date) continue;
+      if (ROBOT.test(auteur)) {
+        if (!auto && !OUTILLAGE.test(auteur)) auto = Date.parse(date);
+        continue;
+      }
+      const t = Date.parse(date);
+      if (!dernier) dernier = t;
+      if (t < debut || t > fin) continue;
+      const age = fin - t;
+      semaines[SEMAINES - 1 - Math.floor(age / (7 * JOUR))]++;
+      if (age < 30 * JOUR) { commits30++; actifs30.add(id); }
+    }
+    if (dernier) derniers.push({ id, date: new Date(dernier).toISOString().slice(0, 10) });
+    if (auto && fin - auto < 7 * JOUR) vivants.push({ id, date: new Date(auto).toISOString().slice(0, 10) });
+    lus++;
+    console.log(`✓ ${id}`);
+  }
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+if (lus === 0) {
+  console.error('Aucun dépôt lu : activite.json laissé tel quel.');
+  process.exit(1);
+}
+
+derniers.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+const sortie = {
+  genere_le: aujourdhui,
+  commits_30j: commits30,
+  depots_actifs_30j: actifs30.size,
+  semaines,
+  derniers,
+  vivants,
+};
+mkdirSync(join(ROOT, 'donnees'), { recursive: true });
+writeFileSync(join(ROOT, 'donnees', 'activite.json'), JSON.stringify(sortie, null, 2) + '\n');
+console.log(`✓ donnees/activite.json — ${commits30} commits sur 30 jours, ${actifs30.size} dépôts actifs`);

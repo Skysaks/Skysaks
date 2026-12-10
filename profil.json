@@ -12,6 +12,54 @@
     "liens": []
   },
   "a_la_une": "era-xi",
+  "en_mouvement": [
+    {
+      "projet": "vantage",
+      "fichier": "vantage.gif",
+      "legende": "Le stade en 3D, vu depuis les tribunes"
+    },
+    {
+      "projet": "worldline",
+      "fichier": "worldline.gif",
+      "legende": "Une crise mondiale qui se propage, jour après jour"
+    },
+    {
+      "projet": "robotics-lab",
+      "fichier": "robotics-lab.gif",
+      "legende": "Une carte démontée pièce par pièce"
+    }
+  ],
+  "composition": {
+    "titre": "Le onze de départ",
+    "sous_titre": "{n} projets, un même système de jeu : données, moteur, interface, tests.",
+    "formation": "4-3-3",
+    "titulaires": [
+      "lambda90",
+      "egide",
+      "vigie",
+      "parole",
+      "become",
+      "boucle",
+      "sigma52",
+      "agent-copilot",
+      "vantage",
+      "era-xi",
+      "worldline"
+    ],
+    "remplacants": [
+      "era-xv",
+      "passerelle",
+      "ma-saison",
+      "robotics-lab"
+    ],
+    "action": [
+      "lambda90",
+      "vigie",
+      "sigma52",
+      "vantage",
+      "era-xi"
+    ]
+  },
   "sections": [
     {
       "titre": "Sport",
@@ -27,8 +75,9 @@
     },
     {
       "titre": "Produits et décision",
-      "sous_titre": "Des produits complets, de la première réservation à la console d'opérations.",
+      "sous_titre": "Des produits complets, de la première quête du jour à la console d’opérations.",
       "projets": [
+        "become",
         "egide",
         "parole",
         "vigie",
@@ -218,6 +267,20 @@
         "Monte-Carlo"
       ],
       "sigle": "σ52"
+    },
+    "become": {
+      "nom": "BECOME",
+      "depot": "Become",
+      "demo": "https://skysaks.github.io/Become/",
+      "couleur": "#D0B06D",
+      "ligne": "Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès.",
+      "tech": [
+        "Expo",
+        "React Native",
+        "TypeScript",
+        "SQLite"
+      ],
+      "ajoute_le": "2026-12-09"
     }
   },
   "methode": [
