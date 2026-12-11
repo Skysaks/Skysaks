@@ -294,7 +294,7 @@
       "depot": "Ardoise",
       "demo": "https://skysaks.github.io/Ardoise/",
       "couleur": "#3CCF80",
-      "ligne": "Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons simulées, tactique, mouvements dans un stade 3D et studio de contenu, dans un seul fichier hors ligne.",
+      "ligne": "Lire le jeu, le préparer, le montrer, l’apprendre : prévisions sur 10 000 saisons simulées, labo d’innovations tactiques, stade 3D, studio de contenu et académie pour analystes, entraîneurs et managers.",
       "tech": [
         "JavaScript",
         "three.js",
