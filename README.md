@@ -8,7 +8,7 @@
 
 <p>Français · English · Español</p>
 
-<p><kbd>nouveau</kbd> <b>Ardoise</b> — Lire le jeu, le préparer, le montrer, l’apprendre : prévisions sur 10 000 saisons simulées, labo d’innovations tactiques, stade 3D, studio de contenu et académie (36 leçons, exercices, situations de match). <a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a></p>
+<p><kbd>nouveau</kbd> <b>Ardoise</b> — Lire le jeu, le préparer, le montrer, l’apprendre : prévisions sur 10 000 saisons simulées, labo d’innovations tactiques, stade 3D, studio de contenu, carnet de match et académie (36 leçons, exercices, situations). <a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a></p>
 <p><kbd>nouveau</kbd> <b>BECOME</b> — Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès. <a href="https://skysaks.github.io/Become/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Become">Code</a></p>
 
 ## En mouvement
@@ -74,7 +74,7 @@
 </td>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Ardoise/"><img src="assets/cartes/ardoise.jpg" alt="Ardoise" width="100%"></a>
-<p><b>Ardoise</b> <kbd>nouveau</kbd> — Lire le jeu, le préparer, le montrer, l’apprendre : prévisions sur 10 000 saisons simulées, labo d’innovations tactiques, stade 3D, studio de contenu et académie (36 leçons, exercices, situations de match).</p>
+<p><b>Ardoise</b> <kbd>nouveau</kbd> — Lire le jeu, le préparer, le montrer, l’apprendre : prévisions sur 10 000 saisons simulées, labo d’innovations tactiques, stade 3D, studio de contenu, carnet de match et académie (36 leçons, exercices, situations).</p>
 <p><sub>JavaScript · three.js · Playwright</sub><br><a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a></p>
 </td>
 </tr>
