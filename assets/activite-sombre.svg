@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 330" width="1280" height="330" role="img" aria-label="60 commits sur 30 jours, 15 dépôts actifs">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 330" width="1280" height="330" role="img" aria-label="61 commits sur 30 jours, 15 dépôts actifs">
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
   .k{font-size:14px;font-weight:700;letter-spacing:.2em;fill:#9AA3AE}
@@ -16,7 +16,7 @@
 <rect width="1280" height="330" rx="24" fill="#0A0C10"/>
 <rect x="1" y="1" width="1278" height="328" rx="23" fill="#0F1217" stroke="rgba(255,255,255,.08)"/>
 <text x="56" y="72" class="k">ACTIVITÉ · 30 JOURS</text>
-<text x="50" y="172" class="gros">60</text>
+<text x="50" y="172" class="gros">61</text>
 <text x="56" y="208" class="lb">commits sur les 30 derniers jours</text>
 <text x="56" y="236" class="pt">15 dépôts actifs sur 16 · relevé du 11 déc. 2026</text>
 <text x="486" y="72" class="k">12 DERNIÈRES SEMAINES</text>
@@ -31,7 +31,7 @@
 <rect x="706.0" y="233.0" width="19.5" height="3.0" rx="4" fill="#F3F5F7" fill-opacity="0.08"/>
 <rect x="733.5" y="111.6" width="19.5" height="124.4" rx="4" fill="#F3F5F7" fill-opacity="0.26"/>
 <rect x="761.0" y="214.7" width="19.5" height="21.3" rx="4" fill="#F3F5F7" fill-opacity="0.26"/>
-<rect x="788.5" y="168.4" width="19.5" height="67.6" rx="4" fill="#2FBF71" fill-opacity="1"/>
+<rect x="788.5" y="164.9" width="19.5" height="71.1" rx="4" fill="#2FBF71" fill-opacity="1"/>
 <text x="486" y="262" class="pt">19 sept.</text>
 <text x="808" y="262" text-anchor="end" class="pt">cette semaine</text>
 <text x="880" y="72" class="k">DERNIÈRES MISES À JOUR</text>
