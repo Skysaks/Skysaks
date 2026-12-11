@@ -1,22 +1,26 @@
 {
-  "genere_le": "2026-12-10",
-  "commits_30j": 54,
-  "depots_actifs_30j": 14,
+  "genere_le": "2026-12-11",
+  "commits_30j": 55,
+  "depots_actifs_30j": 15,
   "semaines": [
     0,
     0,
     0,
-    4,
-    49,
+    17,
+    36,
     23,
     27,
     1,
     0,
     35,
-    4,
-    15
+    6,
+    14
   ],
   "derniers": [
+    {
+      "id": "ardoise",
+      "date": "2026-12-11"
+    },
     {
       "id": "become",
       "date": "2026-12-09"
@@ -81,7 +85,7 @@
   "vivants": [
     {
       "id": "lambda90",
-      "date": "2026-12-10"
+      "date": "2026-12-11"
     }
   ]
 }
