@@ -19,6 +19,11 @@
       "legende": "Le stade en 3D, vu depuis les tribunes"
     },
     {
+      "projet": "ardoise",
+      "fichier": "ardoise.gif",
+      "legende": "Une sortie de balle rejouée dans un stade 3D"
+    },
+    {
       "projet": "worldline",
       "fichier": "worldline.gif",
       "legende": "Une crise mondiale qui se propage, jour après jour"
@@ -47,6 +52,7 @@
       "worldline"
     ],
     "remplacants": [
+      "ardoise",
       "era-xv",
       "passerelle",
       "ma-saison",
@@ -68,6 +74,7 @@
         "vantage",
         "lambda90",
         "boucle",
+        "ardoise",
         "passerelle",
         "agent-copilot",
         "era-xv"
@@ -281,6 +288,19 @@
         "SQLite"
       ],
       "ajoute_le": "2026-12-09"
+    },
+    "ardoise": {
+      "nom": "Ardoise",
+      "depot": "Ardoise",
+      "demo": "https://skysaks.github.io/Ardoise/",
+      "couleur": "#3CCF80",
+      "ligne": "Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons simulées, tactique, mouvements dans un stade 3D et studio de contenu, dans un seul fichier hors ligne.",
+      "tech": [
+        "JavaScript",
+        "three.js",
+        "Playwright"
+      ],
+      "ajoute_le": "2026-12-11"
     }
   },
   "methode": [

@@ -20,7 +20,7 @@
 </style>
 <rect width="1280" height="812" rx="24" fill="#F6F6F3"/>
 <text x="48" y="64" class="k">COMPOSITION · 4-3-3</text>
-<text x="48" y="102" class="s">15 projets, un même système de jeu : données, moteur, interface, tests.</text>
+<text x="48" y="102" class="s">16 projets, un même système de jeu : données, moteur, interface, tests.</text>
 <text x="1232" y="102" text-anchor="end" class="lg">C : projet à la une</text>
 <rect x="48" y="132" width="1184" height="520" rx="18" fill="#E6EFE8"/>
   <rect x="132.57142857142856" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="301.7142857142857" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="470.85714285714283" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="640" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="809.1428571428571" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="978.2857142857143" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/><rect x="1147.4285714285713" y="132" width="84.57142857142857" height="520" fill="rgba(16,80,40,.045)"/>
@@ -133,35 +133,43 @@
 <text x="48" y="733" class="k">BANC</text>
 <g class="j">
     
-    <circle cx="198" cy="728" r="22" fill="#D9A441"/>
+    <circle cx="198" cy="728" r="22" fill="#3CCF80"/>
     <circle cx="198" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="198" y="734" text-anchor="middle" class="ini" fill="#0B0D10">XV</text>
+    <text x="198" y="734" text-anchor="middle" class="ini" fill="#0B0D10">AR</text>
     
-    <text x="232" y="734" class="b">ERA XV</text>
+    <text x="232" y="734" class="b">Ardoise</text>
   </g>
 <g class="j">
     
-    <circle cx="470" cy="728" r="22" fill="#16A673"/>
+    <circle cx="470" cy="728" r="22" fill="#D9A441"/>
     <circle cx="470" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="470" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
+    <text x="470" y="734" text-anchor="middle" class="ini" fill="#0B0D10">XV</text>
     
-    <text x="504" y="734" class="b">Passerelle Football</text>
+    <text x="504" y="734" class="b">ERA XV</text>
   </g>
 <g class="j">
     
-    <circle cx="742" cy="728" r="22" fill="#E2603A"/>
+    <circle cx="742" cy="728" r="22" fill="#16A673"/>
     <circle cx="742" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="742" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
+    <text x="742" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
     
-    <text x="776" y="734" class="b">Ma Saison</text>
+    <text x="776" y="734" class="b">Passerelle Football</text>
   </g>
 <g class="j">
     
-    <circle cx="1014" cy="728" r="22" fill="#1BA3AB"/>
+    <circle cx="1014" cy="728" r="22" fill="#E2603A"/>
     <circle cx="1014" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="1014" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+    <text x="1014" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
     
-    <text x="1048" y="734" class="b">Robotics Lab</text>
+    <text x="1048" y="734" class="b">Ma Saison</text>
+  </g>
+<g class="j">
+    
+    <circle cx="1286" cy="728" r="22" fill="#1BA3AB"/>
+    <circle cx="1286" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="1286" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+    
+    <text x="1320" y="734" class="b">Robotics Lab</text>
   </g>
 <g class="balle"><circle r="8.5" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.6"/><circle r="3" fill="#0B0D10"/></g>
 </svg>

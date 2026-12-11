@@ -30,66 +30,70 @@
   <text x="72" y="232" class="acc">Je conçois des produits complets — données, moteur,</text>
 <text x="72" y="266" class="acc">interface, tests — autour du sport, de la décision</text>
 <text x="72" y="300" class="acc">et du jeu.</text>
-  <text x="72" y="364" class="st">15 projets publics · 14 démos jouables · 0 requête réseau</text>
+  <text x="72" y="364" class="st">16 projets publics · 15 démos jouables · 0 requête réseau</text>
   <g class="t" style="animation-delay:0.00s">
-      <rect x="848" y="102" width="64" height="64" rx="16" fill="#2FBF71" fill-opacity="0.42" stroke="#2FBF71" stroke-opacity="0.95"/>
-      <text x="880" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">XI</text>
+      <rect x="772" y="102" width="64" height="64" rx="16" fill="#2FBF71" fill-opacity="0.42" stroke="#2FBF71" stroke-opacity="0.95"/>
+      <text x="804" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">XI</text>
     </g>
 <g class="t" style="animation-delay:0.08s">
-      <rect x="924" y="102" width="64" height="64" rx="16" fill="#4C8DFF" fill-opacity="0.16" stroke="#4C8DFF" stroke-opacity="0.45"/>
-      <text x="956" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">VA</text>
+      <rect x="848" y="102" width="64" height="64" rx="16" fill="#4C8DFF" fill-opacity="0.16" stroke="#4C8DFF" stroke-opacity="0.45"/>
+      <text x="880" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">VA</text>
     </g>
 <g class="t" style="animation-delay:0.16s">
-      <rect x="1000" y="102" width="64" height="64" rx="16" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-opacity="0.45"/>
-      <text x="1032" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">λ90</text>
+      <rect x="924" y="102" width="64" height="64" rx="16" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-opacity="0.45"/>
+      <text x="956" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">λ90</text>
     </g>
 <g class="t" style="animation-delay:0.24s">
-      <rect x="1076" y="102" width="64" height="64" rx="16" fill="#2E9A66" fill-opacity="0.16" stroke="#2E9A66" stroke-opacity="0.45"/>
-      <text x="1108" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">BO</text>
+      <rect x="1000" y="102" width="64" height="64" rx="16" fill="#2E9A66" fill-opacity="0.16" stroke="#2E9A66" stroke-opacity="0.45"/>
+      <text x="1032" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">BO</text>
     </g>
 <g class="t" style="animation-delay:0.32s">
+      <rect x="1076" y="102" width="64" height="64" rx="16" fill="#3CCF80" fill-opacity="0.16" stroke="#3CCF80" stroke-opacity="0.45"/>
+      <text x="1108" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">AR</text>
+    </g>
+<g class="t" style="animation-delay:0.40s">
       <rect x="1152" y="102" width="64" height="64" rx="16" fill="#16A673" fill-opacity="0.16" stroke="#16A673" stroke-opacity="0.45"/>
       <text x="1184" y="141" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
     </g>
-<g class="t" style="animation-delay:0.40s">
-      <rect x="848" y="178" width="64" height="64" rx="16" fill="#2F8F63" fill-opacity="0.16" stroke="#2F8F63" stroke-opacity="0.45"/>
-      <text x="880" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">AC</text>
-    </g>
 <g class="t" style="animation-delay:0.48s">
-      <rect x="924" y="178" width="64" height="64" rx="16" fill="#D9A441" fill-opacity="0.16" stroke="#D9A441" stroke-opacity="0.45"/>
-      <text x="956" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">XV</text>
+      <rect x="772" y="178" width="64" height="64" rx="16" fill="#2F8F63" fill-opacity="0.16" stroke="#2F8F63" stroke-opacity="0.45"/>
+      <text x="804" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">AC</text>
     </g>
 <g class="t" style="animation-delay:0.56s">
-      <rect x="1000" y="178" width="64" height="64" rx="16" fill="#D0B06D" fill-opacity="0.16" stroke="#D0B06D" stroke-opacity="0.45"/>
-      <text x="1032" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">BE</text>
+      <rect x="848" y="178" width="64" height="64" rx="16" fill="#D9A441" fill-opacity="0.16" stroke="#D9A441" stroke-opacity="0.45"/>
+      <text x="880" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">XV</text>
     </g>
 <g class="t" style="animation-delay:0.64s">
-      <rect x="1076" y="178" width="64" height="64" rx="16" fill="#4F7CFF" fill-opacity="0.16" stroke="#4F7CFF" stroke-opacity="0.45"/>
-      <text x="1108" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">ÉG</text>
+      <rect x="924" y="178" width="64" height="64" rx="16" fill="#D0B06D" fill-opacity="0.16" stroke="#D0B06D" stroke-opacity="0.45"/>
+      <text x="956" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">BE</text>
     </g>
 <g class="t" style="animation-delay:0.72s">
-      <rect x="1152" y="178" width="64" height="64" rx="16" fill="#C8A96A" fill-opacity="0.16" stroke="#C8A96A" stroke-opacity="0.45"/>
-      <text x="1184" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">PA</text>
+      <rect x="1000" y="178" width="64" height="64" rx="16" fill="#4F7CFF" fill-opacity="0.16" stroke="#4F7CFF" stroke-opacity="0.45"/>
+      <text x="1032" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">ÉG</text>
     </g>
 <g class="t" style="animation-delay:0.80s">
-      <rect x="848" y="254" width="64" height="64" rx="16" fill="#E0582C" fill-opacity="0.16" stroke="#E0582C" stroke-opacity="0.45"/>
-      <text x="880" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">VI</text>
+      <rect x="1076" y="178" width="64" height="64" rx="16" fill="#C8A96A" fill-opacity="0.16" stroke="#C8A96A" stroke-opacity="0.45"/>
+      <text x="1108" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">PA</text>
     </g>
 <g class="t" style="animation-delay:0.88s">
-      <rect x="924" y="254" width="64" height="64" rx="16" fill="#E2603A" fill-opacity="0.16" stroke="#E2603A" stroke-opacity="0.45"/>
-      <text x="956" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
+      <rect x="1152" y="178" width="64" height="64" rx="16" fill="#E0582C" fill-opacity="0.16" stroke="#E0582C" stroke-opacity="0.45"/>
+      <text x="1184" y="217" text-anchor="middle" class="ini" fill="#FFFFFF">VI</text>
     </g>
 <g class="t" style="animation-delay:0.96s">
-      <rect x="1000" y="254" width="64" height="64" rx="16" fill="#3FB8D8" fill-opacity="0.16" stroke="#3FB8D8" stroke-opacity="0.45"/>
-      <text x="1032" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">WO</text>
+      <rect x="772" y="254" width="64" height="64" rx="16" fill="#E2603A" fill-opacity="0.16" stroke="#E2603A" stroke-opacity="0.45"/>
+      <text x="804" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
     </g>
 <g class="t" style="animation-delay:1.04s">
-      <rect x="1076" y="254" width="64" height="64" rx="16" fill="#1BA3AB" fill-opacity="0.16" stroke="#1BA3AB" stroke-opacity="0.45"/>
-      <text x="1108" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+      <rect x="848" y="254" width="64" height="64" rx="16" fill="#3FB8D8" fill-opacity="0.16" stroke="#3FB8D8" stroke-opacity="0.45"/>
+      <text x="880" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">WO</text>
     </g>
 <g class="t" style="animation-delay:1.12s">
-      <rect x="1152" y="254" width="64" height="64" rx="16" fill="#E3B341" fill-opacity="0.16" stroke="#E3B341" stroke-opacity="0.45"/>
-      <text x="1184" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">σ52</text>
+      <rect x="924" y="254" width="64" height="64" rx="16" fill="#1BA3AB" fill-opacity="0.16" stroke="#1BA3AB" stroke-opacity="0.45"/>
+      <text x="956" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+    </g>
+<g class="t" style="animation-delay:1.20s">
+      <rect x="1000" y="254" width="64" height="64" rx="16" fill="#E3B341" fill-opacity="0.16" stroke="#E3B341" stroke-opacity="0.45"/>
+      <text x="1032" y="293" text-anchor="middle" class="ini" fill="#FFFFFF">σ52</text>
     </g>
 </g>
 </svg>

@@ -8,21 +8,26 @@
 
 <p>Français · English · Español</p>
 
+<p><kbd>nouveau</kbd> <b>Ardoise</b> — Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons simulées, tactique, mouvements dans un stade 3D et studio de contenu, dans un seul fichier hors ligne. <a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a></p>
 <p><kbd>nouveau</kbd> <b>BECOME</b> — Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès. <a href="https://skysaks.github.io/Become/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Become">Code</a></p>
 
 ## En mouvement
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td width="25%" valign="top">
 <a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><img src="assets/mouvement/vantage.gif" alt="Vantage — Le stade en 3D, vu depuis les tribunes" width="100%"></a>
 <br><sub><b>Vantage</b> · Le stade en 3D, vu depuis les tribunes</sub>
 </td>
-<td width="33%" valign="top">
+<td width="25%" valign="top">
+<a href="https://skysaks.github.io/Ardoise/"><img src="assets/mouvement/ardoise.gif" alt="Ardoise — Une sortie de balle rejouée dans un stade 3D" width="100%"></a>
+<br><sub><b>Ardoise</b> · Une sortie de balle rejouée dans un stade 3D</sub>
+</td>
+<td width="25%" valign="top">
 <a href="https://skysaks.github.io/WORLDLINE/"><img src="assets/mouvement/worldline.gif" alt="WORLDLINE — Une crise mondiale qui se propage, jour après jour" width="100%"></a>
 <br><sub><b>WORLDLINE</b> · Une crise mondiale qui se propage, jour après jour</sub>
 </td>
-<td width="33%" valign="top">
+<td width="25%" valign="top">
 <a href="https://skysaks.github.io/ROBOTICS-LAB/"><img src="assets/mouvement/robotics-lab.gif" alt="Robotics Lab — Une carte démontée pièce par pièce" width="100%"></a>
 <br><sub><b>Robotics Lab</b> · Une carte démontée pièce par pièce</sub>
 </td>
@@ -41,7 +46,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/composition-sombre.svg">
-  <img alt="Composition en 4-3-3. Gardien : Lambda 90. Titulaires : ÉGIDE, Vigie, Parole, BECOME, Boucle, SIGMA 52, Agent Copilot, Vantage, ERA XI, WORLDLINE. Banc : ERA XV, Passerelle Football, Ma Saison, Robotics Lab." src="assets/composition-claire.svg" width="100%">
+  <img alt="Composition en 4-3-3. Gardien : Lambda 90. Titulaires : ÉGIDE, Vigie, Parole, BECOME, Boucle, SIGMA 52, Agent Copilot, Vantage, ERA XI, WORLDLINE. Banc : Ardoise, ERA XV, Passerelle Football, Ma Saison, Robotics Lab." src="assets/composition-claire.svg" width="100%">
 </picture>
 
 ## Sport
@@ -68,18 +73,25 @@
 <p><sub>JavaScript · assistant IA · Playwright</sub><br><a href="https://skysaks.github.io/BOUCLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/BOUCLE">Code</a></p>
 </td>
 <td width="50%" valign="top">
+<a href="https://skysaks.github.io/Ardoise/"><img src="assets/cartes/ardoise.jpg" alt="Ardoise" width="100%"></a>
+<p><b>Ardoise</b> <kbd>nouveau</kbd> — Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons simulées, tactique, mouvements dans un stade 3D et studio de contenu, dans un seul fichier hors ligne.</p>
+<p><sub>JavaScript · three.js · Playwright</sub><br><a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://skysaks.github.io/Passerelle-Football/"><img src="assets/cartes/passerelle.jpg" alt="Passerelle Football" width="100%"></a>
 <p><b>Passerelle Football</b> — Joueurs amateurs, entraîneurs, recruteurs : un profil fait de preuves — vidéo analysée, matchs validés par l'entraîneur.</p>
 <p><sub>JavaScript · SVG · Playwright</sub><br><a href="https://skysaks.github.io/Passerelle-Football/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Passerelle-Football">Code</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/AGENT-COPILOT/"><img src="assets/cartes/agent-copilot.jpg" alt="Agent Copilot" width="100%"></a>
 <p><b>Agent Copilot</b> — Le copilote de l'agent de joueurs : examen FIFA, réseau, prospects, et des recommandations où chaque fait porte son statut.</p>
 <p><sub>JavaScript · copilote IA · Playwright</sub><br><a href="https://skysaks.github.io/AGENT-COPILOT/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/AGENT-COPILOT">Code</a></p>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 <a href="https://skysaks.github.io/ERA-XV/"><img src="assets/cartes/era-xv.jpg" alt="ERA XV" width="100%"></a>
 <p><b>ERA XV</b> — Le même principe au rugby à XV : quinze choix, un plan de jeu, une saison dans la Ligue ERA.</p>
 <p><sub>TypeScript · React · hors ligne</sub><br><a href="https://skysaks.github.io/ERA-XV/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XV">Code</a></p>
