@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-12-12",
-  "commits_30j": 63,
+  "commits_30j": 64,
   "depots_actifs_30j": 15,
   "semaines": [
     0,
@@ -14,7 +14,7 @@
     0,
     35,
     8,
-    20
+    21
   ],
   "derniers": [
     {
@@ -85,7 +85,7 @@
   "vivants": [
     {
       "id": "lambda90",
-      "date": "2026-12-11"
+      "date": "2026-12-12"
     }
   ]
 }

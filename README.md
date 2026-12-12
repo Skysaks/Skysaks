@@ -167,7 +167,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="63 commits sur les 30 derniers jours, 15 dépôts actifs. Dernières mises à jour : Ardoise (aujourd’hui), BECOME (il y a 3 jours), SIGMA 52 (il y a 3 jours), Agent Copilot (il y a 2 semaines)." src="assets/activite-claire.svg" width="100%">
+  <img alt="64 commits sur les 30 derniers jours, 15 dépôts actifs. Dernières mises à jour : Ardoise (aujourd’hui), BECOME (il y a 3 jours), SIGMA 52 (il y a 3 jours), Agent Copilot (il y a 2 semaines)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
