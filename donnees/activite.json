@@ -1,25 +1,25 @@
 {
-  "genere_le": "2026-12-11",
-  "commits_30j": 61,
+  "genere_le": "2026-12-12",
+  "commits_30j": 62,
   "depots_actifs_30j": 15,
   "semaines": [
     0,
     0,
     0,
-    17,
-    36,
-    23,
     27,
-    1,
+    36,
+    22,
+    19,
+    0,
     0,
     35,
-    6,
-    20
+    8,
+    19
   ],
   "derniers": [
     {
       "id": "ardoise",
-      "date": "2026-12-11"
+      "date": "2026-12-12"
     },
     {
       "id": "become",
