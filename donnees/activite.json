@@ -1,33 +1,41 @@
 {
-  "genere_le": "2026-12-13",
-  "commits_30j": 64,
-  "depots_actifs_30j": 15,
+  "genere_le": "2026-12-14",
+  "commits_30j": 68,
+  "depots_actifs_30j": 16,
   "semaines": [
     0,
     0,
     0,
-    30,
-    34,
-    26,
-    14,
+    38,
+    38,
+    23,
+    5,
     0,
-    0,
-    35,
-    10,
-    19
+    7,
+    28,
+    12,
+    21
   ],
   "derniers": [
     {
-      "id": "ardoise",
-      "date": "2026-12-12"
+      "id": "become",
+      "date": "2026-12-14"
     },
     {
-      "id": "become",
-      "date": "2026-12-09"
+      "id": "lambda90",
+      "date": "2026-12-14"
     },
     {
       "id": "sigma52",
-      "date": "2026-12-09"
+      "date": "2026-12-14"
+    },
+    {
+      "id": "vantage",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "ardoise",
+      "date": "2026-12-12"
     },
     {
       "id": "agent-copilot",
@@ -47,10 +55,6 @@
     },
     {
       "id": "era-xv",
-      "date": "2026-11-25"
-    },
-    {
-      "id": "lambda90",
       "date": "2026-11-25"
     },
     {
@@ -76,16 +80,12 @@
     {
       "id": "worldline",
       "date": "2026-11-25"
-    },
-    {
-      "id": "vantage",
-      "date": "2026-11-01"
     }
   ],
   "vivants": [
     {
       "id": "lambda90",
-      "date": "2026-12-13"
+      "date": "2026-12-14"
     }
   ]
 }
