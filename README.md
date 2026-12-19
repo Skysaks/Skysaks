@@ -167,7 +167,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="68 commits sur les 30 derniers jours, 16 dépôts actifs. Dernières mises à jour : BECOME (il y a 4 jours), Lambda 90 (il y a 4 jours), SIGMA 52 (il y a 4 jours), Vantage (il y a 4 jours)." src="assets/activite-claire.svg" width="100%">
+  <img alt="68 commits sur les 30 derniers jours, 16 dépôts actifs. Dernières mises à jour : BECOME (il y a 5 jours), Lambda 90 (il y a 5 jours), SIGMA 52 (il y a 5 jours), Vantage (il y a 5 jours)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
