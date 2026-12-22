@@ -18,35 +18,35 @@
 <text x="56" y="72" class="k">ACTIVITÉ · 30 JOURS</text>
 <text x="50" y="172" class="gros">68</text>
 <text x="56" y="208" class="lb">commits sur les 30 derniers jours</text>
-<text x="56" y="236" class="pt">16 dépôts actifs sur 16 · relevé du 21 déc. 2026</text>
+<text x="56" y="236" class="pt">16 dépôts actifs sur 16 · relevé du 22 déc. 2026</text>
 <text x="486" y="72" class="k">12 DERNIÈRES SEMAINES</text>
 <rect x="486.0" y="233.0" width="19.5" height="3.0" rx="4" fill="#0B0D10" fill-opacity="0.08"/>
 <rect x="513.5" y="233.0" width="19.5" height="3.0" rx="4" fill="#0B0D10" fill-opacity="0.08"/>
 <rect x="541.0" y="108.0" width="19.5" height="128.0" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
 <rect x="568.5" y="108.0" width="19.5" height="128.0" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
-<rect x="596.0" y="158.5" width="19.5" height="77.5" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
-<rect x="623.5" y="219.2" width="19.5" height="16.8" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
+<rect x="596.0" y="151.8" width="19.5" height="84.2" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
+<rect x="623.5" y="225.9" width="19.5" height="10.1" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
 <rect x="651.0" y="233.0" width="19.5" height="3.0" rx="4" fill="#0B0D10" fill-opacity="0.08"/>
-<rect x="678.5" y="212.4" width="19.5" height="23.6" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
+<rect x="678.5" y="205.7" width="19.5" height="30.3" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
 <rect x="706.0" y="141.7" width="19.5" height="94.3" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
 <rect x="733.5" y="195.6" width="19.5" height="40.4" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
-<rect x="761.0" y="165.3" width="19.5" height="70.7" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
+<rect x="761.0" y="172.0" width="19.5" height="64.0" rx="4" fill="#0B0D10" fill-opacity="0.26"/>
 <rect x="788.5" y="233.0" width="19.5" height="3.0" rx="4" fill="#2FBF71" fill-opacity="1"/>
-<text x="486" y="262" class="pt">29 sept.</text>
+<text x="486" y="262" class="pt">30 sept.</text>
 <text x="808" y="262" text-anchor="end" class="pt">cette semaine</text>
 <text x="880" y="72" class="k">DERNIÈRES MISES À JOUR</text>
 <circle cx="880" cy="117" r="6" fill="#D0B06D"/>
   <text x="898" y="122" class="nm">BECOME</text><rect x="986" y="106" width="70" height="22" rx="11" fill="#D0B06D" fill-opacity="0.28"/><text x="1021" y="121" text-anchor="middle" class="tag" fill="#0B0D10">NOUVEAU</text>
-  <text x="1224" y="122" text-anchor="end" class="dt">il y a 7 jours</text>
+  <text x="1224" y="122" text-anchor="end" class="dt">il y a 8 jours</text>
 <circle cx="880" cy="163" r="6" fill="#7C5CFF"/>
   <text x="898" y="168" class="nm">Lambda 90</text>
-  <text x="1224" y="168" text-anchor="end" class="dt">il y a 7 jours</text>
+  <text x="1224" y="168" text-anchor="end" class="dt">il y a 8 jours</text>
 <circle cx="880" cy="209" r="6" fill="#E3B341"/>
   <text x="898" y="214" class="nm">SIGMA 52</text>
-  <text x="1224" y="214" text-anchor="end" class="dt">il y a 7 jours</text>
+  <text x="1224" y="214" text-anchor="end" class="dt">il y a 8 jours</text>
 <circle cx="880" cy="255" r="6" fill="#4C8DFF"/>
   <text x="898" y="260" class="nm">Vantage</text>
-  <text x="1224" y="260" text-anchor="end" class="dt">il y a 7 jours</text>
+  <text x="1224" y="260" text-anchor="end" class="dt">il y a 8 jours</text>
 <circle class="pouls" cx="62" cy="285" r="9" fill="#7C5CFF"/><circle cx="62" cy="285" r="5" fill="#7C5CFF"/>
   <text x="80" y="290" class="vv"><tspan font-weight="700" fill="#0B0D10">Lambda 90</tspan> · données recalculées automatiquement chaque jour — dernière mise à jour aujourd’hui</text>
 </svg>
