@@ -303,19 +303,11 @@
   ],
   "derniers": [
     {
-      "id": "agent-copilot",
+      "id": "mandat",
       "date": "2026-12-23"
     },
     {
-      "id": "ardoise",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "become",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "boucle",
+      "id": "pareto",
       "date": "2026-12-23"
     },
     {
@@ -323,7 +315,39 @@
       "date": "2026-12-23"
     },
     {
+      "id": "vigie",
+      "date": "2026-12-23"
+    },
+    {
       "id": "egide",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "parole",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "become",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "worldline",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "robotics-lab",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "vantage",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "sigma52",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "lambda90",
       "date": "2026-12-23"
     },
     {
@@ -335,23 +359,15 @@
       "date": "2026-12-23"
     },
     {
-      "id": "lambda90",
+      "id": "ardoise",
       "date": "2026-12-23"
     },
     {
-      "id": "ma-saison",
+      "id": "boucle",
       "date": "2026-12-23"
     },
     {
-      "id": "mandat",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "pareto",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "parole",
+      "id": "agent-copilot",
       "date": "2026-12-23"
     },
     {
@@ -359,23 +375,7 @@
       "date": "2026-12-23"
     },
     {
-      "id": "robotics-lab",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "sigma52",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "vantage",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "vigie",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "worldline",
+      "id": "ma-saison",
       "date": "2026-12-23"
     }
   ],

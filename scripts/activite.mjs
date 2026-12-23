@@ -91,7 +91,9 @@ const avant = existsSync(fichier) ? JSON.parse(readFileSync(fichier, 'utf8')) : 
 const demos = {};
 for (const [id, p] of Object.entries(P.projets)) if (p.demo) demos[id] = (await demoRepond(p.demo)) ?? avant.demos?.[id] ?? true;
 
-derniers.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+// À date égale, l'ordre du profil décide.
+const rang = P.sections.flatMap((s) => s.projets);
+derniers.sort((a, b) => b.date.localeCompare(a.date) || rang.indexOf(a.id) - rang.indexOf(b.id));
 const sortie = {
   genere_le: aujourdhui,
   commits_30j: commits30,
