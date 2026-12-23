@@ -40,3 +40,15 @@ export function hasard(graine) {
   let s = (graine >>> 0) || 1;
   return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
+
+export const COULEUR = /^#[0-9a-f]{6}$/i;
+
+/** true : répond ; false : erreur du serveur (404…) ; null : réseau indisponible, on garde le dernier état connu. */
+export async function demoRepond(url) {
+  if (!/^https:\/\/skysaks\.github\.io\//.test(url)) return null;
+  try {
+    const r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15_000) });
+    if (r.ok) return true;
+    return r.status === 404 ? false : null;
+  } catch { return null; }
+}

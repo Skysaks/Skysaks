@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { demoRepond } from './outils.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
@@ -77,15 +78,6 @@ if (lus === 0) {
   process.exit(1);
 }
 
-/** true : répond ; false : erreur du serveur (404…) ; null : réseau indisponible, on garde le dernier état connu. */
-async function demoRepond(url) {
-  if (!/^https:\/\/skysaks\.github\.io\//.test(url)) return null;
-  try {
-    const r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15_000) });
-    if (r.ok) return true;
-    return r.status === 404 ? false : null;
-  } catch { return null; }
-}
 const fichier = join(ROOT, 'donnees', 'activite.json');
 const avant = existsSync(fichier) ? JSON.parse(readFileSync(fichier, 'utf8')) : {};
 const demos = {};

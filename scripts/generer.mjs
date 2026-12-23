@@ -10,9 +10,19 @@ import { heros, formesConnues } from './heros.mjs';
 import { nego, casDuJour, commentaire, euros, REPONSES } from './nego.mjs';
 import { reseau } from './reseau.mjs';
 import { ville } from './ville.mjs';
+import { carteDessinee } from './carte.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
+// Un dépôt archivé ou retiré du public (relevé par scripts/decouvrir.mjs) quitte la page ; sa fiche reste dans profil.json.
+const fDepots = join(ROOT, 'donnees', 'depots.json');
+const masques = new Set(existsSync(fDepots) ? JSON.parse(readFileSync(fDepots, 'utf8')).masques : []);
+if (masques.size) {
+  for (const id of masques) delete P.projets[id];
+  P.sections = P.sections.map((s) => ({ ...s, projets: s.projets.filter((id) => !masques.has(id)) })).filter((s) => s.projets.length);
+  P.banniere.scenes = P.banniere.scenes.filter((s) => !masques.has(s.projet));
+  if (masques.has(P.a_la_une)) P.a_la_une = P.sections[0].projets[0];
+}
 const check = process.argv.includes('--check');
 const RAW = `https://github.com/${P.identite.compte}`;
 
@@ -27,7 +37,6 @@ for (const id of ids) {
   const p = P.projets[id];
   for (const k of ['nom', 'depot', 'ligne', 'couleur']) if (!p[k]) erreurs.push(`${id} : champ « ${k} » manquant`);
   if (!/^#[0-9a-f]{6}$/i.test(p.couleur ?? '')) erreurs.push(`${id} : couleur attendue au format #RRGGBB`);
-  if (!existsSync(join(ROOT, 'assets', 'cartes', `${id}.jpg`))) erreurs.push(`${id} : image assets/cartes/${id}.jpg absente`);
   if (!places.includes(id)) erreurs.push(`${id} : défini mais placé dans aucune section`);
 }
 if (new Set(places).size !== places.length) erreurs.push('un projet apparaît deux fois');
@@ -86,7 +95,10 @@ const jouables = ordre.filter((p) => demoDe(p.id));
 // Le projet mis en avant chaque jour vient des sections ouvertes.
 const enVue = P.sections.filter((s) => !s.repliee).flatMap((s) => s.projets).map((id) => ordre.find((p) => p.id === id)).filter((p) => demoDe(p.id));
 const jour = A?.genere_le ?? '2026-01-01';
-const affiche = (enVue.length ? enVue : ordre)[numeroJour(jour) % (enVue.length || ordre.length)];
+// Un projet tout juste ajouté passe devant pendant trois jours.
+const recents = enVue.filter((p) => p.ajoute_le && joursEntre(p.ajoute_le, jour) <= 2);
+const choix = [recents, enVue, ordre].find((l) => l.length);
+const affiche = choix[numeroJour(jour) % choix.length];
 const cas = casDuJour(jour);
 const chiffres = [`${ordre.length} projets`, `${jouables.length} démos jouables`, 'aucune installation'];
 
@@ -96,13 +108,22 @@ const html = xml;
 const lien = (id) => demoDe(id) ?? `${RAW}/${P.projets[id].depot}`;
 const liens = (id, verbe = 'Essayer') => [demoDe(id) && `<a href="${demoDe(id)}"><b>${verbe}</b></a>`, `<a href="${RAW}/${P.projets[id].depot}">Code</a>`].filter(Boolean).join(' · ');
 
+/** Image fixe du projet. Sans image fournie, une carte est dessinée avec son nom, sa phrase et sa couleur. */
+const cartes = {};
+function fixe(id) {
+  const ext = ['jpg', 'png'].find((e) => existsSync(join(ROOT, 'assets', 'cartes', `${id}.${e}`)));
+  if (ext) return `assets/cartes/${id}.${ext}`;
+  cartes[`assets/cartes/${id}.svg`] = carteDessinee(P.projets[id], sigle(P.projets[id]));
+  return `assets/cartes/${id}.svg`;
+}
+
 /** Carte d'un projet : animée si assets/cartes/<id>.webp existe, fixe pour qui préfère moins de mouvement. */
 function carte(id) {
   const p = P.projets[id], alt = `alt="${html(p.nom)}" width="100%"`;
   const anime = existsSync(join(ROOT, 'assets', 'cartes', `${id}.webp`));
   return `<a href="${lien(id)}">${anime
-    ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/${id}.jpg"><img src="assets/cartes/${id}.webp" ${alt}></picture>`
-    : `<img src="assets/cartes/${id}.jpg" ${alt}>`}</a>`;
+    ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${fixe(id)}"><img src="assets/cartes/${id}.webp" ${alt}></picture>`
+    : `<img src="${fixe(id)}" ${alt}>`}</a>`;
 }
 function cellule(id) {
   const p = P.projets[id];
@@ -215,6 +236,7 @@ const quatre = (base, rendu) => Object.fromEntries([false, true].flatMap((mobile
 const teintes = [P.projets[P.a_la_une].couleur, '#35C98B'];   // ce qui coûte, ce qui rapporte
 const sorties = {
   'README.md': readme,
+  ...cartes,
   ...quatre('banniere', (theme, mobile) => heros({ theme, mobile, P, projets: ordre, chiffres, sigle })),
   ...quatre('reseau', (theme, mobile) => reseau({ theme, mobile, P, nouveau: estNouveau })),
   ...(A?.jours ? quatre('activite', (theme, mobile) => ville({ theme, mobile, P, A, ilYa })) : {}),

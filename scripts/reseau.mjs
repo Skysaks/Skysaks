@@ -33,12 +33,12 @@ export function reseau({ theme, mobile, P, nouveau }) {
     H = y + 8;
   } else {
     const y0 = 206, pas = 128, x0 = 292, x1 = 1108;
-    H = y0 + pas * (S.length - 1) + 118;
+    H = y0 + pas * (S.length - 1) + 118 + (S[S.length - 1].projets.length > 9 ? 21 : 0);
     origine = [m + 34, y0 + (pas * (S.length - 1)) / 2];
     S.forEach((s, k) => {
       const y = y0 + k * pas, n = s.projets.length, dy = Math.abs(y - origine[1]);
-      const dx = (x1 - x0 - 40) / Math.max(n - 1, 1), serre = dx < 150;
-      const stations = s.projets.map((id, i) => ({ id, x: f(x0 + 40 + i * dx), y, tx: f(x0 + 40 + i * dx), ty: y + 36 + (serre && i % 2 ? 21 : 0), a: 'middle' }));
+      const dx = (x1 - x0 - 40) / Math.max(n - 1, 1), rangs = dx < 95 ? 3 : dx < 150 ? 2 : 1;
+      const stations = s.projets.map((id, i) => ({ id, x: f(x0 + 40 + i * dx), y, tx: f(x0 + 40 + i * dx), ty: y + 36 + (i % rangs) * 21, a: 'middle' }));
       // Virages à 45° : la voie quitte l'origine, monte ou descend, puis file à l'horizontale.
       const coude = 248 - dy;
       lignes.push({ s, stations, titre: [x0 - 34, y - 24], pts: [origine, [Math.max(coude, origine[0]), origine[1]], [248, y], [x1, y]], suite: [[x1 + 16, y], [1206, y]] });

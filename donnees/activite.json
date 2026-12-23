@@ -386,9 +386,9 @@
     }
   ],
   "demos": {
-    "mandat": false,
-    "pareto": false,
-    "debrief": false,
+    "mandat": true,
+    "pareto": true,
+    "debrief": true,
     "era-xi": true,
     "era-xv": true,
     "vantage": true,

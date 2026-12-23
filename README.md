@@ -20,19 +20,19 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
 <summary><b>Accepter la remise</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/accepter-mobile.svg"><img alt="Accepter la remise" src="assets/nego/accepter.svg" width="100%"></picture>
-<p><b>8 % sur le prix, 32 % sur la marge.</b> Elle passe de 6 000 € à 4 080 €. Pour retrouver le même total, il faut vendre 47 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://github.com/Skysaks/Mandat">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>8 % sur le prix, 32 % sur la marge.</b> Elle passe de 6 000 € à 4 080 €. Pour retrouver le même total, il faut vendre 47 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </details>
 <details>
 <summary><b>Refuser net</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/refuser-mobile.svg"><img alt="Refuser net" src="assets/nego/refuser.svg" width="100%"></picture>
-<p><b>La marge est intacte : 6 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://github.com/Skysaks/Pareto">PARETO</a> construit trois offres de même valeur pour toi.</p>
+<p><b>La marge est intacte : 6 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
 </details>
 <details>
 <summary><b>Échanger contre quelque chose</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/echanger-mobile.svg"><img alt="Échanger contre quelque chose" src="assets/nego/echanger.svg" width="100%"></picture>
-<p><b>−4 % contre une commande doublée.</b> La marge descend à 5 040 € par lot, mais 10 080 € sont acquis au total, contre 6 000 € au départ.<br>Après la réunion, <a href="https://github.com/Skysaks/Debrief">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>−4 % contre une commande doublée.</b> La marge descend à 5 040 € par lot, mais 10 080 € sont acquis au total, contre 6 000 € au départ.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </details>
 
 <sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>
@@ -53,21 +53,21 @@ Préparer, négocier, analyser : trois outils qui partagent le même format et l
 <table>
 <tr>
 <td colspan="2" valign="top">
-<a href="https://github.com/Skysaks/Mandat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Mandat/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
 <p><b>MANDAT</b> <kbd>nouveau</kbd><br>Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.</p>
-<p><a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Mandat/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Pareto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
 <p><b>PARETO</b> <kbd>nouveau</kbd><br>Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.</p>
-<p><a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Pareto/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Debrief"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Debrief/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
 <p><b>DÉBRIEF</b> <kbd>nouveau</kbd><br>L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.</p>
-<p><a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Debrief/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
 </td>
 </tr>
 </table>
@@ -197,10 +197,10 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 ## À découvrir ce mercredi 23 déc.
 
-<a href="https://skysaks.github.io/PAROLE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/parole.jpg"><img src="assets/cartes/parole.webp" alt="Parole" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Debrief/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
 
-**Parole** — Le réseau social où la réputation se gagne en tenant parole, devant témoins.
-<br><a href="https://skysaks.github.io/PAROLE/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/PAROLE">Code</a> · <sub>un projet différent chaque jour</sub>
+**DÉBRIEF** — L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.
+<br><a href="https://skysaks.github.io/Debrief/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/Debrief">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 

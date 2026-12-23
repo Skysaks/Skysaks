@@ -140,7 +140,7 @@ export function heros({ theme, mobile, P, projets, chiffres, sigle }) {
 
   // Une pastille par projet ; celle du projet montré s'allume en même temps que sa forme.
   const parLigne = mobile ? Math.ceil(projets.length / 2) : projets.length;
-  const pas = (W - 2 * xt) / parLigne, cote = mobile ? 60 : 54, yt = mobile ? 706 : 410;
+  const pas = (W - 2 * xt) / parLigne, cote = Math.min(mobile ? 60 : 54, Math.floor(pas - 3)), yt = mobile ? 706 : 410;
   const pastilles = projets.map((p, i) => {
     const x = xt + (i % parLigne) * pas + (pas - cote) / 2 - (mobile ? 0 : (pas - cote) / 2) * (1 - (2 * (i % parLigne)) / (parLigne - 1)), y = yt + Math.floor(i / parLigne) * 72;
     const k = scenes.findIndex((s) => s.projet === p.id), c = couleur(p.id);
@@ -156,7 +156,7 @@ export function heros({ theme, mobile, P, projets, chiffres, sigle }) {
   .je{font-size:${mobile ? 34 : 34}px;font-weight:600;letter-spacing:-.01em;fill:${doux}}
   .ph{font-size:${mobile ? 46 : 46}px;font-weight:800;letter-spacing:-.025em;opacity:0;animation:ph ${T}s cubic-bezier(.23,1,.32,1) infinite backwards}
   .st{font-size:${mobile ? 23 : 17}px;font-weight:600;fill:${doux}}
-  .ini{font-size:${mobile ? 21 : 18}px;font-weight:800}
+  .ini{font-size:${(mobile ? 21 : 18) * Math.min(1, cote / 50)}px;font-weight:800}
   .t{animation:in .6s cubic-bezier(.23,1,.32,1) backwards}
   .on{opacity:0;animation:on ${T}s ease infinite}
   .pts{animation:teinte ${T}s ease-in-out infinite}

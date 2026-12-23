@@ -66,6 +66,16 @@
         "mandat",
         "pareto",
         "debrief"
+      ],
+      "mots": [
+        "négoci",
+        "concession",
+        "mandat",
+        "agent ia",
+        "agents ia",
+        "closing",
+        "accord",
+        "offre"
       ]
     },
     {
@@ -77,7 +87,8 @@
         "egide",
         "parole",
         "become"
-      ]
+      ],
+      "par_defaut": true
     },
     {
       "titre": "Simulation et exploration",
@@ -88,6 +99,20 @@
         "robotics-lab",
         "vantage",
         "sigma52"
+      ],
+      "mots": [
+        "simul",
+        "3d",
+        "jeu de stratégie",
+        "jeu",
+        "électron",
+        "robot",
+        "arduino",
+        "raspberry",
+        "poker",
+        "planète",
+        "théorie des jeux",
+        "explor"
       ]
     },
     {
@@ -104,7 +129,19 @@
         "agent-copilot",
         "passerelle",
         "ma-saison"
-      ]
+      ],
+      "mots": [
+        "foot",
+        "rugby",
+        "sport",
+        "match",
+        "joueur",
+        "entraîneur",
+        "stade",
+        "club",
+        "tactique"
+      ],
+      "poids": 2
     }
   ],
   "projets": {
@@ -370,5 +407,8 @@
       "titre": "Tenir sans infrastructure",
       "texte": "Une démonstration tient dans une page autonome : un lien, une pièce jointe ou une clé USB suffit pour l'ouvrir."
     }
-  ]
+  ],
+  "decouverte": {
+    "ignorer": []
+  }
 }

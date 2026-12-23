@@ -1,14 +1,15 @@
 name: Profil
 
-# Régénère README.md et les images dès que profil.json, le générateur ou une carte change, et chaque matin :
-# négociation du jour, projet à découvrir, activité des dépôts, état des démonstrations.
-# Pour faire évoluer le profil : modifier profil.json (directement sur GitHub si besoin) et valider.
+# Tient le profil à jour tout seul.
+# - Chaque heure : cherche les nouveaux dépôts publics et les ajoute, suit les dépôts renommés ou retirés, contrôle les démonstrations.
+# - Une fois par jour, et dès qu'un projet est ajouté : relève l'activité et régénère tout.
+# Pour ne pas attendre : onglet Actions → Profil → Run workflow.
 on:
   push:
     branches: [main]
     paths: ['profil.json', 'scripts/**', 'assets/cartes/**', '.github/workflows/profil.yml']
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,18 +33,25 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Chercher les nouveaux projets
+        id: decouvrir
+        env:
+          GH_TOKEN: ${{ github.token }}   # lecture de la liste publique des dépôts
+        run: node scripts/decouvrir.mjs
       - name: Relever l'activité des dépôts
+        if: steps.decouvrir.outputs.complet == 'true'
         # En cas d'échec réseau, le relevé précédent est conservé : le profil reste publiable.
         run: node scripts/activite.mjs || echo "::warning::Relevé d'activité impossible, données précédentes conservées."
       - name: Valider profil.json et générer
         run: node scripts/generer.mjs
       - name: Valider le résultat s'il a changé
         env:
-          GH_TOKEN: ${{ github.token }}   # jeton exposé à cette seule étape
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.decouvrir.outputs.message }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Profil déjà à jour."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/*.svg assets/nego donnees/activite.json
-          git commit -q -m "Profil régénéré : activité du $(date -u +%F)"
+          git add README.md profil.json assets donnees
+          git commit -q -m "$MESSAGE"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
