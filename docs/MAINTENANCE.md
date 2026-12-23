@@ -40,7 +40,7 @@ Données d'entrée : `profil.json` (écrit à la main) et `donnees/activite.json
    }
    ```
 
-   `demo` peut valoir `null` (le lien « Essayer » disparaît) ; `sigle` est facultatif (sinon les initiales) ; `ajoute_le` (`AAAA-MM-JJ`, facultatif) affiche l'étiquette *nouveau* pendant 45 jours. `ligne` : 190 caractères au plus.
+   `demo` peut valoir `null` (le lien « Essayer » disparaît) ; `sigle` est facultatif (sinon les initiales) ; `ajoute_le` (`AAAA-MM-JJ`, facultatif) affiche l'étiquette *nouveau* pendant 45 jours. `ligne` : 110 caractères au plus.
 3. Placer l'identifiant dans une section (`sections[].projets`).
 4. Pousser. La bannière se met à jour seule : une pastille par projet, compteurs de projets et de démos.
 

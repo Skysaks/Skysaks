@@ -3,6 +3,9 @@ import { xml, palette, POLICE, JOUR, MOIS, dateFr, jourFr, joursEntre, lisible, 
 
 const LIGUES = { 'fr.1': 'Ligue 1', 'en.1': 'Premier League', 'es.1': 'Liga', 'it.1': 'Serie A', 'de.1': 'Bundesliga', 'pt.1': 'Portugal', 'nl.1': 'Pays-Bas' };
 
+/** Trois pourcentages entiers dont la somme fait toujours 100. */
+export const pourcents = (p) => { const [a, , c] = p.map((v) => Math.round(v * 100)); return [a, 100 - a - c, c]; };
+
 /** Un match par championnat, le plus indécis parmi les prochains. */
 export function choisirAffiches(matchs, aujourdhui, n = 4) {
   const futurs = matchs.filter((m) => m.date >= aujourdhui && LIGUES[m.ligue] && joursEntre(aujourdhui, m.date) <= 21);
@@ -23,11 +26,11 @@ export function matchs({ theme, mobile, P, liste, mesure, releve }) {
   const xb = mobile ? 48 : 560, lb = mobile ? 624 : 664, hb = mobile ? 34 : 30;
   const gris = sombre ? '#3A424D' : '#C9CED6', ext = sombre ? '#E8ECF1' : '#2A313B';
   const lignes = liste.map((m, i) => {
-    const y = y0 + i * pas, pct = m.p.map((v) => Math.round(v * 100)); pct[1] = 100 - pct[0] - pct[2];
+    const y = y0 + i * pas, pct = pourcents(m.p);
     const l = m.p.map((v) => (v * (lb - 8)).toFixed(1)).map(Number);
     const yb = mobile ? y + 72 : y + 12;
     const seg = [[xb, l[0], cl], [xb + l[0] + 4, l[1], gris], [xb + l[0] + l[1] + 8, l[2], ext]];
-    const txt = [melange(cl, '#000000', 0) && (sombre ? '#0B0D10' : '#fff'), encre, sombre ? '#0B0D10' : '#fff'];
+    const txt = [sombre ? '#0B0D10' : '#fff', encre, sombre ? '#0B0D10' : '#fff'];
     return `${i ? `<rect x="${mobile ? 48 : 56}" y="${y - (mobile ? 22 : 21)}" width="${W - (mobile ? 96 : 112)}" height="1" fill="${trait}"/>` : ''}
 <text x="${mobile ? 48 : 56}" y="${y + (mobile ? 14 : 16)}" class="lg">${xml(LIGUES[m.ligue].toUpperCase())} · ${xml(jourFr(m.date).toUpperCase())}</text>
 <text x="${mobile ? 48 : 56}" y="${y + (mobile ? 54 : 47)}" class="eq">${xml(m.dom)} <tspan fill="${doux}" font-weight="500">–</tspan> ${xml(m.ext)}</text>
@@ -35,7 +38,7 @@ ${seg.map(([x, w, f], k) => `<rect class="s" x="${x.toFixed(1)}" y="${yb}" width
 <rect class="r" x="${xb}" y="${yb}" width="60" height="${hb}" fill="#fff" fill-opacity=".34" style="animation-delay:${i * 0.35}s"/>`;
   }).join('\n');
   const leg = [['Domicile', cl], ['Nul', gris], ['Extérieur', ext]].map(([t, f], i) => `<rect x="${xb + i * (mobile ? 150 : 118)}" y="${(mobile ? 128 : 100) - 11}" width="12" height="12" rx="3.5" fill="${f}"/><text x="${xb + 19 + i * (mobile ? 150 : 118)}" y="${mobile ? 128 : 100}" class="pt">${t}</text>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(liste.map((m) => `${m.dom} – ${m.ext} : ${m.p.map((v) => Math.round(v * 100)).join(' / ')} %`).join(' ; '))}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(liste.map((m) => `${m.dom} – ${m.ext} : ${pourcents(m.p).join(' / ')} %`).join(' ; '))}">
 <style>
   ${POLICE}
   .k{font-size:${mobile ? 20 : 14}px;font-weight:700;letter-spacing:.16em;fill:${doux}}
@@ -102,7 +105,7 @@ export function ville({ theme, mobile, P, A, ilYa, estNouveau }) {
   .nm{font-size:${mobile ? 26 : 19}px;font-weight:700;fill:${encre}}
   .dt{font-size:${mobile ? 22 : 16}px;font-weight:500;fill:${doux}}
   .v{animation:v 11s cubic-bezier(.23,1,.32,1) infinite backwards}
-  @keyframes v{0%{transform:scaleY(.04);opacity:0}2%{opacity:1}9%,93%{transform:none;opacity:1}97%,100%{transform:scaleY(.04);opacity:0}}
+  @keyframes v{0%,62%{transform:none;animation-timing-function:cubic-bezier(.77,0,.175,1)}69%,72%{transform:scaleY(.05);animation-timing-function:cubic-bezier(.23,1,.32,1)}82%,100%{transform:none}}
   @media (prefers-reduced-motion:reduce){.v{animation:none}}
 </style>
 <rect width="${W}" height="${H}" rx="24" fill="${fond}"/><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="${carte}" stroke="${trait}"/>

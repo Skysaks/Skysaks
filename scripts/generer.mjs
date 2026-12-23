@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { xml, palette, POLICE, surCouleur, joursEntre, numeroJour, jourFr } from './outils.mjs';
 import { heros, formesConnues } from './heros.mjs';
 import { penalty, gardienDuJour, ZONES } from './penalty.mjs';
-import { matchs, choisirAffiches, ville } from './direct.mjs';
+import { matchs, choisirAffiches, pourcents, ville } from './direct.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
@@ -40,7 +40,7 @@ for (const s of P.banniere?.scenes ?? []) {
   if (!s.texte || s.texte.length > 28) erreurs.push(`banniere : texte de 1 à 28 caractères attendu pour ${s.projet}`);
 }
 if ((P.banniere?.scenes ?? []).length < 2) erreurs.push('banniere : deux scènes au moins');
-for (const id of ids) if ((P.projets[id].ligne ?? '').length > 190) erreurs.push(`${id} : « ligne » trop longue (${P.projets[id].ligne.length} caractères, 190 au plus)`);
+for (const id of ids) if ((P.projets[id].ligne ?? '').length > 110) erreurs.push(`${id} : « ligne » trop longue (${P.projets[id].ligne.length} caractères, 110 au plus)`);
 const C = P.composition;
 if (C) {
   const lignesC = String(C.formation ?? '').split('-').map(Number);
@@ -327,7 +327,7 @@ ${image('composition', `Composition en ${C.formation}. Gardien : ${P.projets[C.t
 
 if (affiches.length >= 2) blocs.push(`## En direct du modèle
 
-<a href="${lien('lambda90')}">${image('matchs', `Les prochains matchs selon Lambda 90 : ${affiches.map((m) => `${m.dom} – ${m.ext}, ${m.p.map((v) => Math.round(v * 100)).join(' / ')} %`).join(' ; ')}.`)}</a>`);
+<a href="${lien('lambda90')}">${image('matchs', `Les prochains matchs selon Lambda 90 : ${affiches.map((m) => `${m.dom} – ${m.ext}, ${pourcents(m.p).join(' / ')} %`).join(' ; ')}.`).replace(/\n\s*/g, '')}</a>`); // une seule ligne : dans un lien, GitHub casse un <picture> écrit sur plusieurs
 
 for (const s of P.sections) blocs.push(`## ${html(s.titre)}\n\n${s.sous_titre ? `<sub>${html(s.sous_titre)}</sub>\n\n` : ''}${grille(s.projets)}`);
 

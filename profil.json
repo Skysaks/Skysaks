@@ -131,7 +131,7 @@
       "depot": "ERA-XI",
       "demo": "https://skysaks.github.io/ERA-XI/",
       "couleur": "#2FBF71",
-      "ligne": "Jeu de draft de football en une minute : onze tirages club + époque, une saison de 38 matchs, un lien de défi qui se vérifie tout seul.",
+      "ligne": "Draft de football en une minute : onze tirages club + époque, puis une saison de 38 matchs.",
       "tech": [
         "TypeScript",
         "Next.js",
@@ -145,7 +145,7 @@
       "depot": "ERA-XV",
       "demo": "https://skysaks.github.io/ERA-XV/",
       "couleur": "#D9A441",
-      "ligne": "Le même principe au rugby à XV : quinze choix, un plan de jeu, une saison dans la Ligue ERA.",
+      "ligne": "Le même principe au rugby : quinze choix, un plan de jeu, une saison complète.",
       "tech": [
         "TypeScript",
         "React",
@@ -158,7 +158,7 @@
       "depot": "VANTAGE-STADIUM",
       "demo": "https://skysaks.github.io/VANTAGE-STADIUM/demo/",
       "couleur": "#4C8DFF",
-      "ligne": "Billetterie en 3D : voir le terrain depuis son siège, avant d'acheter sa place.",
+      "ligne": "Billetterie en 3D : voir le terrain depuis son siège avant d'acheter sa place.",
       "tech": [
         "Three.js",
         "WebGL",
@@ -170,7 +170,7 @@
       "depot": "LAMBDA90",
       "demo": null,
       "couleur": "#7C5CFF",
-      "ligne": "Probabilités de football avant-match et en direct, mesurées hors échantillon face aux cotes réelles. Mise à jour automatique.",
+      "ligne": "Probabilités de football avant-match et en direct, comparées aux cotes réelles et recalculées chaque jour.",
       "tech": [
         "Python",
         "modèles probabilistes",
@@ -183,7 +183,7 @@
       "depot": "BOUCLE",
       "demo": "https://skysaks.github.io/BOUCLE/",
       "couleur": "#2E9A66",
-      "ligne": "Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue, avec un garde-fou contre le biais du résultat.",
+      "ligne": "Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue.",
       "tech": [
         "JavaScript",
         "assistant IA",
@@ -195,7 +195,7 @@
       "depot": "Passerelle-Football",
       "demo": "https://skysaks.github.io/Passerelle-Football/",
       "couleur": "#16A673",
-      "ligne": "Joueurs amateurs, entraîneurs, recruteurs : un profil fait de preuves — vidéo analysée, matchs validés par l'entraîneur.",
+      "ligne": "Joueurs amateurs et recruteurs : un profil fait de preuves, matchs validés par l'entraîneur.",
       "tech": [
         "JavaScript",
         "SVG",
@@ -208,7 +208,7 @@
       "depot": "AGENT-COPILOT",
       "demo": "https://skysaks.github.io/AGENT-COPILOT/",
       "couleur": "#2F8F63",
-      "ligne": "Le copilote de l'agent de joueurs : examen FIFA, réseau, prospects, et des recommandations où chaque fait porte son statut.",
+      "ligne": "Le copilote de l'agent de joueurs : examen FIFA, réseau, prospects, faits datés et sourcés.",
       "tech": [
         "JavaScript",
         "copilote IA",
@@ -220,7 +220,7 @@
       "depot": "EGIDE",
       "demo": "https://skysaks.github.io/EGIDE/",
       "couleur": "#4F7CFF",
-      "ligne": "La protection rapprochée à la demande : application client, application agent, portail entreprise, console d'opérations.",
+      "ligne": "La protection rapprochée à la demande : client, agent, entreprise et salle d'opérations.",
       "tech": [
         "JavaScript",
         "deux éditions",
@@ -232,7 +232,7 @@
       "depot": "PAROLE",
       "demo": "https://skysaks.github.io/PAROLE/",
       "couleur": "#C8A96A",
-      "ligne": "Le réseau social où la réputation se gagne en tenant parole : échéance, témoins, juré tiré au sort, verdict à l'aveugle.",
+      "ligne": "Le réseau social où la réputation se gagne en tenant parole, devant témoins.",
       "tech": [
         "JavaScript",
         "temps réel",
@@ -245,7 +245,7 @@
       "depot": "VIGIE",
       "demo": "https://skysaks.github.io/VIGIE/",
       "couleur": "#E0582C",
-      "ligne": "Prospection B2B sur signaux d'achat : score détaillé, messages préparés et contrôlés, rien ne part sans validation humaine.",
+      "ligne": "Prospection B2B sur signaux d'achat : rien ne part sans validation humaine.",
       "tech": [
         "JavaScript",
         "moteur embarqué",
@@ -257,7 +257,7 @@
       "depot": "SAISON-JOURNAL",
       "demo": "https://skysaks.github.io/SAISON-JOURNAL/",
       "couleur": "#E2603A",
-      "ligne": "Un tableau de bord de vie où chaque journée est un match noté sur 100. Une page, sans serveur ni compte.",
+      "ligne": "Un tableau de bord de vie où chaque journée est un match noté sur 100.",
       "tech": [
         "JavaScript",
         "hors ligne",
@@ -269,7 +269,7 @@
       "depot": "WORLDLINE",
       "demo": "https://skysaks.github.io/WORLDLINE/",
       "couleur": "#3FB8D8",
-      "ligne": "Stratégie mondiale sur mobile : 176 pays bâtis sur des données publiques, des crises qui se propagent, l'histoire rejouée.",
+      "ligne": "Stratégie mondiale : 176 pays, des crises qui se propagent, l'histoire à rejouer.",
       "tech": [
         "React",
         "TypeScript",
@@ -281,7 +281,7 @@
       "depot": "ROBOTICS-LAB",
       "demo": "https://skysaks.github.io/ROBOTICS-LAB/",
       "couleur": "#1BA3AB",
-      "ligne": "Apprendre l'électronique en 3D : huit cartes, quinze modules, douze missions et un vérificateur de circuit.",
+      "ligne": "L'électronique en 3D : huit cartes à démonter, douze missions, un vérificateur de circuit.",
       "tech": [
         "Three.js",
         "WebGL",
@@ -293,7 +293,7 @@
       "depot": "SIGMA52",
       "demo": "https://skysaks.github.io/SIGMA52/",
       "couleur": "#E3B341",
-      "ligne": "Un laboratoire de poker hors table : solveurs, cours dont chaque chiffre est recalculé par le moteur, revue EV.",
+      "ligne": "Un labo de poker hors table : solveurs, cours recalculés par le moteur, revue des mains.",
       "tech": [
         "JavaScript",
         "théorie des jeux",
@@ -306,7 +306,7 @@
       "depot": "Become",
       "demo": "https://skysaks.github.io/Become/",
       "couleur": "#D0B06D",
-      "ligne": "Un jeu de progression dans la vraie vie : des quêtes du jour à la taille de son temps, un registre d’XP en ajout seul, des bilans qui prouvent les progrès.",
+      "ligne": "Un jeu de progression dans la vraie vie : des quêtes à la taille de son temps, des progrès prouvés.",
       "tech": [
         "Expo",
         "React Native",
@@ -320,7 +320,7 @@
       "depot": "Ardoise",
       "demo": "https://skysaks.github.io/Ardoise/",
       "couleur": "#3CCF80",
-      "ligne": "Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons, tactique et stade 3D, studio de contenu, académie de 43 leçons. En français et en anglais.",
+      "ligne": "Lire le jeu, le préparer, le montrer : prévisions, tactique, stade 3D, studio et académie.",
       "tech": [
         "JavaScript",
         "three.js",

@@ -8,7 +8,7 @@
   .nm{font-size:19px;font-weight:700;fill:#0B0D10}
   .dt{font-size:16px;font-weight:500;fill:#5B6470}
   .v{animation:v 11s cubic-bezier(.23,1,.32,1) infinite backwards}
-  @keyframes v{0%{transform:scaleY(.04);opacity:0}2%{opacity:1}9%,93%{transform:none;opacity:1}97%,100%{transform:scaleY(.04);opacity:0}}
+  @keyframes v{0%,62%{transform:none;animation-timing-function:cubic-bezier(.77,0,.175,1)}69%,72%{transform:scaleY(.05);animation-timing-function:cubic-bezier(.23,1,.32,1)}82%,100%{transform:none}}
   @media (prefers-reduced-motion:reduce){.v{animation:none}}
 </style>
 <rect width="1280" height="560" rx="24" fill="#F6F6F3"/><rect x="1" y="1" width="1278" height="558" rx="23" fill="#FFFFFF" stroke="rgba(10,12,16,.08)"/>
