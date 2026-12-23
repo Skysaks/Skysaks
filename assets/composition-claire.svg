@@ -39,8 +39,7 @@
     <circle cx="1110" cy="392" r="2.5" fill="rgba(16,80,40,.26)" stroke="none"/>
     <path d="M1068 333.5 A 72 72 0 0 0 1068 450.5"/>
     <rect x="1218" y="352" width="14" height="80" stroke-dasharray="3 3"/>
-  </g>
-<rect class="but" x="1218" y="352" width="14" height="80" rx="2" fill="#2FBF71"/>
+  </g><rect class="but" x="1218" y="352" width="14" height="80" rx="2" fill="#2FBF71"/>
 <path class="trajet" d="M154 416 L380 358 L712 416 L1044 256 L1088 416 L1224 398" fill="none" stroke="#0B0D10" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
 <g class="j">
     <circle class="h" style="animation-name:h0" cx="132" cy="392" r="30" fill="none" stroke="#7C5CFF" stroke-width="3"/>
@@ -70,7 +69,7 @@
     
     <circle cx="358" cy="450" r="30" fill="#C8A96A"/>
     <circle cx="358" cy="450" r="29.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="358" y="456" text-anchor="middle" class="ini" fill="#0B0D10">PA</text>
+    <text x="358" y="456" text-anchor="middle" class="ini" fill="#0B0D10">PR</text>
     
     <text x="358" y="502" text-anchor="middle" class="n">Parole</text>
   </g>
@@ -133,43 +132,43 @@
 <text x="48" y="733" class="k">BANC</text>
 <g class="j">
     
-    <circle cx="198" cy="728" r="22" fill="#3CCF80"/>
-    <circle cx="198" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="198" y="734" text-anchor="middle" class="ini" fill="#0B0D10">AR</text>
+    <circle cx="166" cy="728" r="22" fill="#3CCF80"/>
+    <circle cx="166" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="166" y="734" text-anchor="middle" class="ini" fill="#0B0D10">AR</text>
     
-    <text x="232" y="734" class="b">Ardoise</text>
+    <text x="200" y="734" class="b">Ardoise</text>
   </g>
 <g class="j">
     
-    <circle cx="470" cy="728" r="22" fill="#D9A441"/>
-    <circle cx="470" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="470" y="734" text-anchor="middle" class="ini" fill="#0B0D10">XV</text>
+    <circle cx="390.8" cy="728" r="22" fill="#D9A441"/>
+    <circle cx="390.8" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="390.8" y="734" text-anchor="middle" class="ini" fill="#0B0D10">XV</text>
     
-    <text x="504" y="734" class="b">ERA XV</text>
+    <text x="424.8" y="734" class="b">ERA XV</text>
   </g>
 <g class="j">
     
-    <circle cx="742" cy="728" r="22" fill="#16A673"/>
-    <circle cx="742" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="742" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
+    <circle cx="615.6" cy="728" r="22" fill="#16A673"/>
+    <circle cx="615.6" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="615.6" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
     
-    <text x="776" y="734" class="b">Passerelle Football</text>
+    <text x="649.6" y="734" class="b">Passerelle Football</text>
   </g>
 <g class="j">
     
-    <circle cx="1014" cy="728" r="22" fill="#E2603A"/>
-    <circle cx="1014" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="1014" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
+    <circle cx="840.4000000000001" cy="728" r="22" fill="#E2603A"/>
+    <circle cx="840.4000000000001" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="840.4000000000001" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
     
-    <text x="1048" y="734" class="b">Ma Saison</text>
+    <text x="874.4000000000001" y="734" class="b">Ma Saison</text>
   </g>
 <g class="j">
     
-    <circle cx="1286" cy="728" r="22" fill="#1BA3AB"/>
-    <circle cx="1286" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
-    <text x="1286" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+    <circle cx="1065.2" cy="728" r="22" fill="#1BA3AB"/>
+    <circle cx="1065.2" cy="728" r="21.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="1065.2" y="734" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
     
-    <text x="1320" y="734" class="b">Robotics Lab</text>
+    <text x="1099.2" y="734" class="b">Robotics Lab</text>
   </g>
 <g class="balle"><circle r="8.5" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.6"/><circle r="3" fill="#0B0D10"/></g>
 </svg>

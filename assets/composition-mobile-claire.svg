@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1400" width="720" height="1400" role="img" aria-label="Le onze de départ — 4-3-3">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  .k{font-size:20px;font-weight:700;letter-spacing:.22em;fill:#5B6470}
+  .s{font-size:27px;font-weight:600;fill:#0B0D10}
+  .n{font-size:19px;font-weight:700;fill:#0B0D10}
+  .b{font-size:21px;font-weight:700;fill:#0B0D10}
+  .ini{font-size:19px;font-weight:800}
+  .c{font-size:12px;font-weight:800}
+  .lg{font-size:13px;font-weight:600;fill:#5B6470}
+  .h{opacity:0;transform-box:fill-box;transform-origin:center;animation:10.00s linear infinite}
+  .balle{animation:balle 10.00s infinite}
+  .but{opacity:0;animation:but 10.00s linear infinite}
+  .trajet{stroke-dasharray:2 9;animation:defile 1.2s linear infinite}
+  @keyframes balle{0.00%{transform:translate(382px,1098px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}9.00%{transform:translate(382px,1098px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}17.50%{transform:translate(306px,872px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}24.00%{transform:translate(306px,872px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}32.50%{transform:translate(382px,627px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}39.00%{transform:translate(382px,627px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}47.50%{transform:translate(222px,382px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}54.00%{transform:translate(222px,382px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}62.50%{transform:translate(382px,338px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}69.00%{transform:translate(382px,338px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}74.00%{transform:translate(366px,156px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}90.00%{transform:translate(366px,156px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.2,1)}96.00%{transform:translate(382px,1098px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.2,1)}100.00%{transform:translate(382px,1098px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}}
+  @keyframes but{0%,74.00%{opacity:0}74.50%{opacity:.55}88.00%{opacity:0}100%{opacity:0}}
+  @keyframes defile{to{stroke-dashoffset:-11}}
+  @keyframes h0{0%,0.00%{opacity:0;transform:scale(1)}0.50%{opacity:.95;transform:scale(1)}9.00%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}@keyframes h1{0%,17.50%{opacity:0;transform:scale(1)}18.00%{opacity:.95;transform:scale(1)}26.50%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}@keyframes h2{0%,32.50%{opacity:0;transform:scale(1)}33.00%{opacity:.95;transform:scale(1)}41.50%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}@keyframes h3{0%,47.50%{opacity:0;transform:scale(1)}48.00%{opacity:.95;transform:scale(1)}56.50%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}@keyframes h4{0%,62.50%{opacity:0;transform:scale(1)}63.00%{opacity:.95;transform:scale(1)}71.50%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}
+  @media (prefers-reduced-motion:reduce){.h,.but{animation:none;opacity:0}.balle,.trajet{animation:none}.balle{transform:translate(382px,1098px)}}
+</style>
+<rect width="720" height="1400" rx="24" fill="#F6F6F3"/>
+<text x="48" y="64" class="k">COMPOSITION · 4-3-3</text>
+<text x="48" y="108" class="s">Les projets, un même système de jeu</text>
+
+<g transform="translate(48 1158) rotate(-90)"><rect x="0" y="0" width="1010" height="624" rx="18" fill="#E6EFE8"/>
+  <rect x="72.14285714285714" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="216.42857142857142" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="360.7142857142857" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="505" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="649.2857142857143" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="793.5714285714286" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/><rect x="937.8571428571429" y="0" width="72.14285714285714" height="624" fill="rgba(16,80,40,.045)"/>
+  <g fill="none" stroke="rgba(16,80,40,.26)" stroke-width="2">
+    <rect x="14" y="14" width="982" height="596" rx="4"/>
+    <line x1="505" y1="14" x2="505" y2="610"/>
+    <circle cx="505" cy="312" r="74"/>
+    <circle cx="505" cy="312" r="3" fill="rgba(16,80,40,.26)" stroke="none"/>
+    <rect x="14" y="152" width="150" height="320"/>
+    <rect x="14" y="238" width="54" height="148"/>
+    <circle cx="122" cy="312" r="2.5" fill="rgba(16,80,40,.26)" stroke="none"/>
+    <path d="M164 253.5 A 72 72 0 0 1 164 370.5"/>
+    <rect x="0" y="272" width="14" height="80" stroke-dasharray="3 3"/>
+    <rect x="846" y="152" width="150" height="320"/>
+    <rect x="942" y="238" width="54" height="148"/>
+    <circle cx="888" cy="312" r="2.5" fill="rgba(16,80,40,.26)" stroke="none"/>
+    <path d="M846 253.5 A 72 72 0 0 0 846 370.5"/>
+    <rect x="996" y="272" width="14" height="80" stroke-dasharray="3 3"/>
+  </g><rect class="but" x="996" y="272" width="14" height="80" rx="2" fill="#2FBF71"/></g>
+<path class="trajet" d="M382 1098 L306 872 L382 627 L222 382 L382 338 L366 156" fill="none" stroke="#0B0D10" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+<g class="j">
+    <circle class="h" style="animation-name:h0" cx="360" cy="1074" r="36" fill="none" stroke="#7C5CFF" stroke-width="3"/>
+    <circle cx="360" cy="1074" r="36" fill="#7C5CFF"/>
+    <circle cx="360" cy="1074" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="360" y="1080" text-anchor="middle" class="ini" fill="#FFFFFF">λ90</text>
+    
+    <text x="360" y="1136" text-anchor="middle" class="n">Lambda 90</text>
+  </g>
+<g class="j">
+    
+    <circle cx="133" cy="848" r="36" fill="#4F7CFF"/>
+    <circle cx="133" cy="848" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="133" y="854" text-anchor="middle" class="ini" fill="#FFFFFF">ÉG</text>
+    
+    <text x="133" y="910" text-anchor="middle" class="n">ÉGIDE</text>
+  </g>
+<g class="j">
+    <circle class="h" style="animation-name:h1" cx="284" cy="848" r="36" fill="none" stroke="#E0582C" stroke-width="3"/>
+    <circle cx="284" cy="848" r="36" fill="#E0582C"/>
+    <circle cx="284" cy="848" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="284" y="854" text-anchor="middle" class="ini" fill="#FFFFFF">VI</text>
+    
+    <text x="284" y="910" text-anchor="middle" class="n">Vigie</text>
+  </g>
+<g class="j">
+    
+    <circle cx="436" cy="848" r="36" fill="#C8A96A"/>
+    <circle cx="436" cy="848" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="436" y="854" text-anchor="middle" class="ini" fill="#0B0D10">PR</text>
+    
+    <text x="436" y="910" text-anchor="middle" class="n">Parole</text>
+  </g>
+<g class="j">
+    
+    <circle cx="587" cy="848" r="36" fill="#D0B06D"/>
+    <circle cx="587" cy="848" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="587" y="854" text-anchor="middle" class="ini" fill="#0B0D10">BE</text>
+    
+    <text x="587" y="910" text-anchor="middle" class="n">BECOME</text>
+  </g>
+<g class="j">
+    
+    <circle cx="200" cy="603" r="36" fill="#2E9A66"/>
+    <circle cx="200" cy="603" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="200" y="609" text-anchor="middle" class="ini" fill="#FFFFFF">BO</text>
+    
+    <text x="200" y="665" text-anchor="middle" class="n">Boucle</text>
+  </g>
+<g class="j">
+    <circle class="h" style="animation-name:h2" cx="360" cy="603" r="36" fill="none" stroke="#E3B341" stroke-width="3"/>
+    <circle cx="360" cy="603" r="36" fill="#E3B341"/>
+    <circle cx="360" cy="603" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="360" y="609" text-anchor="middle" class="ini" fill="#0B0D10">σ52</text>
+    
+    <text x="360" y="665" text-anchor="middle" class="n">SIGMA 52</text>
+  </g>
+<g class="j">
+    
+    <circle cx="520" cy="603" r="36" fill="#2F8F63"/>
+    <circle cx="520" cy="603" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="520" y="609" text-anchor="middle" class="ini" fill="#FFFFFF">AC</text>
+    
+    <text x="520" y="665" text-anchor="middle" class="n">Agent Copilot</text>
+  </g>
+<g class="j">
+    <circle class="h" style="animation-name:h3" cx="200" cy="358" r="36" fill="none" stroke="#4C8DFF" stroke-width="3"/>
+    <circle cx="200" cy="358" r="36" fill="#4C8DFF"/>
+    <circle cx="200" cy="358" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="200" y="364" text-anchor="middle" class="ini" fill="#FFFFFF">VA</text>
+    
+    <text x="200" y="420" text-anchor="middle" class="n">Vantage</text>
+  </g>
+<g class="j">
+    <circle class="h" style="animation-name:h4" cx="360" cy="314" r="36" fill="none" stroke="#2FBF71" stroke-width="3"/>
+    <circle cx="360" cy="314" r="36" fill="#2FBF71"/>
+    <circle cx="360" cy="314" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="360" y="320" text-anchor="middle" class="ini" fill="#0B0D10">XI</text>
+    <circle cx="388.08" cy="285.92" r="10.5" fill="#0B0D10"/><text x="388.08" y="290.42" text-anchor="middle" class="c" fill="#F6F6F3">C</text>
+    <text x="360" y="376" text-anchor="middle" class="n">ERA XI</text>
+  </g>
+<g class="j">
+    
+    <circle cx="520" cy="358" r="36" fill="#3FB8D8"/>
+    <circle cx="520" cy="358" r="35.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="520" y="364" text-anchor="middle" class="ini" fill="#0B0D10">WO</text>
+    
+    <text x="520" y="420" text-anchor="middle" class="n">WORLDLINE</text>
+  </g>
+<text x="48" y="1206" class="k">BANC</text>
+<g class="j">
+    
+    <circle cx="80" cy="1246" r="23" fill="#3CCF80"/>
+    <circle cx="80" cy="1246" r="22.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="80" y="1252" text-anchor="middle" class="ini" fill="#0B0D10">AR</text>
+    
+    <text x="114" y="1252" class="b">Ardoise</text>
+  </g>
+<g class="j">
+    
+    <circle cx="400" cy="1246" r="23" fill="#D9A441"/>
+    <circle cx="400" cy="1246" r="22.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="400" y="1252" text-anchor="middle" class="ini" fill="#0B0D10">XV</text>
+    
+    <text x="434" y="1252" class="b">ERA XV</text>
+  </g>
+<g class="j">
+    
+    <circle cx="80" cy="1302" r="23" fill="#16A673"/>
+    <circle cx="80" cy="1302" r="22.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="80" y="1308" text-anchor="middle" class="ini" fill="#FFFFFF">PF</text>
+    
+    <text x="114" y="1308" class="b">Passerelle Football</text>
+  </g>
+<g class="j">
+    
+    <circle cx="400" cy="1302" r="23" fill="#E2603A"/>
+    <circle cx="400" cy="1302" r="22.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="400" y="1308" text-anchor="middle" class="ini" fill="#FFFFFF">MS</text>
+    
+    <text x="434" y="1308" class="b">Ma Saison</text>
+  </g>
+<g class="j">
+    
+    <circle cx="80" cy="1358" r="23" fill="#1BA3AB"/>
+    <circle cx="80" cy="1358" r="22.5" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <text x="80" y="1364" text-anchor="middle" class="ini" fill="#FFFFFF">RL</text>
+    
+    <text x="114" y="1364" class="b">Robotics Lab</text>
+  </g>
+<g class="balle"><circle r="8.5" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.6"/><circle r="3" fill="#0B0D10"/></g>
+</svg>

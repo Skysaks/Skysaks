@@ -11,29 +11,52 @@
     ],
     "liens": []
   },
+  "banniere": {
+    "debut": "Je construis",
+    "scenes": [
+      {
+        "projet": "era-xi",
+        "forme": "ballon",
+        "texte": "des jeux de football"
+      },
+      {
+        "projet": "vantage",
+        "forme": "stade",
+        "texte": "des stades en 3D"
+      },
+      {
+        "projet": "worldline",
+        "forme": "globe",
+        "texte": "des mondes en crise"
+      },
+      {
+        "projet": "sigma52",
+        "forme": "pique",
+        "texte": "des solveurs de poker"
+      },
+      {
+        "projet": "lambda90",
+        "forme": "cloche",
+        "texte": "des modèles prédictifs"
+      },
+      {
+        "projet": "robotics-lab",
+        "forme": "puce",
+        "texte": "des labos d’électronique"
+      },
+      {
+        "projet": "parole",
+        "forme": "bulle",
+        "texte": "des réseaux sociaux"
+      },
+      {
+        "projet": "egide",
+        "forme": "bouclier",
+        "texte": "des services de protection"
+      }
+    ]
+  },
   "a_la_une": "era-xi",
-  "en_mouvement": [
-    {
-      "projet": "vantage",
-      "fichier": "vantage.gif",
-      "legende": "Le stade en 3D, vu depuis les tribunes"
-    },
-    {
-      "projet": "ardoise",
-      "fichier": "ardoise.gif",
-      "legende": "Une sortie de balle rejouée dans un stade 3D"
-    },
-    {
-      "projet": "worldline",
-      "fichier": "worldline.gif",
-      "legende": "Une crise mondiale qui se propage, jour après jour"
-    },
-    {
-      "projet": "robotics-lab",
-      "fichier": "robotics-lab.gif",
-      "legende": "Une carte démontée pièce par pièce"
-    }
-  ],
   "composition": {
     "titre": "Le onze de départ",
     "sous_titre": "{n} projets, un même système de jeu : données, moteur, interface, tests.",
@@ -71,13 +94,14 @@
       "titre": "Sport",
       "sous_titre": "Jeux, données et outils pour le football et le rugby.",
       "projets": [
+        "era-xi",
         "vantage",
         "lambda90",
-        "boucle",
         "ardoise",
+        "boucle",
+        "era-xv",
         "passerelle",
-        "agent-copilot",
-        "era-xv"
+        "agent-copilot"
       ]
     },
     {
@@ -176,7 +200,8 @@
         "JavaScript",
         "SVG",
         "Playwright"
-      ]
+      ],
+      "sigle": "PF"
     },
     "agent-copilot": {
       "nom": "Agent Copilot",
@@ -212,7 +237,8 @@
         "JavaScript",
         "temps réel",
         "Playwright"
-      ]
+      ],
+      "sigle": "PR"
     },
     "vigie": {
       "nom": "Vigie",
@@ -294,7 +320,7 @@
       "depot": "Ardoise",
       "demo": "https://skysaks.github.io/Ardoise/",
       "couleur": "#3CCF80",
-      "ligne": "Lire le jeu, le préparer, le montrer, l'apprendre, en français et en anglais : prévisions sur 10 000 saisons qui partent de la saison passée, calendrier de pression pour planifier la rotation, enjeux de chaque match de la journée, lignes de points, part de chance et duel de calibrage contre le modèle, labo de quatre modèles notés hors échantillon, recherche automatique d'innovations tactiques, stade 3D, studio multi-plateforme, carnet de match, causerie et académie (43 leçons).",
+      "ligne": "Lire le jeu, le préparer, le montrer : prévisions sur 10 000 saisons, tactique et stade 3D, studio de contenu, académie de 43 leçons. En français et en anglais.",
       "tech": [
         "JavaScript",
         "three.js",

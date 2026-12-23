@@ -2,9 +2,13 @@
 //   node scripts/generer.mjs           écrit les fichiers
 //   node scripts/generer.mjs --check   échoue si les fichiers générés ne sont pas à jour
 // Aucune dépendance : Node 20 ou plus.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { xml, palette, POLICE, surCouleur, joursEntre, numeroJour, jourFr } from './outils.mjs';
+import { heros, formesConnues } from './heros.mjs';
+import { penalty, gardienDuJour, ZONES } from './penalty.mjs';
+import { matchs, choisirAffiches, ville } from './direct.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
@@ -15,7 +19,8 @@ const RAW = `https://github.com/${P.identite.compte}`;
 
 const erreurs = [];
 const ids = Object.keys(P.projets);
-const places = [P.a_la_une, ...P.sections.flatMap((s) => s.projets)];
+const places = P.sections.flatMap((s) => s.projets);
+if (!places.includes(P.a_la_une)) erreurs.push('a_la_une : projet absent des sections');
 for (const id of places) if (!P.projets[id]) erreurs.push(`projet inconnu dans les sections : ${id}`);
 for (const id of ids) {
   const p = P.projets[id];
@@ -29,12 +34,13 @@ for (const id of ids) {
   const d = P.projets[id].ajoute_le;
   if (d !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(d)) erreurs.push(`${id} : ajoute_le attendu au format AAAA-MM-JJ`);
 }
-for (const m of P.en_mouvement ?? []) {
-  if (!P.projets[m.projet]) erreurs.push(`en_mouvement : projet inconnu ${m.projet}`);
-  if (!/^[a-z0-9-]+\.gif$/.test(m.fichier ?? '') || !existsSync(join(ROOT, 'assets', 'mouvement', m.fichier ?? '')))
-    erreurs.push(`en_mouvement : fichier assets/mouvement/${m.fichier} absent ou nom invalide`);
-  if (!m.legende) erreurs.push(`en_mouvement : légende manquante pour ${m.projet}`);
+for (const s of P.banniere?.scenes ?? []) {
+  if (!P.projets[s.projet]) erreurs.push(`banniere : projet inconnu ${s.projet}`);
+  if (!formesConnues.includes(s.forme)) erreurs.push(`banniere : forme inconnue « ${s.forme} » (${formesConnues.join(', ')})`);
+  if (!s.texte || s.texte.length > 28) erreurs.push(`banniere : texte de 1 à 28 caractères attendu pour ${s.projet}`);
 }
+if ((P.banniere?.scenes ?? []).length < 2) erreurs.push('banniere : deux scènes au moins');
+for (const id of ids) if ((P.projets[id].ligne ?? '').length > 190) erreurs.push(`${id} : « ligne » trop longue (${P.projets[id].ligne.length} caractères, 190 au plus)`);
 const C = P.composition;
 if (C) {
   const lignesC = String(C.formation ?? '').split('-').map(Number);
@@ -56,32 +62,11 @@ if (erreurs.length) {
 
 /* ---------- Outils ---------- */
 
-const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const html = xml;
 const initiales = (nom) => {
   const mots = nom.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/);
   if (mots.length > 1 && /^\d+$/.test(mots[1])) return (mots[0][0] + mots[1]).slice(0, 3).toUpperCase();
   if (mots.length > 1) return (mots[0][0] + mots[1][0]).toUpperCase();
   return mots[0].slice(0, 2).toUpperCase();
-};
-function couper(texte, max) {
-  const lignes = [''];
-  for (const mot of texte.split(' ')) {
-    const l = lignes[lignes.length - 1];
-    if ((l + ' ' + mot).trim().length > max) lignes.push(mot);
-    else lignes[lignes.length - 1] = (l + ' ' + mot).trim();
-  }
-  return lignes;
-}
-
-const JOUR = 86_400_000;
-const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const dateFr = (iso) => { const [a, m, j] = iso.split('-').map(Number); return `${j} ${MOIS[m - 1]} ${a}`; };
-const joursEntre = (de, a) => Math.round((Date.parse(a) - Date.parse(de)) / JOUR);
-// Couleur de texte lisible sur une pastille de la couleur du projet.
-const surCouleur = (hex) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.36 ? '#0B0D10' : '#FFFFFF';
 };
 
 // Activité mesurée par scripts/activite.mjs. Toutes les dates relatives partent du jour du relevé,
@@ -98,90 +83,25 @@ const ilYa = (iso) => {
 };
 const NOUVEAU_JOURS = 45;
 const estNouveau = (p) => Boolean(A && p.ajoute_le && joursEntre(p.ajoute_le, A.genere_le) <= NOUVEAU_JOURS);
-const POLICE = 'text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}';
-const palette = (sombre) => ({
-  fond: sombre ? '#0A0C10' : '#F6F6F3',
-  carte: sombre ? '#0F1217' : '#FFFFFF',
-  encre: sombre ? '#F3F5F7' : '#0B0D10',
-  doux: sombre ? '#9AA3AE' : '#5B6470',
-  trait: sombre ? 'rgba(255,255,255,.08)' : 'rgba(10,12,16,.08)',
-});
 
-/* ---------- Bannière (sombre et claire) ---------- */
+/* ---------- Ce qui change chaque jour ---------- */
 
 const ordre = places.map((id) => ({ id, ...P.projets[id] }));
-const nbDemos = ordre.filter((p) => p.demo).length;
-
-function banniere(theme) {
-  const sombre = theme === 'sombre';
-  const fond = sombre ? '#0A0C10' : '#F6F6F3';
-  const encre = sombre ? '#F3F5F7' : '#0B0D10';
-  const doux = sombre ? '#9AA3AE' : '#5B6470';
-  const trait = sombre ? 'rgba(255,255,255,.06)' : 'rgba(10,12,16,.06)';
-  const W = 1280, H = 420;
-
-  // Mosaïque : une tuile par projet, couleur du projet, apparition décalée.
-  const cols = Math.ceil(Math.sqrt(ordre.length * 1.6));
-  const taille = 64, pas = 76;
-  const x0 = W - 64 - cols * pas + (pas - taille);
-  const rows = Math.ceil(ordre.length / cols);
-  const y0 = (H - (rows * pas - (pas - taille))) / 2;
-  const tuiles = ordre.map((p, i) => {
-    const x = x0 + (i % cols) * pas, y = y0 + Math.floor(i / cols) * pas;
-    const d = (0.08 * i).toFixed(2);
-    const une = p.id === P.a_la_une;
-    return `<g class="t" style="animation-delay:${d}s">
-      <rect x="${x}" y="${y}" width="${taille}" height="${taille}" rx="16" fill="${p.couleur}" fill-opacity="${sombre ? (une ? 0.42 : 0.16) : (une ? 0.32 : 0.12)}" stroke="${p.couleur}" stroke-opacity="${une ? 0.95 : 0.45}"/>
-      <text x="${x + taille / 2}" y="${y + taille / 2 + 7}" text-anchor="middle" class="ini" fill="${sombre ? '#FFFFFF' : p.couleur}">${xml(p.sigle ?? initiales(p.nom))}</text>
-    </g>`;
-  }).join('\n');
-
-  const lignes = couper(P.identite.accroche, 52);
-  const accroche = lignes.map((l, i) => `<text x="72" y="${232 + i * 34}" class="acc">${xml(l)}</text>`).join('\n');
-  const yStats = 232 + lignes.length * 34 + 30;
-  const stats = `${ordre.length} projets publics · ${nbDemos} démos jouables · 0 requête réseau`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(P.identite.nom)} — ${xml(P.identite.accroche)}">
-<style>
-  text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
-  .k{font-size:15px;font-weight:700;letter-spacing:.22em;fill:${doux}}
-  .nom{font-size:76px;font-weight:800;letter-spacing:-2.5px;fill:${encre}}
-  .acc{font-size:25px;font-weight:500;fill:${encre};fill-opacity:.86}
-  .st{font-size:16px;font-weight:600;letter-spacing:.02em;fill:${doux}}
-  .ini{font-size:19px;font-weight:800;letter-spacing:.02em}
-  .t{opacity:0;animation:in .7s cubic-bezier(.2,.8,.2,1) forwards;transform-box:fill-box;transform-origin:center}
-  .g1{animation:d1 14s ease-in-out infinite alternate}
-  .g2{animation:d2 18s ease-in-out infinite alternate}
-  @keyframes in{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
-  @keyframes d1{to{transform:translate(-120px,40px)}}
-  @keyframes d2{to{transform:translate(140px,-30px)}}
-  @media (prefers-reduced-motion:reduce){.t{animation:none;opacity:1}.g1,.g2{animation:none}}
-</style>
-<defs>
-  <radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${P.projets[P.a_la_une].couleur}" stop-opacity="${sombre ? 0.30 : 0.20}"/><stop offset="1" stop-color="${fond}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4C8DFF" stop-opacity="${sombre ? 0.22 : 0.14}"/><stop offset="1" stop-color="${fond}" stop-opacity="0"/></radialGradient>
-  <pattern id="grille" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="${trait}"/></pattern>
-  <clipPath id="c"><rect width="${W}" height="${H}" rx="24"/></clipPath>
-</defs>
-<g clip-path="url(#c)">
-  <rect width="${W}" height="${H}" fill="${fond}"/>
-  <rect width="${W}" height="${H}" fill="url(#grille)"/>
-  <ellipse class="g1" cx="1020" cy="120" rx="420" ry="300" fill="url(#a)"/>
-  <ellipse class="g2" cx="420" cy="380" rx="460" ry="260" fill="url(#b)"/>
-  <text x="72" y="98" class="k">${xml(P.identite.compte.toUpperCase())} · PORTFOLIO</text>
-  <text x="72" y="182" class="nom">${xml(P.identite.nom)}</text>
-  ${accroche}
-  <text x="72" y="${yStats}" class="st">${xml(stats)}</text>
-  ${tuiles}
-</g>
-</svg>
-`;
-}
+const sigle = (p) => p.sigle ?? initiales(p.nom);
+// Une démonstration qui ne répond plus n'est pas proposée ; elle revient dès que le relevé la retrouve.
+const demoDe = (id) => (P.projets[id].demo && A?.demos?.[id] !== false ? P.projets[id].demo : null);
+const jouables = ordre.filter((p) => demoDe(p.id));
+const jour = A?.genere_le ?? '2026-01-01';
+const affiche = jouables[numeroJour(jour) % jouables.length];
+const gardien = gardienDuJour(jour);
+const chiffres = [`${ordre.length} projets`, `${jouables.length} démos jouables`, 'aucune installation'];
+const affiches = A?.lambda ? choisirAffiches(A.lambda.matchs, jour) : [];
 
 /* ---------- Composition : les projets placés sur un terrain, une action de jeu animée ---------- */
 
-function placer() {
-  const X0 = 48, Y0 = 132, PW = 1184, PH = 520, cy = Y0 + PH / 2;
+function placer(mobile) {
+  // Sur téléphone le terrain est calculé couché, puis tourné d'un quart de tour : on attaque vers le haut.
+  const [X0, Y0, PW, PH] = mobile ? [0, 0, 1010, 624] : [48, 132, 1184, 520], cy = Y0 + PH / 2;
   const lignes = C.formation.split('-').map(Number);
   const pos = { [C.titulaires[0]]: [X0 + 84, cy] };
   const xDebut = X0 + 310, xFin = X0 + PW - 210;
@@ -198,15 +118,18 @@ function placer() {
   return { X0, Y0, PW, PH, cy, pos };
 }
 
-function composition(theme) {
+function composition(theme, mobile = false) {
   const sombre = theme === 'sombre';
   const { fond, encre, doux } = palette(sombre);
   const pelouse = sombre ? '#0C1712' : '#E6EFE8';
   const bande = sombre ? 'rgba(255,255,255,.025)' : 'rgba(16,80,40,.045)';
   const marque = sombre ? 'rgba(255,255,255,.17)' : 'rgba(16,80,40,.26)';
-  const W = 1280, H = 812;
-  const { X0, Y0, PW, PH, cy, pos } = placer();
-  const XF = X0 + PW;
+  const W = mobile ? 720 : 1280, H = mobile ? 1188 + 56 * Math.ceil((C.remplacants ?? []).length / 2) + 44 : 812;
+  const { X0, Y0, PW, PH, cy, pos } = placer(mobile);
+  const XF = X0 + PW, yT = 148;
+  const ecran = ([x, y]) => (mobile ? [48 + y, yT + PW - x] : [x, y]);
+  const debout = (g) => (mobile ? `<g transform="translate(48 ${yT + PW}) rotate(-90)">${g}</g>` : g);
+  for (const id of Object.keys(pos)) pos[id] = ecran(pos[id]);
 
   // Terrain : bandes de tonte puis tracés réglementaires simplifiés.
   const bandes = Array.from({ length: 14 }, (_, i) => i % 2 ? `<rect x="${X0 + (i * PW) / 14}" y="${Y0}" width="${PW / 14}" height="${PH}" fill="${bande}"/>` : '').join('');
@@ -233,7 +156,7 @@ function composition(theme) {
   // Chronologie de l'action : départ, passes (trajet puis contrôle), frappe, but, retour.
   const action = C.action;
   const pied = (id) => [pos[id][0] + 22, pos[id][1] + 24];
-  const cage = [R + 6, cy + 6];
+  const cage = ecran([R + 6, cy + 6]);
   const etapes = [];
   let t = 0;
   etapes.push({ t, xy: pied(action[0]), o: 1 });
@@ -270,14 +193,14 @@ function composition(theme) {
   };
   const titulaires = C.titulaires.map((id) => {
     const [x, y] = pos[id];
-    return joueur(id, 30, `<text x="${x}" y="${y + 52}" text-anchor="middle" class="n">${xml(P.projets[id].nom)}</text>`);
+    return joueur(id, mobile ? 36 : 30, `<text x="${x}" y="${y + (mobile ? 62 : 52)}" text-anchor="middle" class="n">${xml(P.projets[id].nom)}</text>`);
   }).join('\n');
 
-  const yBanc = Y0 + PH + 76;
+  const yBanc = mobile ? yT + PW + 88 : Y0 + PH + 76;
   const remplacants = (C.remplacants ?? []).map((id, i) => {
-    const x = X0 + 150 + i * 272;
-    pos[id] = [x, yBanc];
-    return joueur(id, 22, `<text x="${x + 34}" y="${yBanc + 6}" class="b">${xml(P.projets[id].nom)}</text>`);
+    const [x, y] = mobile ? [80 + (i % 2) * 320, yBanc + Math.floor(i / 2) * 56] : [X0 + 118 + i * Math.min(272, (PW - 60) / C.remplacants.length), yBanc];
+    pos[id] = [x, y];
+    return joueur(id, mobile ? 23 : 22, `<text x="${x + 34}" y="${y + 6}" class="b">${xml(P.projets[id].nom)}</text>`);
   }).join('\n');
 
   const n = Object.keys(P.projets).length;
@@ -286,11 +209,11 @@ function composition(theme) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(C.titre)} — ${xml(C.formation)}">
 <style>
   ${POLICE}
-  .k{font-size:15px;font-weight:700;letter-spacing:.22em;fill:${doux}}
-  .s{font-size:22px;font-weight:600;fill:${encre}}
-  .n{font-size:14px;font-weight:700;fill:${encre}}
-  .b{font-size:15px;font-weight:700;fill:${encre}}
-  .ini{font-size:17px;font-weight:800}
+  .k{font-size:${mobile ? 20 : 15}px;font-weight:700;letter-spacing:.22em;fill:${doux}}
+  .s{font-size:${mobile ? 27 : 22}px;font-weight:600;fill:${encre}}
+  .n{font-size:${mobile ? 19 : 14}px;font-weight:700;fill:${encre}}
+  .b{font-size:${mobile ? 21 : 15}px;font-weight:700;fill:${encre}}
+  .ini{font-size:${mobile ? 19 : 17}px;font-weight:800}
   .c{font-size:12px;font-weight:800}
   .lg{font-size:13px;font-weight:600;fill:${doux}}
   .h{opacity:0;transform-box:fill-box;transform-origin:center;animation:${D.toFixed(2)}s linear infinite}
@@ -304,101 +227,39 @@ function composition(theme) {
   @media (prefers-reduced-motion:reduce){.h,.but{animation:none;opacity:0}.balle,.trajet{animation:none}.balle{transform:translate(${pied(action[0]).join('px,')}px)}}
 </style>
 <rect width="${W}" height="${H}" rx="24" fill="${fond}"/>
-<text x="${X0}" y="64" class="k">COMPOSITION · ${xml(C.formation)}</text>
-<text x="${X0}" y="102" class="s">${xml(sousTitre)}</text>
-<text x="${XF}" y="102" text-anchor="end" class="lg">C : projet à la une</text>
-${terrain}
-<rect class="but" x="${R}" y="${cy - 40}" width="14" height="80" rx="2" fill="${buteur.couleur}"/>
+<text x="48" y="64" class="k">COMPOSITION · ${xml(C.formation)}</text>
+<text x="48" y="${mobile ? 108 : 102}" class="s">${xml(mobile ? 'Les projets, un même système de jeu' : sousTitre)}</text>
+${mobile ? '' : `<text x="${XF}" y="102" text-anchor="end" class="lg">C : projet à la une</text>`}
+${debout(`${terrain}<rect class="but" x="${R}" y="${cy - 40}" width="14" height="80" rx="2" fill="${buteur.couleur}"/>`)}
 <path class="trajet" d="${trajet}" fill="none" stroke="${encre}" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
 ${titulaires}
-<text x="${X0}" y="${yBanc + 5}" class="k">BANC</text>
+<text x="48" y="${mobile ? yBanc - 40 : yBanc + 5}" class="k">BANC</text>
 ${remplacants}
 <g class="balle"><circle r="8.5" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.6"/><circle r="3" fill="#0B0D10"/></g>
 </svg>
 `;
 }
 
-/* ---------- Activité : relevé quotidien des dépôts ---------- */
-
-function activite(theme) {
-  const sombre = theme === 'sombre';
-  const { fond, carte, encre, doux, trait } = palette(sombre);
-  const W = 1280, H = 330;
-  const accent = P.projets[P.a_la_une].couleur;
-  const total = Object.keys(P.projets).length;
-
-  // Histogramme des semaines.
-  const gx = 486, gw = 330, gb = 236, gh = 128;
-  const max = Math.max(1, ...A.semaines);
-  const pas = gw / A.semaines.length, lb = pas - 8;
-  const barres = A.semaines.map((v, i) => {
-    const h = Math.max(3, (v / max) * gh);
-    const derniere = i === A.semaines.length - 1;
-    return `<rect x="${(gx + i * pas).toFixed(1)}" y="${(gb - h).toFixed(1)}" width="${lb.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${derniere ? accent : encre}" fill-opacity="${derniere ? 1 : v ? 0.26 : 0.08}"/>`;
-  }).join('\n');
-  const debutSem = new Date(Date.parse(A.genere_le) - (A.semaines.length * 7 - 1) * JOUR).toISOString().slice(0, 10);
-  const [, mD, jD] = debutSem.split('-').map(Number);
-
-  // Dernières mises à jour.
-  const lignes = A.derniers.filter((d) => P.projets[d.id]).slice(0, 4).map((d, i) => {
-    const p = P.projets[d.id], y = 122 + i * 46;
-    // Largeur du nom estimée (18 px, gras) pour accoler l'étiquette.
-    const xt = Math.round(898 + [...p.nom].reduce((l, c) => l + (/[A-ZÉÈ0-9]/.test(c) ? 12.6 : c === ' ' ? 5 : 10), 0) + 12);
-    const nouveau = estNouveau(p) ? `<rect x="${xt}" y="${y - 16}" width="70" height="22" rx="11" fill="${p.couleur}" fill-opacity="${sombre ? 0.2 : 0.28}"/><text x="${xt + 35}" y="${y - 1}" text-anchor="middle" class="tag" fill="${sombre ? p.couleur : encre}">NOUVEAU</text>` : '';
-    return `<circle cx="${880}" cy="${y - 5}" r="6" fill="${p.couleur}"/>
-  <text x="${898}" y="${y}" class="nm">${xml(p.nom)}</text>${nouveau}
-  <text x="${W - 56}" y="${y}" text-anchor="end" class="dt">${xml(ilYa(d.date))}</text>`;
-  }).join('\n');
-
-  const vivant = (A.vivants ?? []).find((v) => P.projets[v.id]);
-  const ligneVivante = vivant ? (() => {
-    const p = P.projets[vivant.id];
-    return `<circle class="pouls" cx="62" cy="285" r="9" fill="${p.couleur}"/><circle cx="62" cy="285" r="5" fill="${p.couleur}"/>
-  <text x="80" y="290" class="vv"><tspan font-weight="700" fill="${encre}">${xml(p.nom)}</tspan> · données recalculées automatiquement chaque jour — dernière mise à jour ${xml(ilYa(vivant.date))}</text>`;
-  })() : '';
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${A.commits_30j} commits sur 30 jours, ${A.depots_actifs_30j} dépôts actifs">
-<style>
-  ${POLICE}
-  .k{font-size:14px;font-weight:700;letter-spacing:.2em;fill:${doux}}
-  .gros{font-size:92px;font-weight:800;letter-spacing:-3px;fill:${encre}}
-  .lb{font-size:19px;font-weight:600;fill:${encre}}
-  .pt{font-size:15px;font-weight:500;fill:${doux}}
-  .nm{font-size:18px;font-weight:700;fill:${encre}}
-  .dt{font-size:16px;font-weight:500;fill:${doux}}
-  .tag{font-size:10.5px;font-weight:800;letter-spacing:.08em}
-  .vv{font-size:15px;font-weight:500;fill:${doux}}
-  .pouls{transform-box:fill-box;transform-origin:center;animation:pouls 1.8s ease-out infinite}
-  @keyframes pouls{0%{opacity:.6;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
-  @media (prefers-reduced-motion:reduce){.pouls{animation:none}}
-</style>
-<rect width="${W}" height="${H}" rx="24" fill="${fond}"/>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="${carte}" stroke="${trait}"/>
-<text x="56" y="72" class="k">ACTIVITÉ · 30 JOURS</text>
-<text x="50" y="172" class="gros">${A.commits_30j}</text>
-<text x="56" y="208" class="lb">commits sur les 30 derniers jours</text>
-<text x="56" y="236" class="pt">${A.depots_actifs_30j} dépôts actifs sur ${total} · relevé du ${xml(dateFr(A.genere_le))}</text>
-<text x="${gx}" y="72" class="k">${A.semaines.length} DERNIÈRES SEMAINES</text>
-${barres}
-<text x="${gx}" y="${gb + 26}" class="pt">${jD} ${MOIS[mD - 1]}</text>
-<text x="${gx + gw - 8}" y="${gb + 26}" text-anchor="end" class="pt">cette semaine</text>
-<text x="880" y="72" class="k">DERNIÈRES MISES À JOUR</text>
-${lignes}
-${ligneVivante}
-</svg>
-`;
-}
-
 /* ---------- README ---------- */
 
-const lien = (p) => p.demo ?? `${RAW}/${p.depot}`;
+const html = xml;
+const lien = (id) => demoDe(id) ?? `${RAW}/${P.projets[id].depot}`;
+const liens = (id, verbe = 'Essayer') => [demoDe(id) && `<a href="${demoDe(id)}"><b>${verbe}</b></a>`, `<a href="${RAW}/${P.projets[id].depot}">Code</a>`].filter(Boolean).join(' · ');
+
+/** Carte d'un projet : animée si assets/cartes/<id>.webp existe, fixe pour qui préfère moins de mouvement. */
+function carte(id) {
+  const p = P.projets[id], alt = `alt="${html(p.nom)}" width="100%"`;
+  const anime = existsSync(join(ROOT, 'assets', 'cartes', `${id}.webp`));
+  return `<a href="${lien(id)}">${anime
+    ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/${id}.jpg"><img src="assets/cartes/${id}.webp" ${alt}></picture>`
+    : `<img src="assets/cartes/${id}.jpg" ${alt}>`}</a>`;
+}
 function cellule(id) {
   const p = P.projets[id];
-  const liens = [p.demo && `<a href="${p.demo}"><b>Essayer</b></a>`, `<a href="${RAW}/${p.depot}">Code</a>`].filter(Boolean).join(' · ');
   return `<td width="50%" valign="top">
-<a href="${lien(p)}"><img src="assets/cartes/${id}.jpg" alt="${html(p.nom)}" width="100%"></a>
-<p><b>${html(p.nom)}</b>${estNouveau(p) ? ' <kbd>nouveau</kbd>' : ''} — ${html(p.ligne)}</p>
-<p><sub>${p.tech.map(html).join(' · ')}</sub><br>${liens}</p>
+${carte(id)}
+<p><b>${html(p.nom)}</b>${estNouveau(p) ? ' <kbd>nouveau</kbd>' : ''}<br>${html(p.ligne)}</p>
+<p>${liens(id)}<br><sub>${p.tech.map(html).join(' · ')}</sub></p>
 </td>`;
 }
 function grille(liste) {
@@ -413,76 +274,70 @@ function grille(liste) {
   return `<table>\n${rangs.join('\n')}\n</table>`;
 }
 
-const une = P.projets[P.a_la_une];
 const methode = [];
 for (let i = 0; i < P.methode.length; i += 2) {
   methode.push(`<tr>\n${P.methode.slice(i, i + 2).map((m) => `<td width="50%" valign="top"><b>${html(m.titre)}</b><br>${html(m.texte)}</td>`).join('\n')}\n</tr>`);
 }
 
-const nouveaux = ids.filter((id) => estNouveau(P.projets[id]))
-  .sort((a, b) => P.projets[b].ajoute_le.localeCompare(P.projets[a].ajoute_le));
-const blocNouveau = nouveaux.map((id) => {
-  const p = P.projets[id];
-  return `<p><kbd>nouveau</kbd> <b>${html(p.nom)}</b> — ${html(p.ligne)}${p.demo ? ` <a href="${p.demo}"><b>Essayer</b></a> ·` : ''} <a href="${RAW}/${p.depot}">Code</a></p>`;
-}).join('\n');
-
-const enMouvement = (P.en_mouvement ?? []).length ? `## En mouvement
-
-<table>
-<tr>
-${P.en_mouvement.map((m) => {
-  const p = P.projets[m.projet];
-  return `<td width="${Math.floor(100 / P.en_mouvement.length)}%" valign="top">
-<a href="${lien(p)}"><img src="assets/mouvement/${m.fichier}" alt="${html(p.nom)} — ${html(m.legende)}" width="100%"></a>
-<br><sub><b>${html(p.nom)}</b> · ${html(m.legende)}</sub>
-</td>`;
-}).join('\n')}
-</tr>
-</table>
-` : '';
-
+/** Image en quatre versions : ordinateur et téléphone, sombre et claire. */
 const image = (base, alt) => `<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/${base}-mobile-sombre.svg">
+  <source media="(max-width: 640px)" srcset="assets/${base}-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/${base}-sombre.svg">
   <img alt="${html(alt)}" src="assets/${base}-claire.svg" width="100%">
 </picture>`;
 
 const nomsDe = (liste) => liste.map((id) => P.projets[id].nom).join(', ');
-const blocComposition = C ? `## ${html(C.titre)}
+const blocs = [];
 
-${image('composition', `Composition en ${C.formation}. Gardien : ${P.projets[C.titulaires[0]].nom}. Titulaires : ${nomsDe(C.titulaires.slice(1))}.${C.remplacants?.length ? ` Banc : ${nomsDe(C.remplacants)}.` : ''}`)}
-` : '';
-
-const blocActivite = A ? `## En ce moment
-
-${image('activite', `${A.commits_30j} commits sur les 30 derniers jours, ${A.depots_actifs_30j} dépôts actifs. Dernières mises à jour : ${A.derniers.filter((d) => P.projets[d.id]).slice(0, 4).map((d) => `${P.projets[d.id].nom} (${ilYa(d.date)})`).join(', ')}.`)}
-
-<sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
-` : '';
-
-const readme = `<!-- Fichier généré par scripts/generer.mjs à partir de profil.json : modifier profil.json, pas ce fichier. -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banniere-sombre.svg">
-  <img alt="${html(P.identite.nom)} — ${html(P.identite.accroche)}" src="assets/banniere-claire.svg" width="100%">
-</picture>
+blocs.push(`<!-- Fichier généré par scripts/generer.mjs à partir de profil.json : modifier profil.json, pas ce fichier. -->
+${image('banniere', `${P.identite.nom} — ${P.identite.accroche}`)}
 
 > **EN** — ${html(P.identite.accroche_en)}
 
-<p>${P.identite.langues.map(html).join(' · ')}${P.identite.liens.map((l) => ` · <a href="${l.url}">${html(l.nom)}</a>`).join('')}</p>
-${blocNouveau ? `\n${blocNouveau}\n` : ''}
-${enMouvement}
-## À la une
+<p>${P.identite.langues.map(html).join(' · ')}${P.identite.liens.map((l) => ` · <a href="${l.url}">${html(l.nom)}</a>`).join('')}</p>`);
 
-<a href="${lien(une)}"><img src="assets/cartes/${P.a_la_une}.jpg" alt="${html(une.nom)}" width="100%"></a>
+blocs.push(`## À l'affiche ce ${jourFr(jour)}
 
-**${html(une.nom)}** — ${html(une.ligne)}
-<br><sub>${une.tech.map(html).join(' · ')}</sub>
-<br>${une.demo ? `<a href="${une.demo}"><b>Jouer maintenant</b></a> · ` : ''}<a href="${RAW}/${une.depot}">Code</a>
+${carte(affiche.id)}
 
-${blocComposition}
-${P.sections.map((s) => `## ${html(s.titre)}\n\n${s.sous_titre ? `<sub>${html(s.sous_titre)}</sub>\n\n` : ''}${grille(s.projets)}`).join('\n\n')}
+**${html(affiche.nom)}** — ${html(affiche.ligne)}
+<br>${liens(affiche.id, 'Ouvrir la démo')} · <sub>un projet différent chaque jour</sub>`);
 
-${blocActivite}
-## Ma façon de construire
+const cote = ZONES.find((z) => z.id === gardien);
+blocs.push(`## Le penalty du jour
+
+<img src="assets/penalty/attente.svg" alt="Un gardien dans son but, un ballon, trois cibles : à gauche, au centre, à droite" width="100%">
+
+Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. Nouveau tirage demain.
+
+${ZONES.map((z) => {
+  const but = z.id !== gardien;
+  return `<details>
+<summary><b>${z.fleche} &nbsp;Tirer ${z.libelle.toLowerCase()}</b></summary>
+<br>
+<img src="assets/penalty/${z.id}.svg" alt="${but ? 'But !' : 'Arrêt du gardien'}" width="100%">
+<p>${but ? `<b>But !</b> Le gardien ${gardien === 'centre' ? 'est resté au centre' : `est parti ${cote.libelle.toLowerCase()}`}.${demoDe('era-xi') ? ` La saison continue sur <a href="${demoDe('era-xi')}">ERA XI</a> : onze choix, 38 matchs.` : ''}` : '<b>Arrêté !</b> Il avait lu ton tir. Revanche demain matin.'}</p>
+</details>`;
+}).join('\n')}`);
+
+if (C) blocs.push(`## ${html(C.titre)}
+
+${image('composition', `Composition en ${C.formation}. Gardien : ${P.projets[C.titulaires[0]].nom}. Titulaires : ${nomsDe(C.titulaires.slice(1))}.${C.remplacants?.length ? ` Banc : ${nomsDe(C.remplacants)}.` : ''}`)}`);
+
+if (affiches.length >= 2) blocs.push(`## En direct du modèle
+
+<a href="${lien('lambda90')}">${image('matchs', `Les prochains matchs selon Lambda 90 : ${affiches.map((m) => `${m.dom} – ${m.ext}, ${m.p.map((v) => Math.round(v * 100)).join(' / ')} %`).join(' ; ')}.`)}</a>`);
+
+for (const s of P.sections) blocs.push(`## ${html(s.titre)}\n\n${s.sous_titre ? `<sub>${html(s.sous_titre)}</sub>\n\n` : ''}${grille(s.projets)}`);
+
+if (A?.jours) blocs.push(`## En ce moment
+
+${image('activite', `${A.commits_30j} commits sur les 30 derniers jours, ${A.depots_actifs_30j} dépôts actifs. Dernières mises à jour : ${A.derniers.filter((d) => P.projets[d.id]).slice(0, 4).map((d) => `${P.projets[d.id].nom} (${ilYa(d.date)})`).join(', ')}.`)}
+
+<sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>`);
+
+blocs.push(`## Ma façon de construire
 
 <table>
 ${methode.join('\n')}
@@ -490,18 +345,24 @@ ${methode.join('\n')}
 
 ---
 
-<sub>Chaque dépôt est public à titre de portfolio — © ${new Date().getUTCFullYear() > 2026 ? `2026-${new Date().getUTCFullYear()}` : '2026'} ${html(P.identite.nom)}, tous droits réservés. Profil généré depuis <a href="profil.json">profil.json</a>.</sub>
-`;
+<sub>Chaque dépôt est public à titre de portfolio — © ${Number(jour.slice(0, 4)) > 2026 ? `2026-${jour.slice(0, 4)}` : '2026'} ${html(P.identite.nom)}, tous droits réservés. Cette page se régénère seule chaque matin depuis <a href="profil.json">profil.json</a>.</sub>
+`);
+const readme = blocs.join('\n\n');
 
 /* ---------- Écriture ou vérification ---------- */
 
+const quatre = (base, rendu) => Object.fromEntries([false, true].flatMap((mobile) => ['sombre', 'claire'].map((theme) => [`assets/${base}${mobile ? '-mobile' : ''}-${theme}.svg`, rendu(theme, mobile)])));
+const accent = P.projets['era-xi']?.couleur ?? P.projets[P.a_la_une].couleur;
 const sorties = {
   'README.md': readme,
-  'assets/banniere-sombre.svg': banniere('sombre'),
-  'assets/banniere-claire.svg': banniere('claire'),
-  ...(C ? { 'assets/composition-sombre.svg': composition('sombre'), 'assets/composition-claire.svg': composition('claire') } : {}),
-  ...(A ? { 'assets/activite-sombre.svg': activite('sombre'), 'assets/activite-claire.svg': activite('claire') } : {}),
+  ...quatre('banniere', (theme, mobile) => heros({ theme, mobile, P, projets: ordre, chiffres, sigle })),
+  ...(C ? quatre('composition', composition) : {}),
+  ...(affiches.length >= 2 ? quatre('matchs', (theme, mobile) => matchs({ theme, mobile, P, liste: affiches, mesure: A.lambda.mesure, releve: jour })) : {}),
+  ...(A?.jours ? quatre('activite', (theme, mobile) => ville({ theme, mobile, P, A, ilYa })) : {}),
+  'assets/penalty/attente.svg': penalty({ tir: null, gardien, accent }),
+  ...Object.fromEntries(ZONES.map((z) => [`assets/penalty/${z.id}.svg`, penalty({ tir: z.id, gardien, accent })])),
 };
+mkdirSync(join(ROOT, 'assets', 'penalty'), { recursive: true });
 let ecart = false;
 for (const [rel, contenu] of Object.entries(sorties)) {
   const f = join(ROOT, rel);

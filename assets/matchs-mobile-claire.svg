@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 942" width="720" height="942" role="img" aria-label="Tottenham – Bournemouth : 33 / 28 / 39 % ; Brest – Marseille : 29 / 26 / 46 % ; Santander – Ath Bilbao : 38 / 25 / 37 % ; Torino – Venezia : 39 / 28 / 33 %">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  .k{font-size:20px;font-weight:700;letter-spacing:.16em;fill:#5B6470}
+  .ti{font-size:34px;font-weight:800;letter-spacing:-.02em;fill:#0B0D10}
+  .lg{font-size:17px;font-weight:700;letter-spacing:.1em;fill:#7758f5}
+  .eq{font-size:30px;font-weight:700;letter-spacing:-.01em;fill:#0B0D10}
+  .pc{font-size:21px;font-weight:800}
+  .pt{font-size:20px;font-weight:500;fill:#5B6470}
+  .r{animation:r 5.5s cubic-bezier(.77,0,.175,1) infinite;transform:skewX(-18deg) translateX(-140px)}
+  @keyframes r{0%,30%{transform:skewX(-18deg) translateX(-140px)}75%,100%{transform:skewX(-18deg) translateX(784px)}}
+  .po{transform-box:fill-box;transform-origin:center;animation:po 1.8s ease-out infinite}
+  @keyframes po{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+  @media (prefers-reduced-motion:reduce){.r,.po{animation:none}.r{opacity:0}}
+</style>
+<defs><clipPath id="b"><rect x="48" y="250" width="624" height="34" rx="7"/><rect x="48" y="422" width="624" height="34" rx="7"/><rect x="48" y="594" width="624" height="34" rx="7"/><rect x="48" y="766" width="624" height="34" rx="7"/></clipPath></defs>
+<rect width="720" height="942" rx="24" fill="#F6F6F3"/><rect x="1" y="1" width="718" height="940" rx="23" fill="#FFFFFF" stroke="rgba(10,12,16,.08)"/>
+<circle class="po" cx="56" cy="45" r="8" fill="#7758f5"/><circle cx="56" cy="45" r="5" fill="#7758f5"/>
+<text x="76" y="52" class="k">LAMBDA 90 · CHAQUE JOUR</text>
+<text x="48" y="96" class="ti">Les matchs les plus indécis</text>
+<rect x="48" y="117" width="12" height="12" rx="3.5" fill="#7758f5"/><text x="67" y="128" class="pt">Domicile</text><rect x="198" y="117" width="12" height="12" rx="3.5" fill="#C9CED6"/><text x="217" y="128" class="pt">Nul</text><rect x="348" y="117" width="12" height="12" rx="3.5" fill="#2A313B"/><text x="367" y="128" class="pt">Extérieur</text>
+
+<text x="48" y="192" class="lg">PREMIER LEAGUE · SAMEDI 26 DÉC.</text>
+<text x="48" y="232" class="eq">Tottenham <tspan fill="#5B6470" font-weight="500">–</tspan> Bournemouth</text>
+<rect class="s" x="48.0" y="250" width="203.3" height="34" rx="7" fill="#7758f5"/><text x="149.7" y="274.5" text-anchor="middle" class="pc" fill="#fff">33 %</text><rect class="s" x="255.3" y="250" width="171.9" height="34" rx="7" fill="#C9CED6"/><text x="341.3" y="274.5" text-anchor="middle" class="pc" fill="#0B0D10">28 %</text><rect class="s" x="431.2" y="250" width="240.9" height="34" rx="7" fill="#2A313B"/><text x="551.7" y="274.5" text-anchor="middle" class="pc" fill="#fff">39 %</text>
+<g clip-path="url(#b)"><rect class="r" x="48" y="250" width="60" height="34" fill="#fff" fill-opacity=".34" style="animation-delay:0s"/></g>
+<rect x="48" y="328" width="624" height="1" fill="rgba(10,12,16,.08)"/>
+<text x="48" y="364" class="lg">LIGUE 1 · SAMEDI 2 JANV.</text>
+<text x="48" y="404" class="eq">Brest <tspan fill="#5B6470" font-weight="500">–</tspan> Marseille</text>
+<rect class="s" x="48.0" y="422" width="176.2" height="34" rx="7" fill="#7758f5"/><text x="136.1" y="446.5" text-anchor="middle" class="pc" fill="#fff">29 %</text><rect class="s" x="228.2" y="422" width="159.5" height="34" rx="7" fill="#C9CED6"/><text x="307.9" y="446.5" text-anchor="middle" class="pc" fill="#0B0D10">25 %</text><rect class="s" x="391.7" y="422" width="280.3" height="34" rx="7" fill="#2A313B"/><text x="531.9" y="446.5" text-anchor="middle" class="pc" fill="#fff">46 %</text>
+<g clip-path="url(#b)"><rect class="r" x="48" y="422" width="60" height="34" fill="#fff" fill-opacity=".34" style="animation-delay:0.35s"/></g>
+<rect x="48" y="500" width="624" height="1" fill="rgba(10,12,16,.08)"/>
+<text x="48" y="536" class="lg">LIGA · DIMANCHE 3 JANV.</text>
+<text x="48" y="576" class="eq">Santander <tspan fill="#5B6470" font-weight="500">–</tspan> Ath Bilbao</text>
+<rect class="s" x="48.0" y="594" width="234.1" height="34" rx="7" fill="#7758f5"/><text x="165.1" y="618.5" text-anchor="middle" class="pc" fill="#fff">38 %</text><rect class="s" x="286.1" y="594" width="154.6" height="34" rx="7" fill="#C9CED6"/><text x="363.4" y="618.5" text-anchor="middle" class="pc" fill="#0B0D10">25 %</text><rect class="s" x="444.7" y="594" width="227.3" height="34" rx="7" fill="#2A313B"/><text x="558.4" y="618.5" text-anchor="middle" class="pc" fill="#fff">37 %</text>
+<g clip-path="url(#b)"><rect class="r" x="48" y="594" width="60" height="34" fill="#fff" fill-opacity=".34" style="animation-delay:0.7s"/></g>
+<rect x="48" y="672" width="624" height="1" fill="rgba(10,12,16,.08)"/>
+<text x="48" y="708" class="lg">SERIE A · DIMANCHE 3 JANV.</text>
+<text x="48" y="748" class="eq">Torino <tspan fill="#5B6470" font-weight="500">–</tspan> Venezia</text>
+<rect class="s" x="48.0" y="766" width="239.0" height="34" rx="7" fill="#7758f5"/><text x="167.5" y="790.5" text-anchor="middle" class="pc" fill="#fff">39 %</text><rect class="s" x="291.0" y="766" width="175.6" height="34" rx="7" fill="#C9CED6"/><text x="378.8" y="790.5" text-anchor="middle" class="pc" fill="#0B0D10">28 %</text><rect class="s" x="470.6" y="766" width="202.0" height="34" rx="7" fill="#2A313B"/><text x="571.6" y="790.5" text-anchor="middle" class="pc" fill="#fff">33 %</text>
+<g clip-path="url(#b)"><rect class="r" x="48" y="766" width="60" height="34" fill="#fff" fill-opacity=".34" style="animation-delay:1.0499999999999998s"/></g>
+<text x="48" y="908" class="pt">Mesuré sur 3 386 matchs jamais vus par le modèle.</text>
+</svg>

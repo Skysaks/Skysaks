@@ -1,12 +1,12 @@
 name: Profil
 
-# Régénère README.md et les images dès que profil.json, le générateur, une carte ou une animation change,
-# et chaque jour pour relever l'activité des dépôts (donnees/activite.json).
+# Régénère README.md et les images dès que profil.json, le générateur ou une carte change, et chaque matin :
+# projet à l'affiche, penalty du jour, prochains matchs de Lambda 90, activité des dépôts, état des démonstrations.
 # Pour faire évoluer le profil : modifier profil.json (directement sur GitHub si besoin) et valider.
 on:
   push:
     branches: [main]
-    paths: ['profil.json', 'scripts/**', 'assets/cartes/**', 'assets/mouvement/**']
+    paths: ['profil.json', 'scripts/**', 'assets/cartes/**', '.github/workflows/profil.yml']
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -27,6 +27,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
@@ -36,10 +38,12 @@ jobs:
       - name: Valider profil.json et générer
         run: node scripts/generer.mjs
       - name: Valider le résultat s'il a changé
+        env:
+          GH_TOKEN: ${{ github.token }}   # jeton exposé à cette seule étape
         run: |
-          if git diff --quiet; then echo "Profil déjà à jour."; exit 0; fi
+          if [ -z "$(git status --porcelain)" ]; then echo "Profil déjà à jour."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/*.svg donnees/activite.json
+          git add README.md assets/*.svg assets/penalty donnees/activite.json
           git commit -q -m "Profil régénéré : activité du $(date -u +%F)"
-          git push -q
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
