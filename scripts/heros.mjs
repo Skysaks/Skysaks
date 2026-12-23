@@ -14,6 +14,28 @@ const polaire = (r, a) => [r * Math.cos((a * Math.PI) / 180), r * Math.sin((a * 
 const cadre = (x, y, w, h, r) => [...arc(x + w - r, y + r, r, r, -90, 0, 8), ...arc(x + w - r, y + h - r, r, r, 0, 90, 8), ...arc(x + r, y + h - r, r, r, 90, 180, 8), ...arc(x + r, y + r, r, r, 180, 270, 8), [x + w - r, y]];
 
 const FORMES = {
+  noeuds: () => {
+    const t = [arc(0, 0, 46), arc(0, 0, 20)];
+    for (const a of [-90, -30, 30, 90, 150, 210]) t.push(arc(...polaire(132, a), 25), arc(...polaire(132, a), 8), ligne(polaire(46, a), polaire(107, a)));
+    for (const a of [-60, 0, 60, 120, 180, 240]) t.push(arc(0, 0, 132, 132, a - 17, a + 17, 12));
+    return t;
+  },
+  balance: () => {
+    const t = [ligne([0, -132], [0, 128]), arc(0, -142, 12), [...arc(0, 138, 70, 14, 180, 360, 20), [70, 146], [-70, 146], [-70, 138]], ligne([-132, -96], [132, -128])];
+    for (const [x, y] of [[-132, -96], [132, -128]]) t.push(ligne([x, y], [x - 48, y + 118]), ligne([x, y], [x + 48, y + 118]), [...arc(x, y + 118, 56, 40, 0, 180, 30), [x + 56, y + 118]]);
+    return t;
+  },
+  radar: () => {
+    const t = [arc(0, 0, 158), arc(0, 0, 106), arc(0, 0, 54), ligne([-158, 0], [158, 0]), ligne([0, -158], [0, 158]), ligne([0, 0], polaire(158, -52)), ligne([0, 0], polaire(158, -46)), ligne([0, 0], polaire(158, -40))];
+    for (const [r, a] of [[124, -20], [82, 140], [132, 205]]) t.push(arc(...polaire(r, a), 13), arc(...polaire(r, a), 6));
+    return t;
+  },
+  essor: () => {
+    const t = [ligne([-158, 140], [158, 140])];
+    [46, 84, 132, 190].forEach((h, i) => t.push(cadre(-146 + i * 78, 140 - h, 54, h, 6)));
+    t.push(ligne([-150, 44], [-72, 6], [6, -34], [128, -142]), ligne([-150, 34], [-72, -4], [6, -44], [118, -146]), ligne([72, -150], [138, -150], [138, -84]));
+    return t;
+  },
   ballon: () => {
     const t = [arc(0, 0, 158)], s = [0, 1, 2, 3, 4].map((i) => -90 + i * 72);
     t.push(ferme(...s.map((a) => polaire(56, a))));

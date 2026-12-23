@@ -3,123 +3,85 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/banniere-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/banniere-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/banniere-sombre.svg">
-  <img alt="Florian Iglesias — Je conçois des produits complets — données, moteur, interface, tests — autour du sport, de la décision et du jeu." src="assets/banniere-claire.svg" width="100%">
+  <img alt="Florian Iglesias — Entrepreneur. Je construis des produits où l'IA propose, le code garantit et l'humain décide." src="assets/banniere-claire.svg" width="100%">
 </picture>
 
-> **EN** — Product builder. Sport, decision tools and games, each shipped end to end: data, engine, interface, tests. Every demo opens in a browser, offline, with no install.
+> **EN** — Entrepreneur and product builder. I design products where AI proposes, code guarantees and people decide: negotiation, operations, simulation, sport. Each one ships end to end, and every demo opens in a browser with nothing to install.
 
 <p>Français · English · Español</p>
 
-## À l'affiche ce mercredi 23 déc.
+## La négociation du jour
 
-<a href="https://skysaks.github.io/WORLDLINE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/worldline.jpg"><img src="assets/cartes/worldline.webp" alt="WORLDLINE" width="100%"></picture></a>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Lot d’équipements à 24 000 €. Le client dit : « À ce prix-là, il me faut un geste de 8 %. »" src="assets/nego/demande.svg" width="100%"></picture>
 
-**WORLDLINE** — Stratégie mondiale : 176 pays, des crises qui se propagent, l'histoire à rejouer.
-<br><a href="https://skysaks.github.io/WORLDLINE/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/WORLDLINE">Code</a> · <sub>un projet différent chaque jour</sub>
-
-## Le penalty du jour
-
-<img src="assets/penalty/attente.svg" alt="Un gardien dans son but, un ballon, trois cibles : à gauche, au centre, à droite" width="100%">
-
-Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. Nouveau tirage demain.
+Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
 
 <details>
-<summary><b>↖ &nbsp;Tirer à gauche</b></summary>
+<summary><b>Accepter la remise</b></summary>
 <br>
-<img src="assets/penalty/gauche.svg" alt="But !" width="100%">
-<p><b>But !</b> Le gardien est resté au centre. La saison continue sur <a href="https://skysaks.github.io/ERA-XI/">ERA XI</a> : onze choix, 38 matchs.</p>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/accepter-mobile.svg"><img alt="Accepter la remise" src="assets/nego/accepter.svg" width="100%"></picture>
+<p><b>8 % sur le prix, 32 % sur la marge.</b> Elle passe de 6 000 € à 4 080 €. Pour retrouver le même total, il faut vendre 47 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://github.com/Skysaks/Mandat">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </details>
 <details>
-<summary><b>↑ &nbsp;Tirer au centre</b></summary>
+<summary><b>Refuser net</b></summary>
 <br>
-<img src="assets/penalty/centre.svg" alt="Arrêt du gardien" width="100%">
-<p><b>Arrêté !</b> Il avait lu ton tir. Revanche demain matin.</p>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/refuser-mobile.svg"><img alt="Refuser net" src="assets/nego/refuser.svg" width="100%"></picture>
+<p><b>La marge est intacte : 6 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://github.com/Skysaks/Pareto">PARETO</a> construit trois offres de même valeur pour toi.</p>
 </details>
 <details>
-<summary><b>↗ &nbsp;Tirer à droite</b></summary>
+<summary><b>Échanger contre quelque chose</b></summary>
 <br>
-<img src="assets/penalty/droite.svg" alt="But !" width="100%">
-<p><b>But !</b> Le gardien est resté au centre. La saison continue sur <a href="https://skysaks.github.io/ERA-XI/">ERA XI</a> : onze choix, 38 matchs.</p>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/echanger-mobile.svg"><img alt="Échanger contre quelque chose" src="assets/nego/echanger.svg" width="100%"></picture>
+<p><b>−4 % contre une commande doublée.</b> La marge descend à 5 040 € par lot, mais 10 080 € sont acquis au total, contre 6 000 € au départ.<br>Après la réunion, <a href="https://github.com/Skysaks/Debrief">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </details>
 
-## Le onze de départ
+<sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>
+
+## Le réseau
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/composition-mobile-sombre.svg">
-  <source media="(max-width: 640px)" srcset="assets/composition-mobile-claire.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/composition-sombre.svg">
-  <img alt="Composition en 4-3-3. Gardien : Lambda 90. Titulaires : ÉGIDE, Vigie, Parole, BECOME, Boucle, SIGMA 52, Agent Copilot, Vantage, ERA XI, WORLDLINE. Banc : Ardoise, ERA XV, Passerelle Football, Ma Saison, Robotics Lab." src="assets/composition-claire.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/reseau-mobile-sombre.svg">
+  <source media="(max-width: 640px)" srcset="assets/reseau-mobile-claire.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/reseau-sombre.svg">
+  <img alt="Négociation et IA : MANDAT, PARETO, DÉBRIEF. Produits et services : Vigie, ÉGIDE, Parole, BECOME. Simulation et exploration : WORLDLINE, Robotics Lab, Vantage, SIGMA 52. Sport : Lambda 90, ERA XI, ERA XV, Ardoise, Boucle, Agent Copilot, Passerelle Football, Ma Saison" src="assets/reseau-claire.svg" width="100%">
 </picture>
 
-## En direct du modèle
+## Négociation et IA
 
-<a href="https://github.com/Skysaks/LAMBDA90"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/matchs-mobile-sombre.svg"><source media="(max-width: 640px)" srcset="assets/matchs-mobile-claire.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/matchs-sombre.svg"><img alt="Les prochains matchs selon Lambda 90 : Tottenham – Bournemouth, 33 / 28 / 39 % ; Brest – Marseille, 29 / 25 / 46 % ; Santander – Ath Bilbao, 38 / 25 / 37 % ; Torino – Venezia, 39 / 28 / 33 %." src="assets/matchs-claire.svg" width="100%"></picture></a>
-
-## Sport
-
-<sub>Jeux, données et outils pour le football et le rugby.</sub>
+Préparer, négocier, analyser : trois outils qui partagent le même format et la même règle, l'IA argumente et le code décide.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/ERA-XI/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xi.jpg"><img src="assets/cartes/era-xi.webp" alt="ERA XI" width="100%"></picture></a>
-<p><b>ERA XI</b><br>Draft de football en une minute : onze tirages club + époque, puis une saison de 38 matchs.</p>
-<p><a href="https://skysaks.github.io/ERA-XI/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XI">Code</a><br><sub>TypeScript · Next.js · PWA · hors ligne</sub></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vantage.jpg"><img src="assets/cartes/vantage.webp" alt="Vantage" width="100%"></picture></a>
-<p><b>Vantage</b><br>Billetterie en 3D : voir le terrain depuis son siège avant d'acheter sa place.</p>
-<p><a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VANTAGE-STADIUM">Code</a><br><sub>Three.js · WebGL · TypeScript</sub></p>
+<td colspan="2" valign="top">
+<a href="https://github.com/Skysaks/Mandat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
+<p><b>MANDAT</b> <kbd>nouveau</kbd><br>Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.</p>
+<p><a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/LAMBDA90"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/lambda90.jpg"><img src="assets/cartes/lambda90.webp" alt="Lambda 90" width="100%"></picture></a>
-<p><b>Lambda 90</b><br>Probabilités de football avant-match et en direct, comparées aux cotes réelles et recalculées chaque jour.</p>
-<p><a href="https://github.com/Skysaks/LAMBDA90">Code</a><br><sub>Python · modèles probabilistes · GitHub Actions</sub></p>
+<a href="https://github.com/Skysaks/Pareto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
+<p><b>PARETO</b> <kbd>nouveau</kbd><br>Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.</p>
+<p><a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Ardoise"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/ardoise.jpg"><img src="assets/cartes/ardoise.webp" alt="Ardoise" width="100%"></picture></a>
-<p><b>Ardoise</b> <kbd>nouveau</kbd><br>Lire le jeu, le préparer, le montrer : prévisions, tactique, stade 3D, studio et académie.</p>
-<p><a href="https://github.com/Skysaks/Ardoise">Code</a><br><sub>JavaScript · three.js · Playwright</sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/BOUCLE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/boucle.jpg"><img src="assets/cartes/boucle.webp" alt="Boucle" width="100%"></picture></a>
-<p><b>Boucle</b><br>Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue.</p>
-<p><a href="https://skysaks.github.io/BOUCLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/BOUCLE">Code</a><br><sub>JavaScript · assistant IA · Playwright</sub></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/ERA-XV/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xv.jpg"><img src="assets/cartes/era-xv.webp" alt="ERA XV" width="100%"></picture></a>
-<p><b>ERA XV</b><br>Le même principe au rugby : quinze choix, un plan de jeu, une saison complète.</p>
-<p><a href="https://skysaks.github.io/ERA-XV/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XV">Code</a><br><sub>TypeScript · React · hors ligne</sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/Passerelle-Football/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/passerelle.jpg"><img src="assets/cartes/passerelle.webp" alt="Passerelle Football" width="100%"></picture></a>
-<p><b>Passerelle Football</b><br>Joueurs amateurs et recruteurs : un profil fait de preuves, matchs validés par l'entraîneur.</p>
-<p><a href="https://skysaks.github.io/Passerelle-Football/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Passerelle-Football">Code</a><br><sub>JavaScript · SVG · Playwright</sub></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://skysaks.github.io/AGENT-COPILOT/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/agent-copilot.jpg"><img src="assets/cartes/agent-copilot.webp" alt="Agent Copilot" width="100%"></picture></a>
-<p><b>Agent Copilot</b><br>Le copilote de l'agent de joueurs : examen FIFA, réseau, prospects, faits datés et sourcés.</p>
-<p><a href="https://skysaks.github.io/AGENT-COPILOT/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/AGENT-COPILOT">Code</a><br><sub>JavaScript · copilote IA · Playwright</sub></p>
+<a href="https://github.com/Skysaks/Debrief"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
+<p><b>DÉBRIEF</b> <kbd>nouveau</kbd><br>L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.</p>
+<p><a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
 </td>
 </tr>
 </table>
 
-## Produits et décision
+## Produits et services
 
-<sub>Des produits complets, de la première quête du jour à la console d’opérations.</sub>
+Des entreprises possibles, construites jusqu'au produit utilisable.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Become"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/become.jpg"><img src="assets/cartes/become.webp" alt="BECOME" width="100%"></picture></a>
-<p><b>BECOME</b> <kbd>nouveau</kbd><br>Un jeu de progression dans la vraie vie : des quêtes à la taille de son temps, des progrès prouvés.</p>
-<p><a href="https://github.com/Skysaks/Become">Code</a><br><sub>Expo · React Native · TypeScript · SQLite</sub></p>
+<a href="https://skysaks.github.io/VIGIE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vigie.jpg"><img src="assets/cartes/vigie.webp" alt="Vigie" width="100%"></picture></a>
+<p><b>Vigie</b><br>Prospection B2B sur signaux d'achat : rien ne part sans validation humaine.</p>
+<p><a href="https://skysaks.github.io/VIGIE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VIGIE">Code</a><br><sub>JavaScript · moteur embarqué · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/EGIDE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/egide.jpg"><img src="assets/cartes/egide.webp" alt="ÉGIDE" width="100%"></picture></a>
@@ -134,23 +96,16 @@ Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. N
 <p><a href="https://skysaks.github.io/PAROLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/PAROLE">Code</a><br><sub>JavaScript · temps réel · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://skysaks.github.io/VIGIE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vigie.jpg"><img src="assets/cartes/vigie.webp" alt="Vigie" width="100%"></picture></a>
-<p><b>Vigie</b><br>Prospection B2B sur signaux d'achat : rien ne part sans validation humaine.</p>
-<p><a href="https://skysaks.github.io/VIGIE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VIGIE">Code</a><br><sub>JavaScript · moteur embarqué · Playwright</sub></p>
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
-<a href="https://skysaks.github.io/SAISON-JOURNAL/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/ma-saison.jpg"><img src="assets/cartes/ma-saison.webp" alt="Ma Saison" width="100%"></picture></a>
-<p><b>Ma Saison</b><br>Un tableau de bord de vie où chaque journée est un match noté sur 100.</p>
-<p><a href="https://skysaks.github.io/SAISON-JOURNAL/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/SAISON-JOURNAL">Code</a><br><sub>JavaScript · hors ligne · Playwright</sub></p>
+<a href="https://skysaks.github.io/Become/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/become.jpg"><img src="assets/cartes/become.webp" alt="BECOME" width="100%"></picture></a>
+<p><b>BECOME</b> <kbd>nouveau</kbd><br>Un jeu de progression dans la vraie vie : des quêtes à la taille de son temps, des progrès prouvés.</p>
+<p><a href="https://skysaks.github.io/Become/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Become">Code</a><br><sub>Expo · React Native · TypeScript · SQLite</sub></p>
 </td>
 </tr>
 </table>
 
-## Jeux et apprentissage
+## Simulation et exploration
 
-<sub>Simulation, électronique en 3D, théorie des jeux.</sub>
+Comprendre un système en le manipulant : monde, matériel, espace, hasard.
 
 <table>
 <tr>
@@ -166,7 +121,12 @@ Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. N
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vantage.jpg"><img src="assets/cartes/vantage.webp" alt="Vantage" width="100%"></picture></a>
+<p><b>Vantage</b><br>La vue réelle depuis chaque siège, en 3D, avant d'acheter sa place.</p>
+<p><a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VANTAGE-STADIUM">Code</a><br><sub>Three.js · WebGL · TypeScript</sub></p>
+</td>
+<td width="50%" valign="top">
 <a href="https://skysaks.github.io/SIGMA52/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/sigma52.jpg"><img src="assets/cartes/sigma52.webp" alt="SIGMA 52" width="100%"></picture></a>
 <p><b>SIGMA 52</b><br>Un labo de poker hors table : solveurs, cours recalculés par le moteur, revue des mains.</p>
 <p><a href="https://skysaks.github.io/SIGMA52/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/SIGMA52">Code</a><br><sub>JavaScript · théorie des jeux · Monte-Carlo</sub></p>
@@ -174,27 +134,95 @@ Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. N
 </tr>
 </table>
 
+## Sport
+
+Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la décision.
+
+<details>
+<summary><b>Voir les 8 projets</b> : Lambda 90, ERA XI, ERA XV, Ardoise, Boucle, Agent Copilot, Passerelle Football, Ma Saison</summary>
+<br>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Skysaks/LAMBDA90"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/lambda90.jpg"><img src="assets/cartes/lambda90.webp" alt="Lambda 90" width="100%"></picture></a>
+<p><b>Lambda 90</b><br>Probabilités de football avant-match et en direct, comparées aux cotes réelles et recalculées chaque jour.</p>
+<p><a href="https://github.com/Skysaks/LAMBDA90">Code</a><br><sub>Python · modèles probabilistes · GitHub Actions</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/ERA-XI/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xi.jpg"><img src="assets/cartes/era-xi.webp" alt="ERA XI" width="100%"></picture></a>
+<p><b>ERA XI</b><br>Draft de football en une minute : onze tirages club + époque, puis une saison de 38 matchs.</p>
+<p><a href="https://skysaks.github.io/ERA-XI/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XI">Code</a><br><sub>TypeScript · Next.js · PWA · hors ligne</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/ERA-XV/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xv.jpg"><img src="assets/cartes/era-xv.webp" alt="ERA XV" width="100%"></picture></a>
+<p><b>ERA XV</b><br>Le même principe au rugby : quinze choix, un plan de jeu, une saison complète.</p>
+<p><a href="https://skysaks.github.io/ERA-XV/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XV">Code</a><br><sub>TypeScript · React · hors ligne</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/Ardoise/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/ardoise.jpg"><img src="assets/cartes/ardoise.webp" alt="Ardoise" width="100%"></picture></a>
+<p><b>Ardoise</b> <kbd>nouveau</kbd><br>Lire le jeu, le préparer, le montrer : prévisions, tactique, stade 3D, studio et académie.</p>
+<p><a href="https://skysaks.github.io/Ardoise/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Ardoise">Code</a><br><sub>JavaScript · three.js · Playwright</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/BOUCLE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/boucle.jpg"><img src="assets/cartes/boucle.webp" alt="Boucle" width="100%"></picture></a>
+<p><b>Boucle</b><br>Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue.</p>
+<p><a href="https://skysaks.github.io/BOUCLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/BOUCLE">Code</a><br><sub>JavaScript · assistant IA · Playwright</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/AGENT-COPILOT/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/agent-copilot.jpg"><img src="assets/cartes/agent-copilot.webp" alt="Agent Copilot" width="100%"></picture></a>
+<p><b>Agent Copilot</b><br>Le copilote de l'agent de joueurs : examen FIFA, réseau, prospects, faits datés et sourcés.</p>
+<p><a href="https://skysaks.github.io/AGENT-COPILOT/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/AGENT-COPILOT">Code</a><br><sub>JavaScript · copilote IA · Playwright</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/Passerelle-Football/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/passerelle.jpg"><img src="assets/cartes/passerelle.webp" alt="Passerelle Football" width="100%"></picture></a>
+<p><b>Passerelle Football</b><br>Joueurs amateurs et recruteurs : un profil fait de preuves, matchs validés par l'entraîneur.</p>
+<p><a href="https://skysaks.github.io/Passerelle-Football/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Passerelle-Football">Code</a><br><sub>JavaScript · SVG · Playwright</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://skysaks.github.io/SAISON-JOURNAL/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/ma-saison.jpg"><img src="assets/cartes/ma-saison.webp" alt="Ma Saison" width="100%"></picture></a>
+<p><b>Ma Saison</b><br>Un tableau de bord de vie où chaque journée est un match noté sur 100.</p>
+<p><a href="https://skysaks.github.io/SAISON-JOURNAL/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/SAISON-JOURNAL">Code</a><br><sub>JavaScript · hors ligne · Playwright</sub></p>
+</td>
+</tr>
+</table>
+
+</details>
+
+## À découvrir ce mercredi 23 déc.
+
+<a href="https://skysaks.github.io/PAROLE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/parole.jpg"><img src="assets/cartes/parole.webp" alt="Parole" width="100%"></picture></a>
+
+**Parole** — Le réseau social où la réputation se gagne en tenant parole, devant témoins.
+<br><a href="https://skysaks.github.io/PAROLE/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/PAROLE">Code</a> · <sub>un projet différent chaque jour</sub>
+
 ## En ce moment
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="77 commits sur les 30 derniers jours, 16 dépôts actifs. Dernières mises à jour : Agent Copilot (aujourd’hui), Ardoise (aujourd’hui), BECOME (aujourd’hui), Boucle (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
+  <img alt="80 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : Agent Copilot (aujourd’hui), Ardoise (aujourd’hui), BECOME (aujourd’hui), Boucle (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
 
-## Ma façon de construire
+## Ce qui guide la suite
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>Un fichier, aucune requête</b><br>Chaque démonstration tient dans une page HTML autonome : elle s'ouvre depuis un lien, une pièce jointe ou une clé USB, polices comprises.</td>
-<td width="50%" valign="top"><b>Mesurer avant d'affirmer</b><br>Backtests hors échantillon, chiffres recalculés par le moteur, intervalles de confiance, et des limites écrites dans chaque dépôt.</td>
+<td width="50%" valign="top"><b>L'IA propose, le code garantit</b><br>Un modèle peut chercher et argumenter. Les limites, les calculs et les preuves restent dans du code testé.</td>
+<td width="50%" valign="top"><b>L'humain garde la main</b><br>Une action qui engage passe par une validation. L'outil prépare la décision, il ne la prend pas en silence.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Testé comme un produit</b><br>Intégration continue à chaque push, actions épinglées, parcours de bout en bout sur ordinateur et sur téléphone.</td>
-<td width="50%" valign="top"><b>Mobile d'abord</b><br>Une action principale par écran, le moins de gestes possible ; le reste se trouve quand on le cherche.</td>
+<td width="50%" valign="top"><b>Mesurer avant d'affirmer</b><br>Résultats recalculés, simulations signalées comme telles, limites écrites dans chaque dépôt.</td>
+<td width="50%" valign="top"><b>Tenir sans infrastructure</b><br>Une démonstration tient dans une page autonome : un lien, une pièce jointe ou une clé USB suffit pour l'ouvrir.</td>
 </tr>
 </table>
 

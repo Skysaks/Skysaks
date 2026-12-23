@@ -5,26 +5,24 @@ Le README affiché sur la page du compte est **généré** : on ne le modifie ja
 | Fichier généré | Rôle |
 |---|---|
 | `assets/banniere-*.svg` | un nuage de points prend tour à tour la forme de ce que tu construis (`scripts/heros.mjs`) |
-| `assets/penalty/*.svg` | le penalty du jour : la scène, et le résultat de chaque côté (`scripts/penalty.mjs`) |
-| `assets/composition-*.svg` | « Le onze de départ » : les projets sur un terrain, une action animée jusqu'au but |
-| `assets/matchs-*.svg` | les prochains matchs les plus indécis selon Lambda 90 (`scripts/direct.mjs`) |
-| `assets/activite-*.svg` | l'activité en ville : une tour par jour, à la couleur du projet le plus travaillé (`scripts/direct.mjs`) |
+| `assets/nego/*.svg` | la négociation du jour : la demande du client, et l'effet de chaque réponse sur la marge (`scripts/nego.mjs`) |
+| `assets/reseau-*.svg` | le réseau : une ligne par section, une station par projet (`scripts/reseau.mjs`) |
+| `assets/activite-*.svg` | l'activité en ville : une tour par jour, à la couleur du projet le plus travaillé (`scripts/ville.mjs`) |
 | `README.md` | assemble le tout |
 
-Chaque image existe en quatre versions : ordinateur ou téléphone (`-mobile`), sombre ou claire. Le penalty n'en a qu'une.
+Chaque image existe en quatre versions : ordinateur ou téléphone (`-mobile`), sombre ou claire. La négociation du jour n'a que les deux tailles, sur fond sombre.
 
 Données d'entrée : `profil.json` (écrit à la main) et `donnees/activite.json` (écrit par `scripts/activite.mjs`, qui lit l'historique public des dépôts : dates et totaux seulement, aucun nom ni e-mail ; fusions et robots exclus).
 
 ## Ce qui change tout seul chaque matin
 
-- **À l'affiche** : un projet différent chaque jour, parmi ceux dont la démonstration répond.
-- **Penalty du jour** : le gardien choisit un nouveau côté, tiré de la date (même résultat pour tous les visiteurs).
-- **Matchs** : le plus indécis par championnat, lu dans le dépôt de Lambda 90. Sans données récentes, la section disparaît.
+- **La négociation du jour** : un des neuf cas, choisi par la date (le même pour tous les visiteurs).
+- **À découvrir** : un projet différent chaque jour, pris dans les sections ouvertes, si sa démonstration répond.
 - **Démonstrations** : une démo qui renvoie une erreur 404 perd son lien « Essayer » et le retrouve dès qu'elle répond.
 
 ## La bannière
 
-`banniere.scenes` : `[{ "projet": "vantage", "forme": "stade", "texte": "des stades en 3D" }]`. Formes disponibles : ballon, stade, globe, puce, pique, bouclier, bulle, cloche. Texte de 28 caractères au plus.
+`banniere.scenes` : `[{ "projet": "mandat", "forme": "noeuds", "texte": "des agents IA sous mandat" }]`. Formes disponibles : noeuds, balance, radar, essor, ballon, stade, globe, puce, pique, bouclier, bulle, cloche. Texte de 28 caractères au plus.
 
 ## Ajouter un projet
 
@@ -46,11 +44,21 @@ Données d'entrée : `profil.json` (écrit à la main) et `donnees/activite.json
 
 ## Changer l'ordre, la mise en avant, les sections
 
-Modifier `a_la_une`, l'ordre des listes `sections[].projets` ou les sections elles-mêmes (`titre`, `sous_titre`). Un projet listé deux fois, absent de toute section ou sans image fait échouer la génération avec un message précis : le profil publié ne casse jamais.
+Modifier `a_la_une`, l'ordre des listes `sections[].projets` ou les sections elles-mêmes (`titre`, `sous_titre`, `couleur`). `"repliee": true` range une section dans un bloc à déplier, en bas de page ; c'est le cas de *Sport*. Dans une section au nombre impair de projets, le premier occupe toute la largeur. Un projet listé deux fois, absent de toute section ou sans image fait échouer la génération avec un message précis : le profil publié ne casse jamais.
 
-## Le onze de départ
+## La négociation du jour
 
-`composition` : `formation` (ex. `4-3-3`, `4-2-3-1`, `3-5-2` ; dix joueurs de champ), `titulaires` (onze identifiants : le gardien d'abord, puis chaque ligne de la défense à l'attaque, de haut en bas), `remplacants` (sept au plus), `action` (titulaires qui se passent le ballon, dans l'ordre ; le dernier marque). Le projet `a_la_une` porte le brassard. Un projet absent de la composition ne bloque pas la génération : un avertissement le signale, pour penser à lui trouver un poste.
+Les cas sont en tête de `scripts/nego.mjs`, dans `CAS` : `objet`, `prix`, `cout`, `remise` demandée (en %), `dit` (la phrase du client, 45 caractères environ) et `contre`, l'échange proposé :
+
+- `{ type: 'duree', remise: 5 }` : une remise plus petite contre deux ans d'engagement ;
+- `{ type: 'volume', remise: 4 }` : une remise plus petite contre une commande doublée ;
+- `{ type: 'perimetre', retrait: 1500, quoi: 'le rapport imprimé' }` : la remise demandée, en retirant une partie dont le coût est `retrait`.
+
+Tous les chiffres affichés sont calculés à partir de ces valeurs. Les cas sont fictifs et présentés comme tels.
+
+## Le réseau
+
+Il se dessine seul à partir des sections : une ligne par section, dans sa `couleur`, une station par projet, dans l'ordre. Une station pleine signale un projet *nouveau*.
 
 ## Ajouter un lien (X, site, e-mail professionnel)
 

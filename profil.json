@@ -2,8 +2,8 @@
   "identite": {
     "nom": "Florian Iglesias",
     "compte": "Skysaks",
-    "accroche": "Je conçois des produits complets — données, moteur, interface, tests — autour du sport, de la décision et du jeu.",
-    "accroche_en": "Product builder. Sport, decision tools and games, each shipped end to end: data, engine, interface, tests. Every demo opens in a browser, offline, with no install.",
+    "accroche": "Entrepreneur. Je construis des produits où l'IA propose, le code garantit et l'humain décide.",
+    "accroche_en": "Entrepreneur and product builder. I design products where AI proposes, code guarantees and people decide: negotiation, operations, simulation, sport. Each one ships end to end, and every demo opens in a browser with nothing to install.",
     "langues": [
       "Français",
       "English",
@@ -15,29 +15,29 @@
     "debut": "Je construis",
     "scenes": [
       {
-        "projet": "era-xi",
-        "forme": "ballon",
-        "texte": "des jeux de football"
+        "projet": "mandat",
+        "forme": "noeuds",
+        "texte": "des agents IA sous mandat"
       },
       {
-        "projet": "vantage",
-        "forme": "stade",
-        "texte": "des stades en 3D"
+        "projet": "pareto",
+        "forme": "balance",
+        "texte": "des accords qui tiennent"
+      },
+      {
+        "projet": "vigie",
+        "forme": "radar",
+        "texte": "des radars à opportunités"
+      },
+      {
+        "projet": "egide",
+        "forme": "bouclier",
+        "texte": "des services de confiance"
       },
       {
         "projet": "worldline",
         "forme": "globe",
-        "texte": "des mondes en crise"
-      },
-      {
-        "projet": "sigma52",
-        "forme": "pique",
-        "texte": "des solveurs de poker"
-      },
-      {
-        "projet": "lambda90",
-        "forme": "cloche",
-        "texte": "des modèles prédictifs"
+        "texte": "des mondes à simuler"
       },
       {
         "projet": "robotics-lab",
@@ -47,85 +47,109 @@
       {
         "projet": "parole",
         "forme": "bulle",
-        "texte": "des réseaux sociaux"
+        "texte": "des réseaux qui engagent"
       },
       {
-        "projet": "egide",
-        "forme": "bouclier",
-        "texte": "des services de protection"
+        "projet": "become",
+        "forme": "essor",
+        "texte": "des progrès mesurables"
       }
     ]
   },
-  "a_la_une": "era-xi",
-  "composition": {
-    "titre": "Le onze de départ",
-    "sous_titre": "{n} projets, un même système de jeu : données, moteur, interface, tests.",
-    "formation": "4-3-3",
-    "titulaires": [
-      "lambda90",
-      "egide",
-      "vigie",
-      "parole",
-      "become",
-      "boucle",
-      "sigma52",
-      "agent-copilot",
-      "vantage",
-      "era-xi",
-      "worldline"
-    ],
-    "remplacants": [
-      "ardoise",
-      "era-xv",
-      "passerelle",
-      "ma-saison",
-      "robotics-lab"
-    ],
-    "action": [
-      "lambda90",
-      "vigie",
-      "sigma52",
-      "vantage",
-      "era-xi"
-    ]
-  },
+  "a_la_une": "mandat",
   "sections": [
     {
-      "titre": "Sport",
-      "sous_titre": "Jeux, données et outils pour le football et le rugby.",
+      "titre": "Négociation et IA",
+      "couleur": "#FF4F00",
+      "sous_titre": "Préparer, négocier, analyser : trois outils qui partagent le même format et la même règle, l'IA argumente et le code décide.",
       "projets": [
-        "era-xi",
-        "vantage",
-        "lambda90",
-        "ardoise",
-        "boucle",
-        "era-xv",
-        "passerelle",
-        "agent-copilot"
+        "mandat",
+        "pareto",
+        "debrief"
       ]
     },
     {
-      "titre": "Produits et décision",
-      "sous_titre": "Des produits complets, de la première quête du jour à la console d’opérations.",
+      "titre": "Produits et services",
+      "couleur": "#4F7CFF",
+      "sous_titre": "Des entreprises possibles, construites jusqu'au produit utilisable.",
       "projets": [
-        "become",
+        "vigie",
         "egide",
         "parole",
-        "vigie",
-        "ma-saison"
+        "become"
       ]
     },
     {
-      "titre": "Jeux et apprentissage",
-      "sous_titre": "Simulation, électronique en 3D, théorie des jeux.",
+      "titre": "Simulation et exploration",
+      "couleur": "#1BA3AB",
+      "sous_titre": "Comprendre un système en le manipulant : monde, matériel, espace, hasard.",
       "projets": [
         "worldline",
         "robotics-lab",
+        "vantage",
         "sigma52"
+      ]
+    },
+    {
+      "titre": "Sport",
+      "couleur": "#8A93A0",
+      "repliee": true,
+      "sous_titre": "Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la décision.",
+      "projets": [
+        "lambda90",
+        "era-xi",
+        "era-xv",
+        "ardoise",
+        "boucle",
+        "agent-copilot",
+        "passerelle",
+        "ma-saison"
       ]
     }
   ],
   "projets": {
+    "mandat": {
+      "nom": "MANDAT",
+      "depot": "Mandat",
+      "demo": "https://skysaks.github.io/Mandat/",
+      "couleur": "#FF4F00",
+      "sigle": "MD",
+      "ligne": "Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.",
+      "tech": [
+        "TypeScript",
+        "agents IA",
+        "Playwright"
+      ],
+      "ajoute_le": "2026-12-23"
+    },
+    "pareto": {
+      "nom": "PARETO",
+      "depot": "Pareto",
+      "demo": "https://skysaks.github.io/Pareto/",
+      "couleur": "#4B8BFF",
+      "sigle": "PA",
+      "ligne": "Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.",
+      "tech": [
+        "TypeScript",
+        "inférence bayésienne",
+        "Playwright"
+      ],
+      "ajoute_le": "2026-12-23"
+    },
+    "debrief": {
+      "nom": "DÉBRIEF",
+      "depot": "Debrief",
+      "demo": "https://skysaks.github.io/Debrief/",
+      "couleur": "#E3371C",
+      "sigle": "DB",
+      "ligne": "L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.",
+      "tech": [
+        "TypeScript",
+        "Ollama",
+        "Playwright"
+      ],
+      "ajoute_le": "2026-12-23"
+    },
     "era-xi": {
       "nom": "ERA XI",
       "depot": "ERA-XI",
@@ -158,7 +182,7 @@
       "depot": "VANTAGE-STADIUM",
       "demo": "https://skysaks.github.io/VANTAGE-STADIUM/demo/",
       "couleur": "#4C8DFF",
-      "ligne": "Billetterie en 3D : voir le terrain depuis son siège avant d'acheter sa place.",
+      "ligne": "La vue réelle depuis chaque siège, en 3D, avant d'acheter sa place.",
       "tech": [
         "Three.js",
         "WebGL",
@@ -331,20 +355,20 @@
   },
   "methode": [
     {
-      "titre": "Un fichier, aucune requête",
-      "texte": "Chaque démonstration tient dans une page HTML autonome : elle s'ouvre depuis un lien, une pièce jointe ou une clé USB, polices comprises."
+      "titre": "L'IA propose, le code garantit",
+      "texte": "Un modèle peut chercher et argumenter. Les limites, les calculs et les preuves restent dans du code testé."
+    },
+    {
+      "titre": "L'humain garde la main",
+      "texte": "Une action qui engage passe par une validation. L'outil prépare la décision, il ne la prend pas en silence."
     },
     {
       "titre": "Mesurer avant d'affirmer",
-      "texte": "Backtests hors échantillon, chiffres recalculés par le moteur, intervalles de confiance, et des limites écrites dans chaque dépôt."
+      "texte": "Résultats recalculés, simulations signalées comme telles, limites écrites dans chaque dépôt."
     },
     {
-      "titre": "Testé comme un produit",
-      "texte": "Intégration continue à chaque push, actions épinglées, parcours de bout en bout sur ordinateur et sur téléphone."
-    },
-    {
-      "titre": "Mobile d'abord",
-      "texte": "Une action principale par écran, le moins de gestes possible ; le reste se trouve quand on le cherche."
+      "titre": "Tenir sans infrastructure",
+      "texte": "Une démonstration tient dans une page autonome : un lien, une pièce jointe ou une clé USB suffit pour l'ouvrir."
     }
   ]
 }

@@ -5,10 +5,11 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { xml, palette, POLICE, surCouleur, joursEntre, numeroJour, jourFr } from './outils.mjs';
+import { xml, joursEntre, numeroJour, jourFr } from './outils.mjs';
 import { heros, formesConnues } from './heros.mjs';
-import { penalty, gardienDuJour, ZONES } from './penalty.mjs';
-import { matchs, choisirAffiches, pourcents, ville } from './direct.mjs';
+import { nego, casDuJour, commentaire, euros, REPONSES } from './nego.mjs';
+import { reseau } from './reseau.mjs';
+import { ville } from './ville.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = JSON.parse(readFileSync(join(ROOT, 'profil.json'), 'utf8'));
@@ -41,20 +42,11 @@ for (const s of P.banniere?.scenes ?? []) {
 }
 if ((P.banniere?.scenes ?? []).length < 2) erreurs.push('banniere : deux scènes au moins');
 for (const id of ids) if ((P.projets[id].ligne ?? '').length > 110) erreurs.push(`${id} : « ligne » trop longue (${P.projets[id].ligne.length} caractères, 110 au plus)`);
-const C = P.composition;
-if (C) {
-  const lignesC = String(C.formation ?? '').split('-').map(Number);
-  if (lignesC.some((n) => !Number.isInteger(n) || n < 1) || lignesC.reduce((a, b) => a + b, 0) !== 10)
-    erreurs.push(`composition : formation « ${C.formation} » invalide (dix joueurs de champ attendus, ex. 4-3-3)`);
-  if ((C.titulaires ?? []).length !== 11) erreurs.push('composition : onze titulaires attendus');
-  const tous = [...(C.titulaires ?? []), ...(C.remplacants ?? [])];
-  for (const id of tous) if (!P.projets[id]) erreurs.push(`composition : projet inconnu ${id}`);
-  if (new Set(tous).size !== tous.length) erreurs.push('composition : un projet est placé deux fois');
-  if ((C.remplacants ?? []).length > 7) erreurs.push('composition : sept remplaçants au plus');
-  for (const id of C.action ?? []) if (!(C.titulaires ?? []).includes(id)) erreurs.push(`composition : ${id} est dans l'action sans être titulaire`);
-  if ((C.action ?? []).length < 2) erreurs.push('composition : deux joueurs au moins dans « action »');
-  for (const id of ids) if (!tous.includes(id)) console.warn(`! ${id} : absent de la composition (titulaires ou remplaçants)`);
+for (const x of P.sections) {
+  if (!/^#[0-9a-f]{6}$/i.test(x.couleur ?? '')) erreurs.push(`section « ${x.titre} » : couleur attendue au format #RRGGBB`);
+  if (!x.projets?.length) erreurs.push(`section « ${x.titre} » : aucun projet`);
 }
+if (P.sections.every((x) => x.repliee)) erreurs.push('sections : une section au moins doit rester ouverte');
 if (erreurs.length) {
   console.error(`profil.json invalide :\n  ${erreurs.join('\n  ')}`);
   process.exit(1);
@@ -91,154 +83,12 @@ const sigle = (p) => p.sigle ?? initiales(p.nom);
 // Une démonstration qui ne répond plus n'est pas proposée ; elle revient dès que le relevé la retrouve.
 const demoDe = (id) => (P.projets[id].demo && A?.demos?.[id] !== false ? P.projets[id].demo : null);
 const jouables = ordre.filter((p) => demoDe(p.id));
+// Le projet mis en avant chaque jour vient des sections ouvertes.
+const enVue = P.sections.filter((s) => !s.repliee).flatMap((s) => s.projets).map((id) => ordre.find((p) => p.id === id)).filter((p) => demoDe(p.id));
 const jour = A?.genere_le ?? '2026-01-01';
-const affiche = jouables[numeroJour(jour) % jouables.length];
-const gardien = gardienDuJour(jour);
+const affiche = (enVue.length ? enVue : ordre)[numeroJour(jour) % (enVue.length || ordre.length)];
+const cas = casDuJour(jour);
 const chiffres = [`${ordre.length} projets`, `${jouables.length} démos jouables`, 'aucune installation'];
-const affiches = A?.lambda ? choisirAffiches(A.lambda.matchs, jour) : [];
-
-/* ---------- Composition : les projets placés sur un terrain, une action de jeu animée ---------- */
-
-function placer(mobile) {
-  // Sur téléphone le terrain est calculé couché, puis tourné d'un quart de tour : on attaque vers le haut.
-  const [X0, Y0, PW, PH] = mobile ? [0, 0, 1010, 624] : [48, 132, 1184, 520], cy = Y0 + PH / 2;
-  const lignes = C.formation.split('-').map(Number);
-  const pos = { [C.titulaires[0]]: [X0 + 84, cy] };
-  const xDebut = X0 + 310, xFin = X0 + PW - 210;
-  let k = 1;
-  lignes.forEach((n, i) => {
-    const x = lignes.length === 1 ? (xDebut + xFin) / 2 : xDebut + (i * (xFin - xDebut)) / (lignes.length - 1);
-    const pas = n === 1 ? 0 : Math.min(160, (PH - 170) / (n - 1));
-    for (let j = 0; j < n; j++) {
-      // Dernière ligne, nombre impair : l'axe central est un peu plus haut sur le terrain.
-      const pointe = i === lignes.length - 1 && n % 2 === 1 && j === (n - 1) / 2 ? 44 : 0;
-      pos[C.titulaires[k++]] = [Math.round(x + pointe), Math.round(cy + (j - (n - 1) / 2) * pas)];
-    }
-  });
-  return { X0, Y0, PW, PH, cy, pos };
-}
-
-function composition(theme, mobile = false) {
-  const sombre = theme === 'sombre';
-  const { fond, encre, doux } = palette(sombre);
-  const pelouse = sombre ? '#0C1712' : '#E6EFE8';
-  const bande = sombre ? 'rgba(255,255,255,.025)' : 'rgba(16,80,40,.045)';
-  const marque = sombre ? 'rgba(255,255,255,.17)' : 'rgba(16,80,40,.26)';
-  const W = mobile ? 720 : 1280, H = mobile ? 1188 + 56 * Math.ceil((C.remplacants ?? []).length / 2) + 44 : 812;
-  const { X0, Y0, PW, PH, cy, pos } = placer(mobile);
-  const XF = X0 + PW, yT = 148;
-  const ecran = ([x, y]) => (mobile ? [48 + y, yT + PW - x] : [x, y]);
-  const debout = (g) => (mobile ? `<g transform="translate(48 ${yT + PW}) rotate(-90)">${g}</g>` : g);
-  for (const id of Object.keys(pos)) pos[id] = ecran(pos[id]);
-
-  // Terrain : bandes de tonte puis tracés réglementaires simplifiés.
-  const bandes = Array.from({ length: 14 }, (_, i) => i % 2 ? `<rect x="${X0 + (i * PW) / 14}" y="${Y0}" width="${PW / 14}" height="${PH}" fill="${bande}"/>` : '').join('');
-  const L = X0 + 14, R = XF - 14, T = Y0 + 14, B = Y0 + PH - 14;
-  const surface = (xb, s) => {
-    const r = (w) => (s === 1 ? xb : xb - w);
-    return `<rect x="${r(150)}" y="${cy - 160}" width="150" height="320"/>
-    <rect x="${r(54)}" y="${cy - 74}" width="54" height="148"/>
-    <circle cx="${xb + s * 108}" cy="${cy}" r="2.5" fill="${marque}" stroke="none"/>
-    <path d="M${xb + s * 150} ${cy - 58.5} A 72 72 0 0 ${s === 1 ? 1 : 0} ${xb + s * 150} ${cy + 58.5}"/>
-    <rect x="${s === 1 ? xb - 14 : xb}" y="${cy - 40}" width="14" height="80" stroke-dasharray="3 3"/>`;
-  };
-  const terrain = `<rect x="${X0}" y="${Y0}" width="${PW}" height="${PH}" rx="18" fill="${pelouse}"/>
-  ${bandes}
-  <g fill="none" stroke="${marque}" stroke-width="2">
-    <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" rx="4"/>
-    <line x1="${X0 + PW / 2}" y1="${T}" x2="${X0 + PW / 2}" y2="${B}"/>
-    <circle cx="${X0 + PW / 2}" cy="${cy}" r="74"/>
-    <circle cx="${X0 + PW / 2}" cy="${cy}" r="3" fill="${marque}" stroke="none"/>
-    ${surface(L, 1)}
-    ${surface(R, -1)}
-  </g>`;
-
-  // Chronologie de l'action : départ, passes (trajet puis contrôle), frappe, but, retour.
-  const action = C.action;
-  const pied = (id) => [pos[id][0] + 22, pos[id][1] + 24];
-  const cage = ecran([R + 6, cy + 6]);
-  const etapes = [];
-  let t = 0;
-  etapes.push({ t, xy: pied(action[0]), o: 1 });
-  t += 0.9; etapes.push({ t, xy: pied(action[0]), o: 1 });
-  const arrivees = { [action[0]]: 0 };
-  for (let i = 1; i < action.length; i++) {
-    t += 0.85; etapes.push({ t, xy: pied(action[i]), o: 1 }); arrivees[action[i]] = t;
-    t += 0.65; etapes.push({ t, xy: pied(action[i]), o: 1 });
-  }
-  t += 0.5; etapes.push({ t, xy: cage, o: 1 }); const tBut = t;
-  t += 1.6; etapes.push({ t, xy: cage, o: 0 });
-  t += 0.6; etapes.push({ t, xy: pied(action[0]), o: 0 });
-  const D = t + 0.4; etapes.push({ t: D, xy: pied(action[0]), o: 1 });
-  const pc = (x) => ((x / D) * 100).toFixed(2);
-  const kfBalle = etapes.map((e) => `${pc(e.t)}%{transform:translate(${e.xy[0]}px,${e.xy[1]}px);opacity:${e.o};animation-timing-function:cubic-bezier(.5,0,.2,1)}`).join('');
-  const pulsation = (nom, debut) => `@keyframes ${nom}{0%,${pc(debut)}%{opacity:0;transform:scale(1)}${pc(debut + 0.05)}%{opacity:.95;transform:scale(1)}${pc(debut + 0.9)}%{opacity:0;transform:scale(1.75)}100%{opacity:0;transform:scale(1.75)}}`;
-  const kfHalos = Object.entries(arrivees).map(([id, a], i) => pulsation(`h${i}`, a)).join('');
-  const buteur = P.projets[action[action.length - 1]];
-
-  const trajet = [...action.map(pied), cage].map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
-
-  const joueur = (id, r, etiquette) => {
-    const p = P.projets[id], [x, y] = pos[id] ?? [0, 0];
-    const i = Object.keys(arrivees).indexOf(id);
-    const capitaine = id === P.a_la_une ? `<circle cx="${x + r * 0.78}" cy="${y - r * 0.78}" r="10.5" fill="${encre}"/><text x="${x + r * 0.78}" y="${y - r * 0.78 + 4.5}" text-anchor="middle" class="c" fill="${fond}">C</text>` : '';
-    return `<g class="j">
-    ${i >= 0 ? `<circle class="h" style="animation-name:h${i}" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${p.couleur}" stroke-width="3"/>` : ''}
-    <circle cx="${x}" cy="${y}" r="${r}" fill="${p.couleur}"/>
-    <circle cx="${x}" cy="${y}" r="${r - 0.5}" fill="none" stroke="${sombre ? 'rgba(255,255,255,.28)' : 'rgba(0,0,0,.12)'}"/>
-    <text x="${x}" y="${y + 6}" text-anchor="middle" class="ini" fill="${surCouleur(p.couleur)}">${xml(p.sigle ?? initiales(p.nom))}</text>
-    ${capitaine}
-    ${etiquette}
-  </g>`;
-  };
-  const titulaires = C.titulaires.map((id) => {
-    const [x, y] = pos[id];
-    return joueur(id, mobile ? 36 : 30, `<text x="${x}" y="${y + (mobile ? 62 : 52)}" text-anchor="middle" class="n">${xml(P.projets[id].nom)}</text>`);
-  }).join('\n');
-
-  const yBanc = mobile ? yT + PW + 88 : Y0 + PH + 76;
-  const remplacants = (C.remplacants ?? []).map((id, i) => {
-    const [x, y] = mobile ? [80 + (i % 2) * 320, yBanc + Math.floor(i / 2) * 56] : [X0 + 118 + i * Math.min(272, (PW - 60) / C.remplacants.length), yBanc];
-    pos[id] = [x, y];
-    return joueur(id, mobile ? 23 : 22, `<text x="${x + 34}" y="${y + 6}" class="b">${xml(P.projets[id].nom)}</text>`);
-  }).join('\n');
-
-  const n = Object.keys(P.projets).length;
-  const sousTitre = (C.sous_titre ?? '').replace('{n}', String(n));
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(C.titre)} — ${xml(C.formation)}">
-<style>
-  ${POLICE}
-  .k{font-size:${mobile ? 20 : 15}px;font-weight:700;letter-spacing:.22em;fill:${doux}}
-  .s{font-size:${mobile ? 27 : 22}px;font-weight:600;fill:${encre}}
-  .n{font-size:${mobile ? 19 : 14}px;font-weight:700;fill:${encre}}
-  .b{font-size:${mobile ? 21 : 15}px;font-weight:700;fill:${encre}}
-  .ini{font-size:${mobile ? 19 : 17}px;font-weight:800}
-  .c{font-size:12px;font-weight:800}
-  .lg{font-size:13px;font-weight:600;fill:${doux}}
-  .h{opacity:0;transform-box:fill-box;transform-origin:center;animation:${D.toFixed(2)}s linear infinite}
-  .balle{animation:balle ${D.toFixed(2)}s infinite}
-  .but{opacity:0;animation:but ${D.toFixed(2)}s linear infinite}
-  .trajet{stroke-dasharray:2 9;animation:defile 1.2s linear infinite}
-  @keyframes balle{${kfBalle}}
-  @keyframes but{0%,${pc(tBut)}%{opacity:0}${pc(tBut + 0.05)}%{opacity:.55}${pc(tBut + 1.4)}%{opacity:0}100%{opacity:0}}
-  @keyframes defile{to{stroke-dashoffset:-11}}
-  ${kfHalos}
-  @media (prefers-reduced-motion:reduce){.h,.but{animation:none;opacity:0}.balle,.trajet{animation:none}.balle{transform:translate(${pied(action[0]).join('px,')}px)}}
-</style>
-<rect width="${W}" height="${H}" rx="24" fill="${fond}"/>
-<text x="48" y="64" class="k">COMPOSITION · ${xml(C.formation)}</text>
-<text x="48" y="${mobile ? 108 : 102}" class="s">${xml(mobile ? 'Les projets, un même système de jeu' : sousTitre)}</text>
-${mobile ? '' : `<text x="${XF}" y="102" text-anchor="end" class="lg">C : projet à la une</text>`}
-${debout(`${terrain}<rect class="but" x="${R}" y="${cy - 40}" width="14" height="80" rx="2" fill="${buteur.couleur}"/>`)}
-<path class="trajet" d="${trajet}" fill="none" stroke="${encre}" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
-${titulaires}
-<text x="48" y="${mobile ? yBanc - 40 : yBanc + 5}" class="k">BANC</text>
-${remplacants}
-<g class="balle"><circle r="8.5" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.6"/><circle r="3" fill="#0B0D10"/></g>
-</svg>
-`;
-}
 
 /* ---------- README ---------- */
 
@@ -262,15 +112,11 @@ ${carte(id)}
 <p>${liens(id)}<br><sub>${p.tech.map(html).join(' · ')}</sub></p>
 </td>`;
 }
+/** Deux projets par rangée. Nombre impair : le premier occupe toute la largeur. */
 function grille(liste) {
-  const rangs = [];
-  for (let i = 0; i < liste.length; i += 2) {
-    const a = liste.slice(i, i + 2);
-    // Nombre impair : le dernier projet occupe toute la largeur plutôt que de laisser une case vide.
-    rangs.push(a.length === 1
-      ? `<tr>\n${cellule(a[0]).replace('<td width="50%"', '<td colspan="2"')}\n</tr>`
-      : `<tr>\n${a.map(cellule).join('\n')}\n</tr>`);
-  }
+  const rangs = [], large = liste.length % 2;
+  if (large) rangs.push(`<tr>\n${cellule(liste[0]).replace('<td width="50%"', '<td colspan="2"')}\n</tr>`);
+  for (let i = large; i < liste.length; i += 2) rangs.push(`<tr>\n${liste.slice(i, i + 2).map(cellule).join('\n')}\n</tr>`);
   return `<table>\n${rangs.join('\n')}\n</table>`;
 }
 
@@ -287,6 +133,17 @@ const image = (base, alt) => `<picture>
   <img alt="${html(alt)}" src="assets/${base}-claire.svg" width="100%">
 </picture>`;
 
+/** Image en deux versions, ordinateur et téléphone, au même thème. */
+const duo = (base, alt) => `<picture><source media="(max-width: 640px)" srcset="assets/${base}-mobile.svg"><img alt="${html(alt)}" src="assets/${base}.svg" width="100%"></picture>`;
+
+/** Chaque réponse mène à l'outil qui traite ce problème, s'il figure sur le profil. */
+const SUITES = {
+  accepter: ['mandat', (n) => `Un agent ne devrait jamais pouvoir céder ainsi : ${n} borne ce qu'il a le droit d'accorder.`],
+  refuser: ['pareto', (n) => `Pour rouvrir la discussion sans perdre un euro, ${n} construit trois offres de même valeur pour toi.`],
+  echanger: ['debrief', (n) => `Après la réunion, ${n} retrouve ce qui a été cédé, et contre quoi.`],
+};
+const suiteNego = (id) => { const [p, phrase] = SUITES[id]; return P.projets[p] ? `<br>${phrase(`<a href="${lien(p)}">${html(P.projets[p].nom)}</a>`)}` : ''; };
+
 const nomsDe = (liste) => liste.map((id) => P.projets[id].nom).join(', ');
 const blocs = [];
 
@@ -297,39 +154,42 @@ ${image('banniere', `${P.identite.nom} — ${P.identite.accroche}`)}
 
 <p>${P.identite.langues.map(html).join(' · ')}${P.identite.liens.map((l) => ` · <a href="${l.url}">${html(l.nom)}</a>`).join('')}</p>`);
 
-blocs.push(`## À l'affiche ce ${jourFr(jour)}
+blocs.push(`## La négociation du jour
+
+${duo('nego/demande', `${cas.objet} à ${euros(cas.prix)}. Le client dit : « ${cas.dit} »`)}
+
+Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
+
+${REPONSES.map((r) => `<details>
+<summary><b>${html(r.libelle)}</b></summary>
+<br>
+${duo(`nego/${r.id}`, r.libelle)}
+<p>${commentaire(cas, r.id)}${suiteNego(r.id)}</p>
+</details>`).join('\n')}
+
+<sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>`);
+
+blocs.push(`## Le réseau
+
+${image('reseau', P.sections.map((s) => `${s.titre} : ${nomsDe(s.projets)}`).join('. '))}`);
+
+const rubrique = (s) => `## ${html(s.titre)}\n\n${s.sous_titre ? `${html(s.sous_titre)}\n\n` : ''}`;
+for (const s of P.sections.filter((x) => !x.repliee)) blocs.push(`${rubrique(s)}${grille(s.projets)}`);
+
+for (const s of P.sections.filter((x) => x.repliee)) blocs.push(`${rubrique(s)}<details>
+<summary><b>Voir les ${s.projets.length} projets</b> : ${html(nomsDe(s.projets))}</summary>
+<br>
+
+${grille(s.projets)}
+
+</details>`);
+
+blocs.push(`## À découvrir ce ${jourFr(jour)}
 
 ${carte(affiche.id)}
 
 **${html(affiche.nom)}** — ${html(affiche.ligne)}
 <br>${liens(affiche.id, 'Ouvrir la démo')} · <sub>un projet différent chaque jour</sub>`);
-
-const cote = ZONES.find((z) => z.id === gardien);
-blocs.push(`## Le penalty du jour
-
-<img src="assets/penalty/attente.svg" alt="Un gardien dans son but, un ballon, trois cibles : à gauche, au centre, à droite" width="100%">
-
-Le gardien a déjà choisi son côté. À toi de tirer : déplie une réponse. Nouveau tirage demain.
-
-${ZONES.map((z) => {
-  const but = z.id !== gardien;
-  return `<details>
-<summary><b>${z.fleche} &nbsp;Tirer ${z.libelle.toLowerCase()}</b></summary>
-<br>
-<img src="assets/penalty/${z.id}.svg" alt="${but ? 'But !' : 'Arrêt du gardien'}" width="100%">
-<p>${but ? `<b>But !</b> Le gardien ${gardien === 'centre' ? 'est resté au centre' : `est parti ${cote.libelle.toLowerCase()}`}.${demoDe('era-xi') ? ` La saison continue sur <a href="${demoDe('era-xi')}">ERA XI</a> : onze choix, 38 matchs.` : ''}` : '<b>Arrêté !</b> Il avait lu ton tir. Revanche demain matin.'}</p>
-</details>`;
-}).join('\n')}`);
-
-if (C) blocs.push(`## ${html(C.titre)}
-
-${image('composition', `Composition en ${C.formation}. Gardien : ${P.projets[C.titulaires[0]].nom}. Titulaires : ${nomsDe(C.titulaires.slice(1))}.${C.remplacants?.length ? ` Banc : ${nomsDe(C.remplacants)}.` : ''}`)}`);
-
-if (affiches.length >= 2) blocs.push(`## En direct du modèle
-
-<a href="${lien('lambda90')}">${image('matchs', `Les prochains matchs selon Lambda 90 : ${affiches.map((m) => `${m.dom} – ${m.ext}, ${pourcents(m.p).join(' / ')} %`).join(' ; ')}.`).replace(/\n\s*/g, '')}</a>`); // une seule ligne : dans un lien, GitHub casse un <picture> écrit sur plusieurs
-
-for (const s of P.sections) blocs.push(`## ${html(s.titre)}\n\n${s.sous_titre ? `<sub>${html(s.sous_titre)}</sub>\n\n` : ''}${grille(s.projets)}`);
 
 if (A?.jours) blocs.push(`## En ce moment
 
@@ -337,7 +197,7 @@ ${image('activite', `${A.commits_30j} commits sur les 30 derniers jours, ${A.dep
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>`);
 
-blocs.push(`## Ma façon de construire
+blocs.push(`## Ce qui guide la suite
 
 <table>
 ${methode.join('\n')}
@@ -352,17 +212,15 @@ const readme = blocs.join('\n\n');
 /* ---------- Écriture ou vérification ---------- */
 
 const quatre = (base, rendu) => Object.fromEntries([false, true].flatMap((mobile) => ['sombre', 'claire'].map((theme) => [`assets/${base}${mobile ? '-mobile' : ''}-${theme}.svg`, rendu(theme, mobile)])));
-const accent = P.projets['era-xi']?.couleur ?? P.projets[P.a_la_une].couleur;
+const teintes = [P.projets[P.a_la_une].couleur, '#35C98B'];   // ce qui coûte, ce qui rapporte
 const sorties = {
   'README.md': readme,
   ...quatre('banniere', (theme, mobile) => heros({ theme, mobile, P, projets: ordre, chiffres, sigle })),
-  ...(C ? quatre('composition', composition) : {}),
-  ...(affiches.length >= 2 ? quatre('matchs', (theme, mobile) => matchs({ theme, mobile, P, liste: affiches, mesure: A.lambda.mesure, releve: jour })) : {}),
+  ...quatre('reseau', (theme, mobile) => reseau({ theme, mobile, P, nouveau: estNouveau })),
   ...(A?.jours ? quatre('activite', (theme, mobile) => ville({ theme, mobile, P, A, ilYa })) : {}),
-  'assets/penalty/attente.svg': penalty({ tir: null, gardien, accent }),
-  ...Object.fromEntries(ZONES.map((z) => [`assets/penalty/${z.id}.svg`, penalty({ tir: z.id, gardien, accent })])),
+  ...Object.fromEntries([null, ...REPONSES.map((r) => r.id)].flatMap((id) => [false, true].map((mobile) => [`assets/nego/${id ?? 'demande'}${mobile ? '-mobile' : ''}.svg`, nego({ cas, reponse: id, mobile, couleurs: teintes })]))),
 };
-mkdirSync(join(ROOT, 'assets', 'penalty'), { recursive: true });
+mkdirSync(join(ROOT, 'assets', 'nego'), { recursive: true });
 let ecart = false;
 for (const [rel, contenu] of Object.entries(sorties)) {
   const f = join(ROOT, rel);

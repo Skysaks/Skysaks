@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" width="720" height="760" role="img" aria-label="Accepter la remise : marge −32 %">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  .q{font-weight:800;letter-spacing:-.025em;fill:#F3F5F7}
+  .e{font-weight:600;fill:#9AA3AE}
+  .v{font-weight:700;letter-spacing:-.01em}
+  .v:not([fill]){fill:#F3F5F7}
+  .co,.ma{transform-box:fill-box;transform-origin:left;animation:6.5s cubic-bezier(.77,0,.175,1) infinite}
+  .co{transform:scaleX(1.0000);animation-name:co}
+  .ma{transform:translateX(0.0px) scaleX(0.6800);animation-name:ma}
+  @keyframes co{0%,12%{transform:none}26%,96%{transform:scaleX(1.0000)}100%{transform:none}}
+  @keyframes ma{0%,12%{transform:none}26%,96%{transform:translateX(0.0px) scaleX(0.6800)}100%{transform:none}}
+  .ap{animation:ap 6.5s infinite}
+  @keyframes ap{0%,19%{opacity:0;transform:translateY(12px);animation-timing-function:cubic-bezier(.23,1,.32,1)}29%,95%{opacity:1;transform:none}98%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.co,.ma,.ap,.me,.b{animation:none}}
+</style>
+<defs><clipPath id="b"><rect x="44" y="452" width="632" height="92" rx="16"/></clipPath></defs>
+<rect width="720" height="760" rx="24" fill="#0A0C10"/>
+<text x="44" y="74" font-size="20" font-weight="700" letter-spacing="3" fill="#9AA3AE">LOT D’ÉQUIPEMENTS · 24 000 €</text>
+<g class="b"><path d="M70 118h580a26 26 0 0 1 26 26v104a26 26 0 0 1 -26 26h-510l-34 34v-34h-36a26 26 0 0 1 -26 -26v-104a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="72" y="186" font-size="41" class="q">« À ce prix-là, il me</text><text x="72" y="236" font-size="41" class="q">faut un geste de 8 %. »</text>
+<text x="44" y="432" font-size="24" class="e">Coût 18 000 €</text><text x="676" y="432" font-size="24" text-anchor="end" class="e">Prix 22 080 €, au lieu de 24 000 €</text>
+<rect x="44" y="452" width="632" height="92" rx="16" fill="#141920"/>
+<g clip-path="url(#b)"><rect class="co" x="44" y="452" width="474.0" height="92" fill="#39424E"/>
+<rect class="ma" x="518.0" y="452" width="158.0" height="92" fill="#FF4F00"/>
+
+</g>
+<g class="ap"><text x="40" y="666" font-size="104" font-weight="800" letter-spacing="-4" fill="#FF4F00">−32 %</text>
+<text x="44" y="714" font-size="28" class="v">de marge, pour une remise acceptée</text>
+</g>
+</svg>

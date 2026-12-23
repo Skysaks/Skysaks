@@ -1,7 +1,7 @@
 name: Profil
 
 # Régénère README.md et les images dès que profil.json, le générateur ou une carte change, et chaque matin :
-# projet à l'affiche, penalty du jour, prochains matchs de Lambda 90, activité des dépôts, état des démonstrations.
+# négociation du jour, projet à découvrir, activité des dépôts, état des démonstrations.
 # Pour faire évoluer le profil : modifier profil.json (directement sur GitHub si besoin) et valider.
 on:
   push:
@@ -44,6 +44,6 @@ jobs:
           if [ -z "$(git status --porcelain)" ]; then echo "Profil déjà à jour."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/*.svg assets/penalty donnees/activite.json
+          git add README.md assets/*.svg assets/nego donnees/activite.json
           git commit -q -m "Profil régénéré : activité du $(date -u +%F)"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
