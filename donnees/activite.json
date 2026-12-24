@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-12-24",
-  "commits_30j": 78,
+  "commits_30j": 79,
   "depots_actifs_30j": 19,
   "semaines": [
     0,
@@ -14,7 +14,7 @@
     4,
     15,
     14,
-    19
+    20
   ],
   "jours": [
     {
@@ -298,13 +298,14 @@
       "projet": "agent-copilot"
     },
     {
-      "n": 0
+      "n": 1,
+      "projet": "mandat"
     }
   ],
   "derniers": [
     {
       "id": "mandat",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "id": "pareto",
