@@ -80,7 +80,7 @@ Des entreprises possibles, construites jusqu'au produit utilisable.
 <tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/VIGIE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vigie.jpg"><img src="assets/cartes/vigie.webp" alt="Vigie" width="100%"></picture></a>
-<p><b>Vigie</b><br>Prospection B2B sur signaux d'achat : rien ne part sans validation humaine.</p>
+<p><b>Vigie</b><br>Prospection B2B sur signaux : importez vos sociétés, rien ne part sans validation humaine.</p>
 <p><a href="https://skysaks.github.io/VIGIE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/VIGIE">Code</a><br><sub>JavaScript · moteur embarqué · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
@@ -170,7 +170,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 <tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/BOUCLE/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/boucle.jpg"><img src="assets/cartes/boucle.webp" alt="Boucle" width="100%"></picture></a>
-<p><b>Boucle</b><br>Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue.</p>
+<p><b>Boucle</b><br>Pour les staffs : du débrief d’après-match à l’exercice d’entraînement, puis à sa revue.</p>
 <p><a href="https://skysaks.github.io/BOUCLE/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/BOUCLE">Code</a><br><sub>JavaScript · assistant IA · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
@@ -208,7 +208,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="79 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (hier), DÉBRIEF (hier), Vigie (hier)." src="assets/activite-claire.svg" width="100%">
+  <img alt="94 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), Vigie (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>

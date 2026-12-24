@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-12-24",
-  "commits_30j": 79,
+  "commits_30j": 94,
   "depots_actifs_30j": 19,
   "semaines": [
     0,
@@ -14,7 +14,7 @@
     4,
     15,
     14,
-    20
+    35
   ],
   "jours": [
     {
@@ -298,7 +298,7 @@
       "projet": "agent-copilot"
     },
     {
-      "n": 1,
+      "n": 16,
       "projet": "mandat"
     }
   ],
@@ -309,23 +309,55 @@
     },
     {
       "id": "pareto",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "id": "debrief",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "id": "vigie",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "id": "egide",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "id": "parole",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
+    },
+    {
+      "id": "robotics-lab",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "sigma52",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "lambda90",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "era-xv",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "ardoise",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "boucle",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "agent-copilot",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "ma-saison",
+      "date": "2026-12-24"
     },
     {
       "id": "become",
@@ -336,19 +368,7 @@
       "date": "2026-12-23"
     },
     {
-      "id": "robotics-lab",
-      "date": "2026-12-23"
-    },
-    {
       "id": "vantage",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "sigma52",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "lambda90",
       "date": "2026-12-23"
     },
     {
@@ -356,34 +376,14 @@
       "date": "2026-12-23"
     },
     {
-      "id": "era-xv",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "ardoise",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "boucle",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "agent-copilot",
-      "date": "2026-12-23"
-    },
-    {
       "id": "passerelle",
-      "date": "2026-12-23"
-    },
-    {
-      "id": "ma-saison",
       "date": "2026-12-23"
     }
   ],
   "vivants": [
     {
       "id": "lambda90",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     }
   ],
   "demos": {
