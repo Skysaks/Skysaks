@@ -244,7 +244,7 @@
       "depot": "BOUCLE",
       "demo": "https://skysaks.github.io/BOUCLE/",
       "couleur": "#2E9A66",
-      "ligne": "Pour les staffs : du débrief d'après-match à la décision d'entraînement, puis à sa revue.",
+      "ligne": "Pour les staffs : du débrief d’après-match à l’exercice d’entraînement, puis à sa revue.",
       "tech": [
         "JavaScript",
         "assistant IA",
@@ -306,7 +306,7 @@
       "depot": "VIGIE",
       "demo": "https://skysaks.github.io/VIGIE/",
       "couleur": "#E0582C",
-      "ligne": "Prospection B2B sur signaux d'achat : rien ne part sans validation humaine.",
+      "ligne": "Prospection B2B sur signaux : importez vos sociétés, rien ne part sans validation humaine.",
       "tech": [
         "JavaScript",
         "moteur embarqué",
