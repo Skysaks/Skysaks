@@ -16,12 +16,12 @@
 </style>
 <defs><clipPath id="b"><rect x="64" y="286" width="1152" height="84" rx="16"/></clipPath></defs>
 <rect width="1280" height="500" rx="24" fill="#0A0C10"/>
-<text x="64" y="58" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">LOT D’ÉQUIPEMENTS · 24 000 €</text>
-<g class="b"><path d="M90 92h1100a26 26 0 0 1 26 26v52a26 26 0 0 1 -26 26h-1002l-32 30v-30h-66a26 26 0 0 1 -26 -26v-52a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="98" y="158" font-size="38" class="q">« À ce prix-là, il me faut un geste de 8 %. »</text>
-<text x="64" y="266" font-size="18" class="e">Coût 18 000 €</text><text x="1216" y="266" font-size="18" text-anchor="end" class="e">Prix 24 000 €</text>
+<text x="64" y="58" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">REFONTE DE SITE · 8 000 €</text>
+<g class="b"><path d="M90 92h1100a26 26 0 0 1 26 26v52a26 26 0 0 1 -26 26h-1002l-32 30v-30h-66a26 26 0 0 1 -26 -26v-52a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="98" y="158" font-size="38" class="q">« Mon budget s’arrête à moins 15 %. »</text>
+<text x="64" y="266" font-size="18" class="e">Coût 5 000 €</text><text x="1216" y="266" font-size="18" text-anchor="end" class="e">Prix 8 000 €</text>
 <rect x="64" y="286" width="1152" height="84" rx="16" fill="#141920"/>
-<g clip-path="url(#b)"><rect class="co" x="64" y="286" width="864.0" height="84" fill="#39424E"/>
-<rect class="ma" x="928.0" y="286" width="288.0" height="84" fill="#8FA3B8"/>
+<g clip-path="url(#b)"><rect class="co" x="64" y="286" width="720.0" height="84" fill="#39424E"/>
+<rect class="ma" x="784.0" y="286" width="432.0" height="84" fill="#8FA3B8"/>
 
 </g>
 <g class="ap"><text x="60" y="470" font-size="92" font-weight="800" letter-spacing="-4" fill="#8FA3B8">0 %</text>
