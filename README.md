@@ -251,7 +251,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="88 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), RECETTE (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
+  <img alt="93 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), RECETTE (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>

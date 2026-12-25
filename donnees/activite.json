@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-12-25",
-  "commits_30j": 88,
+  "commits_30j": 93,
   "depots_actifs_30j": 20,
   "semaines": [
     0,
@@ -14,7 +14,7 @@
     6,
     20,
     7,
-    55
+    60
   ],
   "jours": [
     {
@@ -299,7 +299,7 @@
       "projet": "debrief"
     },
     {
-      "n": 5,
+      "n": 10,
       "projet": "mandat"
     }
   ],
