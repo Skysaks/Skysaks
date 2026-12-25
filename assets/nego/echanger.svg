@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-label="Échanger contre quelque chose : marge −7 %">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-label="Échanger contre quelque chose : marge +77 %">
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif}
   .q{font-weight:800;letter-spacing:-.025em;fill:#F3F5F7}
@@ -6,25 +6,25 @@
   .v{font-weight:700;letter-spacing:-.01em}
   .v:not([fill]){fill:#F3F5F7}
   .co,.ma{transform-box:fill-box;transform-origin:left;animation:6.5s cubic-bezier(.77,0,.175,1) infinite}
-  .co{transform:scaleX(0.8000);animation-name:co}
-  .ma{transform:translateX(-144.0px) scaleX(0.9333);animation-name:ma}
-  @keyframes co{0%,12%{transform:none}26%,96%{transform:scaleX(0.8000)}100%{transform:none}}
-  @keyframes ma{0%,12%{transform:none}26%,96%{transform:translateX(-144.0px) scaleX(0.9333)}100%{transform:none}}
+  .co{transform:scaleX(1.0000);animation-name:co}
+  .ma{transform:translateX(0.0px) scaleX(0.8857);animation-name:ma}
+  @keyframes co{0%,12%{transform:none}26%,96%{transform:scaleX(1.0000)}100%{transform:none}}
+  @keyframes ma{0%,12%{transform:none}26%,96%{transform:translateX(0.0px) scaleX(0.8857)}100%{transform:none}}
   .ap{animation:ap 6.5s infinite}
   @keyframes ap{0%,19%{opacity:0;transform:translateY(12px);animation-timing-function:cubic-bezier(.23,1,.32,1)}29%,95%{opacity:1;transform:none}98%,100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){.co,.ma,.ap,.me,.b{animation:none}}
 </style>
 <defs><clipPath id="b"><rect x="64" y="286" width="1152" height="84" rx="16"/></clipPath></defs>
 <rect width="1280" height="500" rx="24" fill="#0A0C10"/>
-<text x="64" y="58" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">REFONTE DE SITE · 8 000 €</text>
-<g class="b"><path d="M90 92h1100a26 26 0 0 1 26 26v52a26 26 0 0 1 -26 26h-1002l-32 30v-30h-66a26 26 0 0 1 -26 -26v-52a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="98" y="158" font-size="38" class="q">« Mon budget s’arrête à moins 15 %. »</text>
-<text x="64" y="266" font-size="18" class="e">Coût 4 000 €</text><text x="1216" y="266" font-size="18" text-anchor="end" class="e">Prix 6 800 €, au lieu de 8 000 €</text>
+<text x="64" y="58" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">CONTRAT DE MAINTENANCE · 12 000 €</text>
+<g class="b"><path d="M90 92h1100a26 26 0 0 1 26 26v52a26 26 0 0 1 -26 26h-1002l-32 30v-30h-66a26 26 0 0 1 -26 -26v-52a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="98" y="158" font-size="38" class="q">« Je renouvelle, mais à moins 10 %. »</text>
+<text x="64" y="266" font-size="18" class="e">Coût 7 800 €</text><text x="1216" y="266" font-size="18" text-anchor="end" class="e">Prix 11 520 €, au lieu de 12 000 €</text>
 <rect x="64" y="286" width="1152" height="84" rx="16" fill="#141920"/>
-<g clip-path="url(#b)"><rect class="co" x="64" y="286" width="720.0" height="84" fill="#39424E"/>
-<rect class="ma" x="784.0" y="286" width="432.0" height="84" fill="#35C98B"/>
+<g clip-path="url(#b)"><rect class="co" x="64" y="286" width="748.8" height="84" fill="#39424E"/>
+<rect class="ma" x="812.8" y="286" width="403.2" height="84" fill="#35C98B"/>
 
-</g>
-<g class="ap"><text x="60" y="470" font-size="92" font-weight="800" letter-spacing="-4" fill="#35C98B">−7 %</text>
-<text x="1216" y="436" font-size="25" text-anchor="end" class="v">de marge, au lieu de −40 %</text>
-<text x="1216" y="468" font-size="18" text-anchor="end" class="e">Le prix baisse, le périmètre aussi</text></g>
+<g class="ap"><rect x="64" y="325" width="1152" height="6" fill="#0A0C10"/><text x="84" y="311.48" font-size="18" font-weight="700" fill="#F3F5F7">Année 1</text><text x="84" y="357.48" font-size="18" font-weight="700" fill="#F3F5F7">Année 2</text></g></g>
+<g class="ap"><text x="60" y="470" font-size="92" font-weight="800" letter-spacing="-4" fill="#35C98B">+77 %</text>
+<text x="1216" y="436" font-size="25" text-anchor="end" class="v">de marge acquise au total</text>
+<text x="1216" y="468" font-size="18" text-anchor="end" class="e">−4 %, contre deux ans d’engagement</text></g>
 </svg>

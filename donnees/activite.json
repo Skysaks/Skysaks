@@ -1,25 +1,22 @@
 {
-  "genere_le": "2026-12-24",
-  "commits_30j": 94,
+  "genere_le": "2026-12-25",
+  "commits_30j": 83,
   "depots_actifs_30j": 19,
   "semaines": [
     0,
-    4,
-    49,
+    17,
+    36,
     23,
     27,
     1,
     0,
     35,
-    4,
-    15,
-    14,
-    35
+    6,
+    20,
+    7,
+    50
   ],
   "jours": [
-    {
-      "n": 0
-    },
     {
       "n": 0
     },
@@ -298,8 +295,11 @@
       "projet": "agent-copilot"
     },
     {
-      "n": 16,
-      "projet": "mandat"
+      "n": 31,
+      "projet": "debrief"
+    },
+    {
+      "n": 0
     }
   ],
   "derniers": [

@@ -12,7 +12,7 @@
 
 ## La négociation du jour
 
-<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Refonte de site à 8 000 €. Le client dit : « Mon budget s’arrête à moins 15 %. »" src="assets/nego/demande.svg" width="100%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Contrat de maintenance à 12 000 €. Le client dit : « Je renouvelle, mais à moins 10 %. »" src="assets/nego/demande.svg" width="100%"></picture>
 
 Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
 
@@ -20,19 +20,19 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
 <summary><b>Accepter la remise</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/accepter-mobile.svg"><img alt="Accepter la remise" src="assets/nego/accepter.svg" width="100%"></picture>
-<p><b>15 % sur le prix, 40 % sur la marge.</b> Elle passe de 3 000 € à 1 800 €. Pour retrouver le même total, il faut vendre 67 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>10 % sur le prix, 29 % sur la marge.</b> Elle passe de 4 200 € à 3 000 €. Pour retrouver le même total, il faut vendre 40 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </details>
 <details>
 <summary><b>Refuser net</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/refuser-mobile.svg"><img alt="Refuser net" src="assets/nego/refuser.svg" width="100%"></picture>
-<p><b>La marge est intacte : 3 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
+<p><b>La marge est intacte : 4 200 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
 </details>
 <details>
 <summary><b>Échanger contre quelque chose</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/echanger-mobile.svg"><img alt="Échanger contre quelque chose" src="assets/nego/echanger.svg" width="100%"></picture>
-<p><b>−15 % sur le prix, en retirant deux gabarits de page</b> (1 000 € de coût). La marge reste à 2 800 €, au lieu de 1 800 € en cédant sans contrepartie.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>−4 % contre deux ans d’engagement.</b> La marge descend à 3 720 € par an, mais 7 440 € sont acquis au total, contre 4 200 € au départ.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </details>
 
 <sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>
@@ -195,12 +195,12 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 </details>
 
-## À découvrir ce jeudi 24 déc.
+## À découvrir ce vendredi 25 déc.
 
-<a href="https://skysaks.github.io/Mandat/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
 
-**MANDAT** — Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.
-<br><a href="https://skysaks.github.io/Mandat/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/Mandat">Code</a> · <sub>un projet différent chaque jour</sub>
+**PARETO** — Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.
+<br><a href="https://skysaks.github.io/Pareto/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/Pareto">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 
@@ -208,7 +208,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="94 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), Vigie (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
+  <img alt="83 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : MANDAT (hier), PARETO (hier), DÉBRIEF (hier), Vigie (hier)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
