@@ -410,6 +410,6 @@
     "sigma52": true,
     "become": true,
     "ardoise": true,
-    "recette": false
+    "recette": true
   }
 }

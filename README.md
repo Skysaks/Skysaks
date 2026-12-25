@@ -19,7 +19,7 @@
 - **MANDAT** — An AI agent that negotiates without exceeding its mandate: the AI argues, the code decides. [Try it](https://skysaks.github.io/Mandat/?lang=en) in English · [code](https://github.com/Skysaks/Mandat/blob/main/README.en.md)
 - **PARETO** — Three offers worth the same to you, then the other side's priorities, inferred from their reactions. [Try it](https://skysaks.github.io/Pareto/?lang=en) in English · [code](https://github.com/Skysaks/Pareto/blob/main/README.en.md)
 - **DÉBRIEF** — The autopsy of a negotiation: who conceded what, for what, at what cost, with the quotes to prove it. [Try it](https://skysaks.github.io/Debrief/?lang=en) in English · [code](https://github.com/Skysaks/Debrief/blob/main/README.en.md)
-- **RECETTE** — Acceptance testing for AI agents: test, judge, decide, with a report to sign before going live. [code](https://github.com/Skysaks/Recette/blob/main/README.en.md)
+- **RECETTE** — Acceptance testing for AI agents: test, judge, decide, with a report to sign before going live. [Try it](https://skysaks.github.io/Recette/?lang=en) in English · [code](https://github.com/Skysaks/Recette/blob/main/README.en.md)
 
 **Products and services**
 
@@ -108,9 +108,9 @@ Préparer, négocier, analyser, puis recetter l'agent IA avant de lui confier l'
 <p><a href="https://skysaks.github.io/Debrief/"><b>Essayer</b></a> · <a href="https://skysaks.github.io/Debrief/?lang=en">English</a> · <a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Recette"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/recette.jpg"><img src="assets/cartes/recette.webp" alt="RECETTE" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Recette/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/recette.jpg"><img src="assets/cartes/recette.webp" alt="RECETTE" width="100%"></picture></a>
 <p><b>RECETTE</b> <kbd>nouveau</kbd><br>La recette d'un agent IA avant sa mise en service : éprouver, juger, décider, procès-verbal à signer.</p>
-<p><a href="https://github.com/Skysaks/Recette">Code</a><br><sub>TypeScript · Clopper-Pearson · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Recette/"><b>Essayer</b></a> · <a href="https://skysaks.github.io/Recette/?lang=en">English</a> · <a href="https://github.com/Skysaks/Recette">Code</a><br><sub>TypeScript · Clopper-Pearson · Playwright</sub></p>
 </td>
 </tr>
 </table>
@@ -240,10 +240,10 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 ## À découvrir ce vendredi 25 déc.
 
-<a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
+<a href="https://skysaks.github.io/Mandat/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
 
-**PARETO** — Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.
-<br><a href="https://skysaks.github.io/Pareto/"><b>Ouvrir la démo</b></a> · <a href="https://skysaks.github.io/Pareto/?lang=en">English</a> · <a href="https://github.com/Skysaks/Pareto">Code</a> · <sub>un projet différent chaque jour</sub>
+**MANDAT** — Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.
+<br><a href="https://skysaks.github.io/Mandat/"><b>Ouvrir la démo</b></a> · <a href="https://skysaks.github.io/Mandat/?lang=en">English</a> · <a href="https://github.com/Skysaks/Mandat">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 
