@@ -65,7 +65,8 @@
       "projets": [
         "mandat",
         "pareto",
-        "debrief"
+        "debrief",
+        "recette"
       ],
       "mots": [
         "négoci",
@@ -388,6 +389,21 @@
         "Playwright"
       ],
       "ajoute_le": "2026-12-11"
+    },
+    "recette": {
+      "nom": "RECETTE",
+      "depot": "Recette",
+      "demo": "https://skysaks.github.io/Recette/",
+      "couleur": "#A23BD8",
+      "sigle": "RE",
+      "ligne": "La recette d'un agent IA avant sa mise en service : éprouver, juger, décider, procès-verbal à signer.",
+      "tech": [
+        "TypeScript",
+        "Clopper-Pearson",
+        "Playwright"
+      ],
+      "ajoute_le": "2026-12-25",
+      "auto": true
     }
   },
   "methode": [

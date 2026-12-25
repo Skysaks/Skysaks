@@ -43,7 +43,7 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/reseau-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/reseau-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/reseau-sombre.svg">
-  <img alt="Négociation et IA : MANDAT, PARETO, DÉBRIEF. Produits et services : Vigie, ÉGIDE, Parole, BECOME. Simulation et exploration : WORLDLINE, Robotics Lab, Vantage, SIGMA 52. Sport : Lambda 90, ERA XI, ERA XV, Ardoise, Boucle, Agent Copilot, Passerelle Football, Ma Saison" src="assets/reseau-claire.svg" width="100%">
+  <img alt="Négociation et IA : MANDAT, PARETO, DÉBRIEF, RECETTE. Produits et services : Vigie, ÉGIDE, Parole, BECOME. Simulation et exploration : WORLDLINE, Robotics Lab, Vantage, SIGMA 52. Sport : Lambda 90, ERA XI, ERA XV, Ardoise, Boucle, Agent Copilot, Passerelle Football, Ma Saison" src="assets/reseau-claire.svg" width="100%">
 </picture>
 
 ## Négociation et IA
@@ -52,22 +52,27 @@ Préparer, négocier, analyser : trois outils qui partagent le même format et l
 
 <table>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 <a href="https://skysaks.github.io/Mandat/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
 <p><b>MANDAT</b> <kbd>nouveau</kbd><br>Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.</p>
 <p><a href="https://skysaks.github.io/Mandat/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
 <p><b>PARETO</b> <kbd>nouveau</kbd><br>Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.</p>
 <p><a href="https://skysaks.github.io/Pareto/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Debrief/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
 <p><b>DÉBRIEF</b> <kbd>nouveau</kbd><br>L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.</p>
 <p><a href="https://skysaks.github.io/Debrief/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Skysaks/Recette"><img src="assets/cartes/recette.png" alt="RECETTE" width="100%"></a>
+<p><b>RECETTE</b> <kbd>nouveau</kbd><br>La recette d'un agent IA avant sa mise en service : éprouver, juger, décider, procès-verbal à signer.</p>
+<p><a href="https://github.com/Skysaks/Recette">Code</a><br><sub>TypeScript · Clopper-Pearson · Playwright</sub></p>
 </td>
 </tr>
 </table>
@@ -208,7 +213,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="83 commits sur les 30 derniers jours, 19 dépôts actifs. Dernières mises à jour : MANDAT (hier), PARETO (hier), DÉBRIEF (hier), Vigie (hier)." src="assets/activite-claire.svg" width="100%">
+  <img alt="88 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), RECETTE (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>

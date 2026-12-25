@@ -1,7 +1,7 @@
 {
   "genere_le": "2026-12-25",
-  "commits_30j": 83,
-  "depots_actifs_30j": 19,
+  "commits_30j": 88,
+  "depots_actifs_30j": 20,
   "semaines": [
     0,
     17,
@@ -14,7 +14,7 @@
     6,
     20,
     7,
-    50
+    55
   ],
   "jours": [
     {
@@ -299,21 +299,26 @@
       "projet": "debrief"
     },
     {
-      "n": 0
+      "n": 5,
+      "projet": "mandat"
     }
   ],
   "derniers": [
     {
       "id": "mandat",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "id": "pareto",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "id": "debrief",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
+    },
+    {
+      "id": "recette",
+      "date": "2026-12-25"
     },
     {
       "id": "vigie",
@@ -383,7 +388,7 @@
   "vivants": [
     {
       "id": "lambda90",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     }
   ],
   "demos": {
@@ -404,6 +409,7 @@
     "robotics-lab": true,
     "sigma52": true,
     "become": true,
-    "ardoise": true
+    "ardoise": true,
+    "recette": false
   }
 }
