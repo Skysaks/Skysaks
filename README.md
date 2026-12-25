@@ -6,9 +6,47 @@
   <img alt="Florian Iglesias — Entrepreneur. Je construis des produits où l'IA propose, le code garantit et l'humain décide." src="assets/banniere-claire.svg" width="100%">
 </picture>
 
-> **EN** — Entrepreneur and product builder. I design products where AI proposes, code guarantees and people decide: negotiation, operations, simulation, sport. Each one ships end to end, and every demo opens in a browser with nothing to install.
+> **EN** — Entrepreneur and product builder. I design products where AI proposes, code guarantees and people decide: negotiation, AI agent acceptance, operations, simulation, sport. Each one ships end to end, and every demo opens in a browser with nothing to install.
 
 <p>Français · English · Español</p>
+
+<details>
+<summary><b>In English: 20 projects, one line each</b></summary>
+<br>
+
+**Negotiation and AI**
+
+- **MANDAT** — An AI agent that negotiates without exceeding its mandate: the AI argues, the code decides. [Try it](https://skysaks.github.io/Mandat/?lang=en) in English · [code](https://github.com/Skysaks/Mandat/blob/main/README.en.md)
+- **PARETO** — Three offers worth the same to you, then the other side's priorities, inferred from their reactions. [Try it](https://skysaks.github.io/Pareto/?lang=en) in English · [code](https://github.com/Skysaks/Pareto/blob/main/README.en.md)
+- **DÉBRIEF** — The autopsy of a negotiation: who conceded what, for what, at what cost, with the quotes to prove it. [Try it](https://skysaks.github.io/Debrief/?lang=en) in English · [code](https://github.com/Skysaks/Debrief/blob/main/README.en.md)
+- **RECETTE** — Acceptance testing for AI agents: test, judge, decide, with a report to sign before going live. [code](https://github.com/Skysaks/Recette/blob/main/README.en.md)
+
+**Products and services**
+
+- **Vigie** — B2B prospecting on buying signals: import your companies, nothing goes out without human approval. [Try it](https://skysaks.github.io/VIGIE/) · [code](https://github.com/Skysaks/VIGIE)
+- **ÉGIDE** — Close protection on demand: client, agent, company and operations room. [Try it](https://skysaks.github.io/EGIDE/) · [code](https://github.com/Skysaks/EGIDE)
+- **Parole** — A social network where reputation is earned by keeping your word, in front of witnesses. [Try it](https://skysaks.github.io/PAROLE/) · [code](https://github.com/Skysaks/PAROLE)
+- **BECOME** — A real-life progression game: quests sized to your time, progress you can prove. [Try it](https://skysaks.github.io/Become/) · [code](https://github.com/Skysaks/Become)
+
+**Simulation and exploration**
+
+- **WORLDLINE** — World strategy: 176 countries, crises that spread, history to replay. [Try it](https://skysaks.github.io/WORLDLINE/) · [code](https://github.com/Skysaks/WORLDLINE)
+- **Robotics Lab** — Electronics in 3D: eight boards to take apart, twelve missions, a circuit checker. [Try it](https://skysaks.github.io/ROBOTICS-LAB/) · [code](https://github.com/Skysaks/ROBOTICS-LAB)
+- **Vantage** — The real view from every seat, in 3D, before you buy your ticket. [Try it](https://skysaks.github.io/VANTAGE-STADIUM/demo/) · [code](https://github.com/Skysaks/VANTAGE-STADIUM)
+- **SIGMA 52** — An off-table poker lab: solvers, lessons recomputed by the engine, hand reviews. [Try it](https://skysaks.github.io/SIGMA52/) · [code](https://github.com/Skysaks/SIGMA52)
+
+**Sport**
+
+- **Lambda 90** — Football probabilities before and during matches, compared with real odds and recomputed daily. [code](https://github.com/Skysaks/LAMBDA90)
+- **ERA XI** — A one-minute football draft: eleven club-and-era picks, then a 38-match season. [Try it](https://skysaks.github.io/ERA-XI/) · [code](https://github.com/Skysaks/ERA-XI)
+- **ERA XV** — The same idea for rugby: fifteen choices, a game plan, a full season. [Try it](https://skysaks.github.io/ERA-XV/) · [code](https://github.com/Skysaks/ERA-XV)
+- **Ardoise** — Read the game, prepare it, show it: forecasts, tactics, 3D stadium, studio and academy. [Try it](https://skysaks.github.io/Ardoise/) · [code](https://github.com/Skysaks/Ardoise)
+- **Boucle** — For coaching staffs: from the post-match debrief to the training drill, then its review. [Try it](https://skysaks.github.io/BOUCLE/) · [code](https://github.com/Skysaks/BOUCLE)
+- **Agent Copilot** — The football agent's copilot: FIFA exam, network, prospects, dated and sourced facts. [Try it](https://skysaks.github.io/AGENT-COPILOT/) · [code](https://github.com/Skysaks/AGENT-COPILOT)
+- **Passerelle Football** — Amateur players and scouts: a profile made of evidence, matches validated by the coach. [Try it](https://skysaks.github.io/Passerelle-Football/) · [code](https://github.com/Skysaks/Passerelle-Football)
+- **Ma Saison** — A life dashboard where each day is a match scored out of 100. [Try it](https://skysaks.github.io/SAISON-JOURNAL/) · [code](https://github.com/Skysaks/SAISON-JOURNAL)
+
+</details>
 
 ## La négociation du jour
 
@@ -48,29 +86,29 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
 
 ## Négociation et IA
 
-Préparer, négocier, analyser : trois outils qui partagent le même format et la même règle, l'IA argumente et le code décide.
+Préparer, négocier, analyser, puis recetter l'agent IA avant de lui confier l'échange : quatre outils, une même règle, l'IA argumente et le code décide. En français et en anglais.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Mandat/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/mandat.jpg"><img src="assets/cartes/mandat.webp" alt="MANDAT" width="100%"></picture></a>
 <p><b>MANDAT</b> <kbd>nouveau</kbd><br>Un agent IA qui négocie sans dépasser son mandat : l'IA argumente, le code décide.</p>
-<p><a href="https://skysaks.github.io/Mandat/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Mandat/"><b>Essayer</b></a> · <a href="https://skysaks.github.io/Mandat/?lang=en">English</a> · <a href="https://github.com/Skysaks/Mandat">Code</a><br><sub>TypeScript · agents IA · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
 <p><b>PARETO</b> <kbd>nouveau</kbd><br>Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.</p>
-<p><a href="https://skysaks.github.io/Pareto/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Pareto/"><b>Essayer</b></a> · <a href="https://skysaks.github.io/Pareto/?lang=en">English</a> · <a href="https://github.com/Skysaks/Pareto">Code</a><br><sub>TypeScript · inférence bayésienne · Playwright</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/Debrief/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/debrief.jpg"><img src="assets/cartes/debrief.webp" alt="DÉBRIEF" width="100%"></picture></a>
 <p><b>DÉBRIEF</b> <kbd>nouveau</kbd><br>L'autopsie d'une négociation : qui a cédé quoi, contre quoi, à quel coût, preuve à l'appui.</p>
-<p><a href="https://skysaks.github.io/Debrief/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
+<p><a href="https://skysaks.github.io/Debrief/"><b>Essayer</b></a> · <a href="https://skysaks.github.io/Debrief/?lang=en">English</a> · <a href="https://github.com/Skysaks/Debrief">Code</a><br><sub>TypeScript · Ollama · Playwright</sub></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Skysaks/Recette"><img src="assets/cartes/recette.png" alt="RECETTE" width="100%"></a>
+<a href="https://github.com/Skysaks/Recette"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/recette.jpg"><img src="assets/cartes/recette.webp" alt="RECETTE" width="100%"></picture></a>
 <p><b>RECETTE</b> <kbd>nouveau</kbd><br>La recette d'un agent IA avant sa mise en service : éprouver, juger, décider, procès-verbal à signer.</p>
 <p><a href="https://github.com/Skysaks/Recette">Code</a><br><sub>TypeScript · Clopper-Pearson · Playwright</sub></p>
 </td>
@@ -205,7 +243,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 <a href="https://skysaks.github.io/Pareto/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/pareto.jpg"><img src="assets/cartes/pareto.webp" alt="PARETO" width="100%"></picture></a>
 
 **PARETO** — Trois offres équivalentes pour négocier à plusieurs enjeux, puis les priorités de l'autre, déduites.
-<br><a href="https://skysaks.github.io/Pareto/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/Pareto">Code</a> · <sub>un projet différent chaque jour</sub>
+<br><a href="https://skysaks.github.io/Pareto/"><b>Ouvrir la démo</b></a> · <a href="https://skysaks.github.io/Pareto/?lang=en">English</a> · <a href="https://github.com/Skysaks/Pareto">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 

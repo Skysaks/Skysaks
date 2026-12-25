@@ -61,6 +61,7 @@ Chaque heure, `scripts/decouvrir.mjs` lit la liste des dépôts publics du compt
    ```
 
    `demo` peut valoir `null` (le lien « Essayer » disparaît) ; `sigle` est facultatif (sinon les initiales) ; `ajoute_le` (`AAAA-MM-JJ`, facultatif) affiche l'étiquette *nouveau* pendant 45 jours. `ligne` : 110 caractères au plus.
+   Deux champs facultatifs : `ligne_en`, la même phrase en anglais (110 caractères au plus), place le projet dans le bloc « In English » ; `"anglais": true` ajoute un lien *English* vers la démonstration avec `?lang=en`, pour un outil qui existe dans les deux langues.
 3. Placer l'identifiant dans une section (`sections[].projets`).
 4. Pousser. La bannière se met à jour seule : une pastille par projet, compteurs de projets et de démos.
 

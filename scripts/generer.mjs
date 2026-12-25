@@ -51,6 +51,7 @@ for (const s of P.banniere?.scenes ?? []) {
 }
 if ((P.banniere?.scenes ?? []).length < 2) erreurs.push('banniere : deux scènes au moins');
 for (const id of ids) if ((P.projets[id].ligne ?? '').length > 110) erreurs.push(`${id} : « ligne » trop longue (${P.projets[id].ligne.length} caractères, 110 au plus)`);
+for (const id of ids) if ((P.projets[id].ligne_en ?? '').length > 110) erreurs.push(`${id} : « ligne_en » trop longue (110 caractères au plus)`);
 for (const x of P.sections) {
   if (!/^#[0-9a-f]{6}$/i.test(x.couleur ?? '')) erreurs.push(`section « ${x.titre} » : couleur attendue au format #RRGGBB`);
   if (!x.projets?.length) erreurs.push(`section « ${x.titre} » : aucun projet`);
@@ -106,7 +107,7 @@ const chiffres = [`${ordre.length} projets`, `${jouables.length} démos jouables
 
 const html = xml;
 const lien = (id) => demoDe(id) ?? `${RAW}/${P.projets[id].depot}`;
-const liens = (id, verbe = 'Essayer') => [demoDe(id) && `<a href="${demoDe(id)}"><b>${verbe}</b></a>`, `<a href="${RAW}/${P.projets[id].depot}">Code</a>`].filter(Boolean).join(' · ');
+const liens = (id, verbe = 'Essayer') => [demoDe(id) && `<a href="${demoDe(id)}"><b>${verbe}</b></a>`, demoDe(id) && P.projets[id].anglais && `<a href="${demoDe(id)}?lang=en">English</a>`, `<a href="${RAW}/${P.projets[id].depot}">Code</a>`].filter(Boolean).join(' · ');
 
 /** Image fixe du projet. Sans image fournie, une carte est dessinée avec son nom, sa phrase et sa couleur. */
 const cartes = {};
@@ -174,6 +175,17 @@ ${image('banniere', `${P.identite.nom} — ${P.identite.accroche}`)}
 > **EN** — ${html(P.identite.accroche_en)}
 
 <p>${P.identite.langues.map(html).join(' · ')}${P.identite.liens.map((l) => ` · <a href="${l.url}">${html(l.nom)}</a>`).join('')}</p>`);
+
+/** Le profil en anglais, d'un bloc : une ligne par projet, pour qui ne lit pas le français. */
+const enAnglais = (id) => { const p = P.projets[id], demo = demoDe(id); return `- **${html(p.nom)}** — ${html(p.ligne_en)} ${[demo && `[Try it](${demo}${p.anglais ? '?lang=en' : ''})${p.anglais ? ' in English' : ''}`, `[code](${RAW}/${p.depot}${p.anglais ? '/blob/main/README.en.md' : ''})`].filter(Boolean).join(' · ')}`; };
+const traduits = P.sections.filter((s) => s.projets.some((id) => P.projets[id].ligne_en));
+if (traduits.length) blocs.push(`<details>
+<summary><b>In English: ${ordre.filter((p) => p.ligne_en).length} projects, one line each</b></summary>
+<br>
+
+${traduits.map((s) => `**${html(s.titre_en ?? s.titre)}**\n\n${s.projets.filter((id) => P.projets[id].ligne_en).map(enAnglais).join('\n')}`).join('\n\n')}
+
+</details>`);
 
 blocs.push(`## La négociation du jour
 
