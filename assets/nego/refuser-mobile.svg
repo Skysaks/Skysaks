@@ -16,12 +16,12 @@
 </style>
 <defs><clipPath id="b"><rect x="44" y="452" width="632" height="92" rx="16"/></clipPath></defs>
 <rect width="720" height="760" rx="24" fill="#0A0C10"/>
-<text x="44" y="74" font-size="20" font-weight="700" letter-spacing="3" fill="#9AA3AE">CONTRAT DE MAINTENANCE · 12 000 €</text>
-<g class="b"><path d="M70 118h580a26 26 0 0 1 26 26v104a26 26 0 0 1 -26 26h-510l-34 34v-34h-36a26 26 0 0 1 -26 -26v-104a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="72" y="186" font-size="41" class="q">« Je renouvelle, mais à</text><text x="72" y="236" font-size="41" class="q">moins 10 %. »</text>
-<text x="44" y="432" font-size="24" class="e">Coût 7 800 €</text><text x="676" y="432" font-size="24" text-anchor="end" class="e">Prix 12 000 €</text>
+<text x="44" y="74" font-size="20" font-weight="700" letter-spacing="3" fill="#9AA3AE">FORMATION D’ÉQUIPE · 6 000 €</text>
+<g class="b"><path d="M70 118h580a26 26 0 0 1 26 26v104a26 26 0 0 1 -26 26h-510l-34 34v-34h-36a26 26 0 0 1 -26 -26v-104a26 26 0 0 1 26 -26z" fill="#141920"/></g><text x="72" y="186" font-size="41" class="q">« Moins 20 %, sinon on</text><text x="72" y="236" font-size="41" class="q">reporte à l’an prochain. »</text>
+<text x="44" y="432" font-size="24" class="e">Coût 3 600 €</text><text x="676" y="432" font-size="24" text-anchor="end" class="e">Prix 6 000 €</text>
 <rect x="44" y="452" width="632" height="92" rx="16" fill="#141920"/>
-<g clip-path="url(#b)"><rect class="co" x="44" y="452" width="410.8" height="92" fill="#39424E"/>
-<rect class="ma" x="454.8" y="452" width="221.2" height="92" fill="#8FA3B8"/>
+<g clip-path="url(#b)"><rect class="co" x="44" y="452" width="379.2" height="92" fill="#39424E"/>
+<rect class="ma" x="423.2" y="452" width="252.8" height="92" fill="#8FA3B8"/>
 
 </g>
 <g class="ap"><text x="40" y="666" font-size="104" font-weight="800" letter-spacing="-4" fill="#8FA3B8">0 %</text>
