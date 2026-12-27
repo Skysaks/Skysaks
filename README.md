@@ -50,7 +50,7 @@
 
 ## La négociation du jour
 
-<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Formation d’équipe à 6 000 €. Le client dit : « Moins 20 %, sinon on reporte à l’an prochain. »" src="assets/nego/demande.svg" width="100%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Licence logicielle à 15 000 €. Le client dit : « Tout le monde nous accorde 15 %. »" src="assets/nego/demande.svg" width="100%"></picture>
 
 Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
 
@@ -58,19 +58,19 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
 <summary><b>Accepter la remise</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/accepter-mobile.svg"><img alt="Accepter la remise" src="assets/nego/accepter.svg" width="100%"></picture>
-<p><b>20 % sur le prix, 50 % sur la marge.</b> Elle passe de 2 400 € à 1 200 €. Pour retrouver le même total, il faut vendre 100 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>15 % sur le prix, 25 % sur la marge.</b> Elle passe de 9 000 € à 6 750 €. Pour retrouver le même total, il faut vendre 33 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </details>
 <details>
 <summary><b>Refuser net</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/refuser-mobile.svg"><img alt="Refuser net" src="assets/nego/refuser.svg" width="100%"></picture>
-<p><b>La marge est intacte : 2 400 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
+<p><b>La marge est intacte : 9 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
 </details>
 <details>
 <summary><b>Échanger contre quelque chose</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/echanger-mobile.svg"><img alt="Échanger contre quelque chose" src="assets/nego/echanger.svg" width="100%"></picture>
-<p><b>−8 % contre une commande doublée.</b> La marge descend à 1 920 € par lot, mais 3 840 € sont acquis au total, contre 2 400 € au départ.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>−6 % contre deux ans d’engagement.</b> La marge descend à 8 100 € par an, mais 16 200 € sont acquis au total, contre 9 000 € au départ.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </details>
 
 <sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>
@@ -238,7 +238,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 </details>
 
-## À découvrir ce samedi 26 déc.
+## À découvrir ce dimanche 27 déc.
 
 <a href="https://skysaks.github.io/Recette/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/recette.jpg"><img src="assets/cartes/recette.webp" alt="RECETTE" width="100%"></picture></a>
 
@@ -251,7 +251,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="94 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (hier), PARETO (hier), DÉBRIEF (hier), RECETTE (hier)." src="assets/activite-claire.svg" width="100%">
+  <img alt="94 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (il y a 2 jours), PARETO (il y a 2 jours), DÉBRIEF (il y a 2 jours), RECETTE (il y a 2 jours)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
