@@ -1,6 +1,6 @@
 {
   "genere_le": "2026-12-28",
-  "commits_30j": 100,
+  "commits_30j": 104,
   "depots_actifs_30j": 20,
   "semaines": [
     0,
@@ -14,7 +14,7 @@
     12,
     21,
     0,
-    67
+    71
   ],
   "jours": [
     {
@@ -300,7 +300,7 @@
       "n": 0
     },
     {
-      "n": 6,
+      "n": 10,
       "projet": "era-xi"
     }
   ],
