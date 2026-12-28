@@ -208,7 +208,7 @@
       "depot": "ERA-XI",
       "demo": "https://skysaks.github.io/ERA-XI/",
       "couleur": "#2FBF71",
-      "ligne": "Draft de football en une minute : onze tirages club + époque, puis une saison de 38 matchs.",
+      "ligne": "Draft de football : onze tirages, 38 matchs, puis dynastie, coupe des légendes et jeux du jour.",
       "tech": [
         "TypeScript",
         "Next.js",
@@ -216,21 +216,21 @@
         "hors ligne"
       ],
       "sigle": "XI",
-      "ligne_en": "A one-minute football draft: eleven club-and-era picks, then a 38-match season."
+      "ligne_en": "A football draft: eleven picks, 38 matches, then a dynasty, a legends cup and daily games."
     },
     "era-xv": {
       "nom": "ERA XV",
       "depot": "ERA-XV",
       "demo": "https://skysaks.github.io/ERA-XV/",
       "couleur": "#D9A441",
-      "ligne": "Le même principe au rugby : quinze choix, un plan de jeu, une saison complète.",
+      "ligne": "Le même principe au rugby : quinze choix, une saison, une dynastie et des pénalités à taper contre le vent.",
       "tech": [
         "TypeScript",
         "React",
         "hors ligne"
       ],
       "sigle": "XV",
-      "ligne_en": "The same idea for rugby: fifteen choices, a game plan, a full season."
+      "ligne_en": "The same idea for rugby: fifteen choices, a season, a dynasty and goal-kicking into the wind."
     },
     "vantage": {
       "nom": "Vantage",
