@@ -38,8 +38,8 @@
 **Sport**
 
 - **Lambda 90** — Football probabilities before and during matches, compared with real odds and recomputed daily. [code](https://github.com/Skysaks/LAMBDA90)
-- **ERA XI** — A football draft: eleven picks, 38 matches, then a dynasty, a legends cup and daily games. [Try it](https://skysaks.github.io/ERA-XI/) · [code](https://github.com/Skysaks/ERA-XI)
-- **ERA XV** — The same idea for rugby: fifteen choices, a season, a dynasty and goal-kicking into the wind. [Try it](https://skysaks.github.io/ERA-XV/) · [code](https://github.com/Skysaks/ERA-XV)
+- **ERA XI** — A football draft: eleven picks, 38 matches, a dynasty, and a double that learns to play like you. [Try it](https://skysaks.github.io/ERA-XI/) · [code](https://github.com/Skysaks/ERA-XI)
+- **ERA XV** — The same idea for rugby: fifteen choices, a season, a double that mimics you, goal-kicking into the wind. [Try it](https://skysaks.github.io/ERA-XV/) · [code](https://github.com/Skysaks/ERA-XV)
 - **Ardoise** — Read the game, prepare it, show it: forecasts, tactics, 3D stadium, studio and academy. [Try it](https://skysaks.github.io/Ardoise/) · [code](https://github.com/Skysaks/Ardoise)
 - **Boucle** — For coaching staffs: from the post-match debrief to the training drill, then its review. [Try it](https://skysaks.github.io/BOUCLE/) · [code](https://github.com/Skysaks/BOUCLE)
 - **Agent Copilot** — The football agent's copilot: FIFA exam, network, prospects, dated and sourced facts. [Try it](https://skysaks.github.io/AGENT-COPILOT/) · [code](https://github.com/Skysaks/AGENT-COPILOT)
@@ -194,14 +194,14 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 </td>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/ERA-XI/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xi.jpg"><img src="assets/cartes/era-xi.webp" alt="ERA XI" width="100%"></picture></a>
-<p><b>ERA XI</b><br>Draft de football : onze tirages, 38 matchs, puis dynastie, coupe des légendes et jeux du jour.</p>
+<p><b>ERA XI</b><br>Draft de football : onze tirages, 38 matchs, une dynastie, et un double qui apprend à jouer comme toi.</p>
 <p><a href="https://skysaks.github.io/ERA-XI/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XI">Code</a><br><sub>TypeScript · Next.js · PWA · hors ligne</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://skysaks.github.io/ERA-XV/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/era-xv.jpg"><img src="assets/cartes/era-xv.webp" alt="ERA XV" width="100%"></picture></a>
-<p><b>ERA XV</b><br>Le même principe au rugby : quinze choix, une saison, une dynastie et des pénalités à taper contre le vent.</p>
+<p><b>ERA XV</b><br>Le même principe au rugby : quinze choix, une saison, un double qui t'imite et des pénalités dans le vent.</p>
 <p><a href="https://skysaks.github.io/ERA-XV/"><b>Essayer</b></a> · <a href="https://github.com/Skysaks/ERA-XV">Code</a><br><sub>TypeScript · React · hors ligne</sub></p>
 </td>
 <td width="50%" valign="top">

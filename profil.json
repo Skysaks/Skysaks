@@ -208,7 +208,7 @@
       "depot": "ERA-XI",
       "demo": "https://skysaks.github.io/ERA-XI/",
       "couleur": "#2FBF71",
-      "ligne": "Draft de football : onze tirages, 38 matchs, puis dynastie, coupe des légendes et jeux du jour.",
+      "ligne": "Draft de football : onze tirages, 38 matchs, une dynastie, et un double qui apprend à jouer comme toi.",
       "tech": [
         "TypeScript",
         "Next.js",
@@ -216,21 +216,21 @@
         "hors ligne"
       ],
       "sigle": "XI",
-      "ligne_en": "A football draft: eleven picks, 38 matches, then a dynasty, a legends cup and daily games."
+      "ligne_en": "A football draft: eleven picks, 38 matches, a dynasty, and a double that learns to play like you."
     },
     "era-xv": {
       "nom": "ERA XV",
       "depot": "ERA-XV",
       "demo": "https://skysaks.github.io/ERA-XV/",
       "couleur": "#D9A441",
-      "ligne": "Le même principe au rugby : quinze choix, une saison, une dynastie et des pénalités à taper contre le vent.",
+      "ligne": "Le même principe au rugby : quinze choix, une saison, un double qui t'imite et des pénalités dans le vent.",
       "tech": [
         "TypeScript",
         "React",
         "hors ligne"
       ],
       "sigle": "XV",
-      "ligne_en": "The same idea for rugby: fifteen choices, a season, a dynasty and goal-kicking into the wind."
+      "ligne_en": "The same idea for rugby: fifteen choices, a season, a double that mimics you, goal-kicking into the wind."
     },
     "vantage": {
       "nom": "Vantage",
