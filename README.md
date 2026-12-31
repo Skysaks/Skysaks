@@ -50,7 +50,7 @@
 
 ## La négociation du jour
 
-<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Abonnement annuel à 10 000 €. Le client dit : « Moins 12 % et je signe aujourd’hui. »" src="assets/nego/demande.svg" width="100%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/nego/demande-mobile.svg"><img alt="Mission de conseil à 18 000 €. Le client dit : « Votre concurrent est 10 % moins cher. »" src="assets/nego/demande.svg" width="100%"></picture>
 
 Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
 
@@ -58,19 +58,19 @@ Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait 
 <summary><b>Accepter la remise</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/accepter-mobile.svg"><img alt="Accepter la remise" src="assets/nego/accepter.svg" width="100%"></picture>
-<p><b>12 % sur le prix, 30 % sur la marge.</b> Elle passe de 4 000 € à 2 800 €. Pour retrouver le même total, il faut vendre 43 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>10 % sur le prix, 26 % sur la marge.</b> Elle passe de 7 000 € à 5 200 €. Pour retrouver le même total, il faut vendre 35 % de plus.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </details>
 <details>
 <summary><b>Refuser net</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/refuser-mobile.svg"><img alt="Refuser net" src="assets/nego/refuser.svg" width="100%"></picture>
-<p><b>La marge est intacte : 4 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
+<p><b>La marge est intacte : 7 000 €.</b> Mais il ne reste qu’un sujet sur la table, le prix, et l’autre n’a rien obtenu à rapporter chez lui.<br>Pour rouvrir la discussion sans perdre un euro, <a href="https://skysaks.github.io/Pareto/">PARETO</a> construit trois offres de même valeur pour toi.</p>
 </details>
 <details>
 <summary><b>Échanger contre quelque chose</b></summary>
 <br>
 <picture><source media="(max-width: 640px)" srcset="assets/nego/echanger-mobile.svg"><img alt="Échanger contre quelque chose" src="assets/nego/echanger.svg" width="100%"></picture>
-<p><b>−5 % contre deux ans d’engagement.</b> La marge descend à 3 500 € par an, mais 7 000 € sont acquis au total, contre 4 000 € au départ.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>−10 % sur le prix, en retirant le rapport imprimé et une restitution</b> (1 500 € de coût). La marge reste à 6 700 €, au lieu de 5 200 € en cédant sans contrepartie.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </details>
 
 <sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>
@@ -238,12 +238,12 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 </details>
 
-## À découvrir ce mercredi 30 déc.
+## À découvrir ce jeudi 31 déc.
 
-<a href="https://skysaks.github.io/ROBOTICS-LAB/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/robotics-lab.jpg"><img src="assets/cartes/robotics-lab.webp" alt="Robotics Lab" width="100%"></picture></a>
+<a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vantage.jpg"><img src="assets/cartes/vantage.webp" alt="Vantage" width="100%"></picture></a>
 
-**Robotics Lab** — L'électronique en 3D : huit cartes à démonter, douze missions, un vérificateur de circuit.
-<br><a href="https://skysaks.github.io/ROBOTICS-LAB/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/ROBOTICS-LAB">Code</a> · <sub>un projet différent chaque jour</sub>
+**Vantage** — La vue réelle depuis chaque siège, en 3D, avant d'acheter sa place.
+<br><a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/VANTAGE-STADIUM">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 
@@ -251,7 +251,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="104 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : ERA XI (il y a 2 jours), ERA XV (il y a 2 jours), MANDAT (il y a 5 jours), PARETO (il y a 5 jours)." src="assets/activite-claire.svg" width="100%">
+  <img alt="102 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : ERA XI (il y a 3 jours), ERA XV (il y a 3 jours), MANDAT (il y a 6 jours), PARETO (il y a 6 jours)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
