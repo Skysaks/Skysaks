@@ -5,18 +5,20 @@ Le README affiché sur la page du compte est **généré** : on ne le modifie ja
 | Fichier généré | Rôle |
 |---|---|
 | `assets/banniere-*.svg` | un nuage de points prend tour à tour la forme de ce que tu construis (`scripts/heros.mjs`) |
-| `assets/nego/*.svg` | la négociation du jour : la demande du client, et l'effet de chaque réponse sur la marge (`scripts/nego.mjs`) |
+| `assets/partie/*.svg` | la négociation jouable : une image par situation possible, nommée par les gestes joués, `c`éder, `t`enir, `e`changer (`scripts/partie.mjs`) |
+| `assets/quai-N-*.svg` | le quai de chaque section : ses arrêts et la rame qui les dessert (`scripts/voyage.mjs`) |
+| `assets/horizon*.svg` | la dernière image : la voie vers l'horizon, les projets qui défilent (`scripts/voyage.mjs`) |
 | `assets/reseau-*.svg` | le réseau : une ligne par section, une station par projet (`scripts/reseau.mjs`) |
 | `assets/activite-*.svg` | l'activité en ville : une tour par jour, à la couleur du projet le plus travaillé (`scripts/ville.mjs`) |
 | `README.md` | assemble le tout |
 
-Chaque image existe en quatre versions : ordinateur ou téléphone (`-mobile`), sombre ou claire. La négociation du jour n'a que les deux tailles, sur fond sombre.
+Chaque image existe en quatre versions : ordinateur ou téléphone (`-mobile`), sombre ou claire. La négociation et l'horizon n'ont que les deux tailles, sur fond sombre.
 
 Données d'entrée : `profil.json` (écrit à la main) et `donnees/activite.json` (écrit par `scripts/activite.mjs`, qui lit l'historique public des dépôts : dates et totaux seulement, aucun nom ni e-mail ; fusions et robots exclus).
 
 ## Ce qui change tout seul chaque matin
 
-- **La négociation du jour** : un des neuf cas, choisi par la date (le même pour tous les visiteurs).
+- **Négocie avec moi** : un des neuf cas, choisi par la date (le même pour tous les visiteurs).
 - **À découvrir** : un projet différent chaque jour, pris dans les sections ouvertes, si sa démonstration répond.
 - **Démonstrations** : une démo qui renvoie une erreur 404 perd son lien « Essayer » et le retrouve dès qu'elle répond.
 
@@ -69,15 +71,21 @@ Chaque heure, `scripts/decouvrir.mjs` lit la liste des dépôts publics du compt
 
 Modifier `a_la_une`, l'ordre des listes `sections[].projets` ou les sections elles-mêmes (`titre`, `sous_titre`, `couleur`). `"repliee": true` range une section dans un bloc à déplier, en bas de page ; c'est le cas de *Sport*. Dans une section au nombre impair de projets, le premier occupe toute la largeur. Un projet listé deux fois, absent de toute section ou sans image fait échouer la génération avec un message précis : le profil publié ne casse jamais.
 
-## La négociation du jour
+## La négociation jouable
 
-Les cas sont en tête de `scripts/nego.mjs`, dans `CAS` : `objet`, `prix`, `cout`, `remise` demandée (en %), `dit` (la phrase du client, 45 caractères environ) et `contre`, l'échange proposé :
+Une partie en trois manches, sans script dans la page : chaque réponse est un bloc à déplier qui contient la suite. `scripts/partie.mjs` calcule toutes les situations, leurs images, la note et le meilleur accord.
 
-- `{ type: 'duree', remise: 5 }` : une remise plus petite contre deux ans d'engagement ;
-- `{ type: 'volume', remise: 4 }` : une remise plus petite contre une commande doublée ;
-- `{ type: 'perimetre', retrait: 1500, quoi: 'le rapport imprimé' }` : la remise demandée, en retirant une partie dont le coût est `retrait`.
+Les cas sont dans `CAS` : `objet`, `prix`, `cout`, `remise` demandée (en %), `dit` (la phrase du client, 45 caractères environ), `client` et `contre`, ce que l'échange apporte :
 
-Tous les chiffres affichés sont calculés à partir de ces valeurs. Les cas sont fictifs et présentés comme tels.
+- `{ type: 'duree' }` : deux ans d'engagement, la marge compte double ;
+- `{ type: 'volume' }` : une commande doublée, la marge compte double ;
+- `{ type: 'perimetre', retrait: 1500, quoi: 'le rapport imprimé' }` : une partie retirée, dont le coût est `retrait`.
+
+Trois caractères de client, dans `CLIENTS` : `methodique`, `presse`, `vif`. La phrase `dit` doit laisser deviner lequel. La règle du client est affichée à la fin de la page, dans « Après ta partie ».
+
+## Les chiffres vérifiables
+
+`preuves`, dans une section de `profil.json` : `projet`, `chiffre`, `texte`. N'y mettre que ce que le dépôt cité démontre, avec sa réserve.
 
 ## Le réseau
 

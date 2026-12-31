@@ -83,7 +83,24 @@
         "accord",
         "offre"
       ],
-      "titre_en": "Negotiation and AI"
+      "titre_en": "Negotiation and AI",
+      "preuves": [
+        {
+          "projet": "mandat",
+          "chiffre": "0 sur 21 000",
+          "texte": "négociations hors mandat, face à sept profils d'adversaires simulés. Aucun vrai modèle n'a encore été mesuré, et le dépôt le dit."
+        },
+        {
+          "projet": "mandat",
+          "chiffre": "40 sur 40",
+          "texte": "fautes injectées dans le noyau, détectées par ses tests."
+        },
+        {
+          "projet": "recette",
+          "chiffre": "30 cas parfaits",
+          "texte": "ne suffisent jamais à un feu vert au seuil de 5 % : l'outil réclame les cas manquants."
+        }
+      ]
     },
     {
       "titre": "Produits et services",

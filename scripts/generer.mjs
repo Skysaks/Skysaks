@@ -2,12 +2,13 @@
 //   node scripts/generer.mjs           écrit les fichiers
 //   node scripts/generer.mjs --check   échoue si les fichiers générés ne sont pas à jour
 // Aucune dépendance : Node 20 ou plus.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { xml, joursEntre, numeroJour, jourFr } from './outils.mjs';
 import { heros, formesConnues } from './heros.mjs';
-import { nego, casDuJour, commentaire, euros, REPONSES } from './nego.mjs';
+import { arbre, casDuJour, chemin, CLIENTS, etat, euros, GESTES, lecon, libelle, meilleur, regles, scene } from './partie.mjs';
+import { quai, horizon } from './voyage.mjs';
 import { reseau } from './reseau.mjs';
 import { ville } from './ville.mjs';
 import { carteDessinee } from './carte.mjs';
@@ -158,13 +159,19 @@ const image = (base, alt) => `<picture>
 /** Image en deux versions, ordinateur et téléphone, au même thème. */
 const duo = (base, alt) => `<picture><source media="(max-width: 640px)" srcset="assets/${base}-mobile.svg"><img alt="${html(alt)}" src="assets/${base}.svg" width="100%"></picture>`;
 
-/** Chaque réponse mène à l'outil qui traite ce problème, s'il figure sur le profil. */
+/** À la fin d'une partie : l'outil qui traite ce qui vient de se jouer, s'il figure sur le profil. */
 const SUITES = {
-  accepter: ['mandat', (n) => `Un agent ne devrait jamais pouvoir céder ainsi : ${n} borne ce qu'il a le droit d'accorder.`],
-  refuser: ['pareto', (n) => `Pour rouvrir la discussion sans perdre un euro, ${n} construit trois offres de même valeur pour toi.`],
-  echanger: ['debrief', (n) => `Après la réunion, ${n} retrouve ce qui a été cédé, et contre quoi.`],
+  rupture: ['pareto', (n) => `Pour rouvrir sans perdre un euro, ${n} construit trois offres de même valeur pour toi.`],
+  cede: ['mandat', (n) => `Un agent ne devrait jamais pouvoir céder ainsi : ${n} borne ce qu'il a le droit d'accorder.`],
+  echange: ['debrief', (n) => `Après la réunion, ${n} retrouve ce qui a été cédé, et contre quoi.`],
 };
-const suiteNego = (id) => { const [p, phrase] = SUITES[id]; return P.projets[p] ? `<br>${phrase(`<a href="${lien(p)}">${html(P.projets[p].nom)}</a>`)}` : ''; };
+const suitePartie = (e) => { const [p, phrase] = SUITES[e.statut === 'rupture' ? 'rupture' : e.e ? 'echange' : 'cede']; return P.projets[p] ? `<br>${phrase(`<a href="${lien(p)}">${html(P.projets[p].nom)}</a>`)}` : ''; };
+/** Une manche : l'image, puis les trois gestes possibles, chacun dans son bloc à déplier. */
+const manche = (coups) => {
+  const e = etat(cas, coups), img = duo(`partie/${coups || 'depart'}`, coups ? `Après ${chemin(coups)}` : `${cas.objet} à ${euros(cas.prix)}. Le client dit : « ${cas.dit} »`);
+  if (e.statut !== 'suite') return `${img}\n<p>${lecon(cas, e)}${suitePartie(e)}</p>`;
+  return `${img}\n${GESTES.map((g) => `<details>\n<summary><b>${html(libelle(cas, coups, g))}</b></summary>\n<blockquote>\n${manche(coups + g)}\n</blockquote>\n</details>`).join('\n')}`;
+};
 
 const nomsDe = (liste) => liste.map((id) => P.projets[id].nom).join(', ');
 const blocs = [];
@@ -187,27 +194,34 @@ ${traduits.map((s) => `**${html(s.titre_en ?? s.titre)}**\n\n${s.projets.filter(
 
 </details>`);
 
-blocs.push(`## La négociation du jour
+const partie = arbre(cas), accords = partie.filter((e) => e.statut === 'accord').length, best = meilleur(cas);
+const adversaire = demoDe('mandat') ? ` Pour une vraie revanche, <a href="${demoDe('mandat')}entrainement.html">l'entraînement de ${html(P.projets.mandat.nom)}</a> propose un interlocuteur simulé, avec des priorités cachées.` : '';
+blocs.push(`## Négocie avec moi
 
-${duo('nego/demande', `${cas.objet} à ${euros(cas.prix)}. Le client dit : « ${cas.dit} »`)}
+Un client te demande une remise. Tu as trois manches : déplie ta réponse, il réagit. **Aujourd'hui, un client ${html(CLIENTS[cas.client].nom.toLowerCase())}** : ${html(CLIENTS[cas.client].indice)}.
 
-Un client te demande une remise. Choisis ta réponse et regarde ce qu'elle fait à ta marge. Nouveau cas demain.
+${manche('')}
 
-${REPONSES.map((r) => `<details>
-<summary><b>${html(r.libelle)}</b></summary>
+<details>
+<summary>Après ta partie : comment il décide, et le meilleur accord du jour</summary>
 <br>
-${duo(`nego/${r.id}`, r.libelle)}
-<p>${commentaire(cas, r.id)}${suiteNego(r.id)}</p>
-</details>`).join('\n')}
 
-<sub>Cas fictif, calcul exact : le script applique le prix, le coût et la remise, rien d'autre.</sub>`);
+${html(regles(cas))}
+
+Meilleur accord : ${chemin(best.coups)}, soit ${euros(best.total)} de marge. ${partie.length - 1} situations possibles, dont ${accords} accords, toutes calculées par <a href="scripts/partie.mjs">le script</a>.${adversaire}
+
+</details>
+
+<sub>Cas fictif, client fictif, calcul exact. Nouveau client demain.</sub>`);
 
 blocs.push(`## Le réseau
 
 ${image('reseau', P.sections.map((s) => `${s.titre} : ${nomsDe(s.projets)}`).join('. '))}`);
 
-const rubrique = (s) => `## ${html(s.titre)}\n\n${s.sous_titre ? `${html(s.sous_titre)}\n\n` : ''}`;
-for (const s of P.sections.filter((x) => !x.repliee)) blocs.push(`${rubrique(s)}${grille(s.projets)}`);
+/** Chiffres vérifiables d'une section, chacun relié au dépôt qui le démontre. */
+const preuves = (s) => { const l = (s.preuves ?? []).filter((x) => P.projets[x.projet]); return l.length ? `\n\n**Ce qui est vérifié**\n\n${l.map((x) => `- **${html(x.chiffre)}** ${html(x.texte)} [${html(P.projets[x.projet].nom)}](${RAW}/${P.projets[x.projet].depot}#readme)`).join('\n')}` : ''; };
+const rubrique = (s) => `## ${html(s.titre)}\n\n${s.sous_titre ? `${html(s.sous_titre)}\n\n` : ''}${image(`quai-${P.sections.indexOf(s) + 1}`, `Ligne ${P.sections.indexOf(s) + 1} : ${nomsDe(s.projets)}`)}\n\n`;
+for (const s of P.sections.filter((x) => !x.repliee)) blocs.push(`${rubrique(s)}${grille(s.projets)}${preuves(s)}`);
 
 for (const s of P.sections.filter((x) => x.repliee)) blocs.push(`${rubrique(s)}<details>
 <summary><b>Voir les ${s.projets.length} projets</b> : ${html(nomsDe(s.projets))}</summary>
@@ -236,7 +250,7 @@ blocs.push(`## Ce qui guide la suite
 ${methode.join('\n')}
 </table>
 
----
+${duo('horizon', 'La voie continue vers l’horizon. Prochaine station : à construire.')}
 
 <sub>Chaque dépôt est public à titre de portfolio — © ${Number(jour.slice(0, 4)) > 2026 ? `2026-${jour.slice(0, 4)}` : '2026'} ${html(P.identite.nom)}, tous droits réservés. Cette page se régénère seule chaque matin depuis <a href="profil.json">profil.json</a>.</sub>
 `);
@@ -252,10 +266,17 @@ const sorties = {
   ...quatre('banniere', (theme, mobile) => heros({ theme, mobile, P, projets: ordre, chiffres, sigle })),
   ...quatre('reseau', (theme, mobile) => reseau({ theme, mobile, P, nouveau: estNouveau })),
   ...(A?.jours ? quatre('activite', (theme, mobile) => ville({ theme, mobile, P, A, ilYa })) : {}),
-  ...Object.fromEntries([null, ...REPONSES.map((r) => r.id)].flatMap((id) => [false, true].map((mobile) => [`assets/nego/${id ?? 'demande'}${mobile ? '-mobile' : ''}.svg`, nego({ cas, reponse: id, mobile, couleurs: teintes })]))),
+  ...Object.fromEntries(partie.flatMap((e) => [false, true].map((mobile) => [`assets/partie/${e.coups || 'depart'}${mobile ? '-mobile' : ''}.svg`, scene({ cas, s: e, mobile, couleurs: teintes })]))),
+  ...Object.assign({}, ...P.sections.map((section, i) => quatre(`quai-${i + 1}`, (theme, mobile) => quai({ section, rang: i + 1, P, theme, mobile, nouveau: estNouveau })))),
+  ...Object.fromEntries([false, true].map((mobile) => [`assets/horizon${mobile ? '-mobile' : ''}.svg`, horizon({ P, projets: ordre, mobile })])),
 };
-mkdirSync(join(ROOT, 'assets', 'nego'), { recursive: true });
-let ecart = false;
+// Les suites possibles changent avec le client : les images d'un autre jour s'en vont.
+const dPartie = join(ROOT, 'assets', 'partie');
+const enTrop = existsSync(dPartie) ? readdirSync(dPartie).filter((x) => !(`assets/partie/${x}` in sorties)) : [];
+if (!check) for (const x of enTrop) rmSync(join(dPartie, x));
+else for (const x of enTrop) console.log(`✗ assets/partie/${x} (en trop)`);
+mkdirSync(dPartie, { recursive: true });
+let ecart = check && enTrop.length > 0;
 for (const [rel, contenu] of Object.entries(sorties)) {
   const f = join(ROOT, rel);
   if (check) {
