@@ -52,16 +52,16 @@
 
 Un client te demande une remise. Tu as trois manches : déplie ta réponse, il réagit. **Aujourd'hui, un client méthodique** : il compare, et il a le temps.
 
-<picture><source media="(max-width: 640px)" srcset="assets/partie/depart-mobile.svg"><img alt="Mission de conseil à 18 000 €. Le client dit : « Votre concurrent est 10 % moins cher. »" src="assets/partie/depart.svg" width="100%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/partie/depart-mobile.svg"><img alt="Lot d’équipements à 24 000 €. Le client dit : « À ce prix-là, il me faut un geste de 8 %. »" src="assets/partie/depart.svg" width="100%"></picture>
 <details>
-<summary><b>Accorder −5 %, sans rien demander</b></summary>
+<summary><b>Accorder −4 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/c-mobile.svg"><img alt="Après céder" src="assets/partie/c.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −10 %, sans rien demander</b></summary>
+<summary><b>Passer à −8 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/cc-mobile.svg"><img alt="Après céder, céder" src="assets/partie/cc.svg" width="100%"></picture>
-<p><b>5 200 € de marge acquise</b>, 65 % du meilleur accord possible. 2 760 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>4 080 € de marge acquise</b>, 37 % du meilleur accord possible. 6 768 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </blockquote>
 </details>
 <details>
@@ -69,33 +69,33 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ct-mobile.svg"><img alt="Après céder, tenir" src="assets/partie/ct.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −10 %, sans rien demander</b></summary>
+<summary><b>Passer à −8 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ctc-mobile.svg"><img alt="Après céder, tenir, céder" src="assets/partie/ctc.svg" width="100%"></picture>
-<p><b>5 200 € de marge acquise</b>, 65 % du meilleur accord possible. 2 760 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>4 080 € de marge acquise</b>, 37 % du meilleur accord possible. 6 768 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </blockquote>
 </details>
 <details>
 <summary><b>Ne plus bouger</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ctt-mobile.svg"><img alt="Après céder, tenir, tenir" src="assets/partie/ctt.svg" width="100%"></picture>
-<p><b>6 100 € de marge acquise</b>, 76 % du meilleur accord possible. 1 860 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>5 040 € de marge acquise</b>, 46 % du meilleur accord possible. 5 808 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −8 %, en retirant le rapport imprimé</b></summary>
+<summary><b>Passer à −6,4 %, contre une commande doublée</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/cte-mobile.svg"><img alt="Après céder, tenir, échanger" src="assets/partie/cte.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −8 %, en retirant le rapport imprimé</b></summary>
+<summary><b>Passer à −6,4 %, contre une commande doublée</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ce-mobile.svg"><img alt="Après céder, échanger" src="assets/partie/ce.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
@@ -105,28 +105,28 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/t-mobile.svg"><img alt="Après tenir" src="assets/partie/t.svg" width="100%"></picture>
 <details>
-<summary><b>Accorder −5 %, sans rien demander</b></summary>
+<summary><b>Accorder −4 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tc-mobile.svg"><img alt="Après tenir, céder" src="assets/partie/tc.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −10 %, sans rien demander</b></summary>
+<summary><b>Passer à −8 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tcc-mobile.svg"><img alt="Après tenir, céder, céder" src="assets/partie/tcc.svg" width="100%"></picture>
-<p><b>5 200 € de marge acquise</b>, 65 % du meilleur accord possible. 2 760 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>4 080 € de marge acquise</b>, 37 % du meilleur accord possible. 6 768 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </blockquote>
 </details>
 <details>
 <summary><b>Ne plus bouger</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tct-mobile.svg"><img alt="Après tenir, céder, tenir" src="assets/partie/tct.svg" width="100%"></picture>
-<p><b>6 100 € de marge acquise</b>, 76 % du meilleur accord possible. 1 860 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
+<p><b>5 040 € de marge acquise</b>, 46 % du meilleur accord possible. 5 808 € sont restés sur la table : tu as payé cet accord avec ta seule marge, sans rien demander en retour.<br>Un agent ne devrait jamais pouvoir céder ainsi : <a href="https://skysaks.github.io/Mandat/">MANDAT</a> borne ce qu'il a le droit d'accorder.</p>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −8 %, en retirant le rapport imprimé</b></summary>
+<summary><b>Passer à −6,4 %, contre une commande doublée</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tce-mobile.svg"><img alt="Après tenir, céder, échanger" src="assets/partie/tce.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
@@ -139,28 +139,28 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 </blockquote>
 </details>
 <details>
-<summary><b>Accorder −3 %, en retirant le rapport imprimé</b></summary>
+<summary><b>Accorder −2,4 %, contre une commande doublée</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/te-mobile.svg"><img alt="Après tenir, échanger" src="assets/partie/te.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −8 %, sans rien demander</b></summary>
+<summary><b>Passer à −6,4 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tec-mobile.svg"><img alt="Après tenir, échanger, céder" src="assets/partie/tec.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 <details>
 <summary><b>Ne plus bouger</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tet-mobile.svg"><img alt="Après tenir, échanger, tenir" src="assets/partie/tet.svg" width="100%"></picture>
-<p><b>7 960 € de marge acquise</b>, 100 % du meilleur accord possible. Rien de mieux n’était atteignable aujourd’hui.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>10 848 € de marge acquise sur deux commandes</b>, 100 % du meilleur accord possible. Rien de mieux n’était atteignable aujourd’hui.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −6 %, contre un paiement à la commande</b></summary>
+<summary><b>Passer à −4,8 %, contre un paiement à la commande</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/tee-mobile.svg"><img alt="Après tenir, échanger, échanger" src="assets/partie/tee.svg" width="100%"></picture>
-<p><b>7 420 € de marge acquise</b>, 93 % du meilleur accord possible. 540 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>9 696 € de marge acquise sur deux commandes</b>, 89 % du meilleur accord possible. 1 152 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
@@ -168,14 +168,14 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 </blockquote>
 </details>
 <details>
-<summary><b>Accorder −3 %, en retirant le rapport imprimé</b></summary>
+<summary><b>Accorder −2,4 %, contre une commande doublée</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/e-mobile.svg"><img alt="Après échanger" src="assets/partie/e.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −8 %, sans rien demander</b></summary>
+<summary><b>Passer à −6,4 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ec-mobile.svg"><img alt="Après échanger, céder" src="assets/partie/ec.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 <details>
@@ -183,33 +183,33 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/et-mobile.svg"><img alt="Après échanger, tenir" src="assets/partie/et.svg" width="100%"></picture>
 <details>
-<summary><b>Passer à −8 %, sans rien demander</b></summary>
+<summary><b>Passer à −6,4 %, sans rien demander</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/etc-mobile.svg"><img alt="Après échanger, tenir, céder" src="assets/partie/etc.svg" width="100%"></picture>
-<p><b>7 060 € de marge acquise</b>, 88 % du meilleur accord possible. 900 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>8 928 € de marge acquise sur deux commandes</b>, 82 % du meilleur accord possible. 1 920 € sont restés sur la table : la contrepartie est là, mais la remise accordée sans échange n’était pas nécessaire.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 <details>
 <summary><b>Ne plus bouger</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ett-mobile.svg"><img alt="Après échanger, tenir, tenir" src="assets/partie/ett.svg" width="100%"></picture>
-<p><b>7 960 € de marge acquise</b>, 100 % du meilleur accord possible. Rien de mieux n’était atteignable aujourd’hui.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>10 848 € de marge acquise sur deux commandes</b>, 100 % du meilleur accord possible. Rien de mieux n’était atteignable aujourd’hui.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −6 %, contre un paiement à la commande</b></summary>
+<summary><b>Passer à −4,8 %, contre un paiement à la commande</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ete-mobile.svg"><img alt="Après échanger, tenir, échanger" src="assets/partie/ete.svg" width="100%"></picture>
-<p><b>7 420 € de marge acquise</b>, 93 % du meilleur accord possible. 540 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>9 696 € de marge acquise sur deux commandes</b>, 89 % du meilleur accord possible. 1 152 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
 </details>
 <details>
-<summary><b>Passer à −6 %, contre un paiement à la commande</b></summary>
+<summary><b>Passer à −4,8 %, contre un paiement à la commande</b></summary>
 <blockquote>
 <picture><source media="(max-width: 640px)" srcset="assets/partie/ee-mobile.svg"><img alt="Après échanger, échanger" src="assets/partie/ee.svg" width="100%"></picture>
-<p><b>7 420 € de marge acquise</b>, 93 % du meilleur accord possible. 540 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
+<p><b>9 696 € de marge acquise sur deux commandes</b>, 89 % du meilleur accord possible. 1 152 € sont restés sur la table : bon réflexe, l’échange. Un refus bien placé aurait évité le dernier geste.<br>Après la réunion, <a href="https://skysaks.github.io/Debrief/">DÉBRIEF</a> retrouve ce qui a été cédé, et contre quoi.</p>
 </blockquote>
 </details>
 </blockquote>
@@ -219,9 +219,9 @@ Un client te demande une remise. Tu as trois manches : déplie ta réponse, il r
 <summary>Après ta partie : comment il décide, et le meilleur accord du jour</summary>
 <br>
 
-Il part d’une exigence de 100 points, soit toute sa demande. Chaque manche l’use de 20 points, chaque refus de 12. Une remise sans contrepartie lui apporte 50 points, un échange 40. Il signe dès que le compte y est ; à deux refus de suite, il part. Seule la marge est comptée : retirer le rapport imprimé économise 1 500 €, un paiement à la commande n’ajoute rien.
+Il part d’une exigence de 100 points, soit toute sa demande. Chaque manche l’use de 20 points, chaque refus de 12. Une remise sans contrepartie lui apporte 50 points, un échange 40. Il signe dès que le compte y est ; à deux refus de suite, il part. Seule la marge est comptée : une commande doublée la double, un paiement à la commande n’ajoute rien.
 
-Meilleur accord : tenir, échanger, tenir, soit 7 960 € de marge. 24 situations possibles, dont 16 accords, toutes calculées par <a href="scripts/partie.mjs">le script</a>. Pour une vraie revanche, <a href="https://skysaks.github.io/Mandat/entrainement.html">l'entraînement de MANDAT</a> propose un interlocuteur simulé, avec des priorités cachées.
+Meilleur accord : tenir, échanger, tenir, soit 10 848 € de marge. 24 situations possibles, dont 16 accords, toutes calculées par <a href="scripts/partie.mjs">le script</a>. Pour une vraie revanche, <a href="https://skysaks.github.io/Mandat/entrainement.html">l'entraînement de MANDAT</a> propose un interlocuteur simulé, avec des priorités cachées.
 
 </details>
 
@@ -424,12 +424,12 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 </details>
 
-## À découvrir ce jeudi 31 déc.
+## À découvrir ce vendredi 1 janv.
 
-<a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/vantage.jpg"><img src="assets/cartes/vantage.webp" alt="Vantage" width="100%"></picture></a>
+<a href="https://skysaks.github.io/SIGMA52/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartes/sigma52.jpg"><img src="assets/cartes/sigma52.webp" alt="SIGMA 52" width="100%"></picture></a>
 
-**Vantage** — La vue réelle depuis chaque siège, en 3D, avant d'acheter sa place.
-<br><a href="https://skysaks.github.io/VANTAGE-STADIUM/demo/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/VANTAGE-STADIUM">Code</a> · <sub>un projet différent chaque jour</sub>
+**SIGMA 52** — Un labo de poker hors table : solveurs, cours recalculés par le moteur, revue des mains.
+<br><a href="https://skysaks.github.io/SIGMA52/"><b>Ouvrir la démo</b></a> · <a href="https://github.com/Skysaks/SIGMA52">Code</a> · <sub>un projet différent chaque jour</sub>
 
 ## En ce moment
 
@@ -437,7 +437,7 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/activite-mobile-sombre.svg">
   <source media="(max-width: 640px)" srcset="assets/activite-mobile-claire.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activite-sombre.svg">
-  <img alt="113 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (aujourd’hui), PARETO (aujourd’hui), DÉBRIEF (aujourd’hui), RECETTE (aujourd’hui)." src="assets/activite-claire.svg" width="100%">
+  <img alt="118 commits sur les 30 derniers jours, 20 dépôts actifs. Dernières mises à jour : MANDAT (hier), PARETO (hier), DÉBRIEF (hier), RECETTE (hier)." src="assets/activite-claire.svg" width="100%">
 </picture>
 
 <sub>Relevé automatique quotidien de l'historique public des dépôts : commits humains uniquement, fusions et robots exclus.</sub>
@@ -457,4 +457,4 @@ Un secteur que je connais bien, et un bon banc d'essai pour la donnée et la dé
 
 <picture><source media="(max-width: 640px)" srcset="assets/horizon-mobile.svg"><img alt="La voie continue vers l’horizon. Prochaine station : à construire." src="assets/horizon.svg" width="100%"></picture>
 
-<sub>Chaque dépôt est public à titre de portfolio — © 2026 Florian Iglesias, tous droits réservés. Cette page se régénère seule chaque matin depuis <a href="profil.json">profil.json</a>.</sub>
+<sub>Chaque dépôt est public à titre de portfolio — © 2026-2027 Florian Iglesias, tous droits réservés. Cette page se régénère seule chaque matin depuis <a href="profil.json">profil.json</a>.</sub>

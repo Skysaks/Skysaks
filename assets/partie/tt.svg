@@ -9,10 +9,10 @@
 @media (prefers-reduced-motion:reduce){.m,.d,.b,.fl,.ta,.j{animation:none}}</style>
 <defs><clipPath id="b"><rect x="60" y="256" width="1160" height="66" rx="15"/></clipPath></defs>
 <rect width="1280" height="552" rx="24" fill="#0A0C10"/>
-<text x="60" y="60" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">FIN DE PARTIE · MISSION DE CONSEIL · CLIENT MÉTHODIQUE</text><circle cx="1150" cy="54" r="8" fill="#8FA3B8" stroke="#8FA3B8" stroke-width="3"/><circle cx="1180" cy="54" r="8" fill="#8FA3B8" stroke="#8FA3B8" stroke-width="3"/><circle cx="1210" cy="54" r="8" fill="none" stroke="#38414D" stroke-width="3"/>
+<text x="60" y="60" font-size="15" font-weight="700" letter-spacing="2.6" fill="#9AA3AE">FIN DE PARTIE · LOT D’ÉQUIPEMENTS · CLIENT MÉTHODIQUE</text><circle cx="1150" cy="54" r="8" fill="#8FA3B8" stroke="#8FA3B8" stroke-width="3"/><circle cx="1180" cy="54" r="8" fill="#8FA3B8" stroke="#8FA3B8" stroke-width="3"/><circle cx="1210" cy="54" r="8" fill="none" stroke="#38414D" stroke-width="3"/>
 <g class="b"><path d="M84 86h1112a24 24 0 0 1 24 24v44a24 24 0 0 1 -24 24h-1042l-30 28v-28h-40a24 24 0 0 1 -24 -24v-44a24 24 0 0 1 24 -24z" fill="#151A21"/><text x="90" y="144" font-size="35" class="q">« Deux refus de suite ? Je vais voir ailleurs. »</text></g>
-<text x="60" y="240" font-size="17" class="e">Coût 11 000 €</text><text x="1220" y="240" font-size="17" text-anchor="end" class="e">Prix 18 000 €</text>
-<rect x="60" y="256" width="1160" height="66" rx="15" fill="#151A21"/><g clip-path="url(#b)"><rect x="60" y="256" width="708.9" height="66" fill="#38414D"/><rect class="m" x="768.9" y="256" width="451.1" height="66" fill="#2A313B"/></g>
+<text x="60" y="240" font-size="17" class="e">Coût 18 000 €</text><text x="1220" y="240" font-size="17" text-anchor="end" class="e">Prix 24 000 €</text>
+<rect x="60" y="256" width="1160" height="66" rx="15" fill="#151A21"/><g clip-path="url(#b)"><rect x="60" y="256" width="870" height="66" fill="#38414D"/><rect class="m" x="930" y="256" width="290" height="66" fill="#2A313B"/></g>
 
 <text x="60" y="406" font-size="66" font-weight="800" letter-spacing="-2.5" fill="#8894A3">Pas d’accord</text>
 <text x="60" y="444" font-size="20" class="e">La marge était là. L’accord, non.</text>
